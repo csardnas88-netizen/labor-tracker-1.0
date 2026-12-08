@@ -34,6 +34,8 @@ const cases = [
   require('./cases/pdf-name-orphan-digit'),
   require('./cases/paychex-name-wrap'),
   require('./cases/daily-lineup-ladies-count'),
+  require('./cases/daily-lineup-yanira-am-pm'),
+  require('./cases/daily-lineup-excel-floater-cells'),
   require('./cases/call-off-employee-list'),
   require('./cases/r106-departures-parse'),
   require('./cases/unifocus-houseperson'),

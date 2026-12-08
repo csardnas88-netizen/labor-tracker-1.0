@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Labor"/>
-<meta name="app-version" content="7.144.0"/>
+<meta name="app-version" content="7.146.0"/>
 <meta name="theme-color" content="#1B2230"/>
 <title>Labor</title>
 <link rel="manifest" href="./manifest.json"/>
@@ -4970,6 +4970,14 @@ function playConfettiSound(){
    can see, in plain language, what changed.
    ══════════════════════════════════════════════════════ */
 var CHANGELOG=[
+  {
+    v:'7.146.0', date:'2026-12-08',
+    fixes:['Carlos\'s ask about the Daily Lineup\'s generated Excel: the three "Floater 1/2/3" labels now all read "Studio Tower" (the building these floaters actually cover) with a distinctive yellow fill, so they stand out at a glance — patched at export time, same as every other cell this file already writes, so the stored template on disk is never touched. Separately, his real report that same week: a 4th floater (Marixa) never showed up on the exported Excel at all — the template only has three physical slots for floater names, a fixed part of its printed grid. Giving it a genuine 4th slot would mean shifting every row below it in the template (and every hardcoded cell reference below it in this file) — real risk to a file that has been corrupted once before by a less careful rewrite. Until that\'s worth doing, nobody is silently dropped instead: once there are more floaters than cells, the overflow folds into the last cell, comma-joined.']
+  },
+  {
+    v:'7.145.0', date:'2026-12-08',
+    fixes:['Carlos\'s report: he marked Yanira\'s Schedule Draft cell a plain \'1\' (meaning: working, intending the MORNING this time), but she never showed up on the Daily Lineup as an AM Floor supervisor — she stayed on the PM list regardless. Root cause: Yanira is a standalone name off the Section file\'s own "PM" row (not one of the five rotating floor-band supervisors), and the Lineup treated a bare \'1\' on her cell exactly the same as \'PM\' — worse, there was no path for her into the AM list at all even if that check had let her go, since it only ever reads the five band rows. \'PM\' now means specifically her usual PM shift; a plain \'1\' means AM, same as everyone else marked working, and she lands on the AM Floor supervisor list instead.']
+  },
   {
     v:'7.144.0', date:'2026-11-25',
     fixes:['Carlos\'s ask: on the Daily Lineup, "rooms each"/"departures each" for Room Attendants only ever counted floors that already had an owner — a Section file floor owner, or a floater he\'d already dragged onto a specific floor. A floater still sitting under "Floaters — you decide where each one goes" is a real Room Attendant working that day too, but was left out of the math entirely until the moment he placed her, quietly understating how many hands were actually splitting the day\'s rooms. The ladies count (and the "Ladies in" tile, on screen and on the printed sheet) now includes every unplaced floater too — counted once each, so placing her on a floor afterward doesn\'t add her a second time.']
@@ -24631,7 +24639,26 @@ function dlBuildPlan(ds){
   P.pm_coord=day.mgr.filter(function(p){return _schedMgrIs(p[1],SCHED_MGR_PM);}).map(function(p){return p[0];});
   P.sup=S.sup.filter(function(p){return dlIn(dlLook(day,'sup',p[1]));}).map(function(p){return p[1];});
   P.sup=dlSortByRotationBand(P.sup,ds,'sup');
-  P.sup_pm=(function(){var v=dlLook(day,'sup',S.sup_pm);return (v==='1'||v==='PM')?[S.sup_pm]:[];})();
+  /* Carlos's real report, 2026-12-08: S.sup_pm (Yanira — a standalone
+     name off the Section file's own "PM" row, not one of the five
+     floor-band rotation slots above) normally runs her own separate PM
+     shift, marked 'PM' on her Schedule Draft cell. He sometimes needs
+     her in the MORNING instead and marks her cell a plain '1' for that —
+     but '1' used to be treated exactly the same as 'PM' here, so she
+     never actually moved to the AM list; worse, there was no path for
+     her into P.sup at all, since it only ever walks S.sup's five
+     band rows above, which never include her name. 'PM' now means
+     specifically her usual PM shift; a bare '1' means AM, same as
+     everyone else marked plain working, and lands her in P.sup instead
+     (appended after the rotation sort, same as a floater — she holds no
+     band of her own either way). */
+  var supPmVal=dlLook(day,'sup',S.sup_pm);
+  if(supPmVal==='PM'){
+    P.sup_pm=[S.sup_pm];
+  }else{
+    P.sup_pm=[];
+    if(supPmVal==='1'&&P.sup.indexOf(S.sup_pm)===-1)P.sup.push(S.sup_pm);
+  }
   P.hm=S.hm.filter(function(p){return dlIn(dlLook(day,'hp',p[1]));}).map(function(p){return p[1];});
   if(dlIn(dlLook(day,'hp',S.hm_float)))P.hm.push(S.hm_float);
   /* A Room Attendant the schedule pulls to cover a Houseman shortage that
@@ -32121,6 +32148,31 @@ var DL_GRA_CELL={'2nd':'E35','3rd':'E36','4th':'E37','5th':'E38','6th':'E39','7t
   '8th':'E41','9th':'E42','10th':'E43','11th':'E44','12th':'E45','13th':'I35','14th':'I36',
   '15th':'I37','16th':'I38','17th':'I39','18th':'I40','19th':'I41','20th':'I42','21st':'I43','22nd':'I44'};
 var DL_FLOATER_CELL=['I45','I46','I47'];
+/* The template's own label beside each floater value cell above —
+   renamed from "Floater 1/2/3" to "Studio Tower" per Carlos's ask,
+   2026-12-08 (the only building these floaters ever actually cover),
+   and given a distinctive fill so they stand out from the rest of the
+   grid (see dlAddCellXf below). */
+var DL_FLOATER_LABEL_CELL=['F45','F46','F47'];
+var DL_FLOATER_LABEL_TEXT='Studio Tower';
+/* Fill #3 in the template's own styles.xml — already a plain solid
+   yellow (FFFFFF00), used all over the sheet's existing headers/totals,
+   not a color invented here. */
+var DL_FLOATER_FILL_ID=3;
+/* Carlos's real report, 2026-12-08: a 4th floater that same week
+   (Marixa) never showed up on the exported Excel at all — the template
+   only has three physical Floater/Studio Tower slots (DL_FLOATER_CELL
+   above), a fixed part of its printed grid. Adding a genuine 4th row
+   would mean shifting every row below it in the template (and every
+   hardcoded cell reference below it in this very file) — real risk to
+   a file that has been corrupted once before by a less careful rewrite
+   (see the 7.17.0 changelog). Until that's worth doing, nobody gets
+   silently dropped instead: once there are more floaters than cells,
+   the overflow is folded into the LAST cell, comma-joined. */
+function dlFloaterCellValues(names,cellCount){
+  if(names.length<=cellCount)return names;
+  return names.slice(0,cellCount-1).concat([names.slice(cellCount-1).join(', ')]);
+}
 /* The four room lists along the bottom of the template. Each label sits
    above the space its rooms get written into (C58 'Anz Room' -> C59,
    and so on), matching how "Pm GRA's" and "Turn Down" are laid out
@@ -32139,7 +32191,10 @@ function dlColNum(ref){
   for(var i=0;i<m.length;i++)n=n*26+(m.charCodeAt(i)-64);
   return n;
 }
-function dlSetCell(doc,ref,value,numeric){
+/* Shared by dlSetCell and dlSetCellStyle below — finds (or creates) the
+   <c> node for a cell reference, same row/column-ordered insertion logic
+   either one needs. */
+function dlFindCell(doc,ref){
   var rn=parseInt(/(\d+)$/.exec(ref)[1],10);
   var sd=doc.getElementsByTagNameNS(DL_XNS,'sheetData')[0];
   var rows=sd.getElementsByTagNameNS(DL_XNS,'row'),row=null,i;
@@ -32158,6 +32213,10 @@ function dlSetCell(doc,ref,value,numeric){
     for(i=0;i<cells.length;i++){ if(dlColNum(cells[i].getAttribute('r'))>target){ row.insertBefore(cell,cells[i]); put=true; break; } }
     if(!put)row.appendChild(cell);
   }
+  return cell;
+}
+function dlSetCell(doc,ref,value,numeric){
+  var cell=dlFindCell(doc,ref);
   while(cell.firstChild)cell.removeChild(cell.firstChild);
   var v=String(value==null?'':value);
   if(v===''){ cell.removeAttribute('t'); return; }
@@ -32169,6 +32228,33 @@ function dlSetCell(doc,ref,value,numeric){
     var is=doc.createElementNS(DL_XNS,'is'), t=doc.createElementNS(DL_XNS,'t');
     t.appendChild(doc.createTextNode(v)); is.appendChild(t); cell.appendChild(is);
   }
+}
+/* Carlos's ask, 2026-12-08: the printed Excel's three "Floater N" labels
+   (F45:F47) should instead all say "Studio Tower" — the Room Attendants
+   who land there are the ones scheduled for that building with no floor
+   of their own — in a distinctive color so they stand out at a glance.
+   Purely a runtime patch of the in-memory copy, same as every other cell
+   this export already writes — the STORED template file on disk is
+   never touched, so there's nothing here that can corrupt it between
+   exports. */
+function dlSetCellStyle(doc,ref,styleIdx){
+  dlFindCell(doc,ref).setAttribute('s',String(styleIdx));
+}
+/* Clones an existing cellXf (keeping its font/border/alignment so the
+   label still fits the template's own grid lines) but swaps in a
+   different fill, and appends it as a brand-new style — additive only,
+   nothing existing is edited or removed, so this can't disturb any
+   other cell that already references the styles this sheet ships with. */
+function dlAddCellXf(stylesDoc,baseIdx,fillId){
+  var xfs=stylesDoc.getElementsByTagNameNS(DL_XNS,'cellXfs')[0];
+  var nodes=xfs.getElementsByTagNameNS(DL_XNS,'xf');
+  var clone=nodes[baseIdx].cloneNode(true);
+  clone.setAttribute('fillId',String(fillId));
+  clone.setAttribute('applyFill','1');
+  xfs.appendChild(clone);
+  var newCount=nodes.length; /* length already includes the clone just appended */
+  xfs.setAttribute('count',String(newCount));
+  return newCount-1;
 }
 
 function dlExportExcel(){
@@ -32197,8 +32283,13 @@ function dlExportExcel(){
         }
       }
       if(!target)throw new Error('Sheet "'+DL_SHEET_NAME+'" not found in the template.');
-      return zip.file(target).async('string').then(function(shXml){
+      return Promise.all([
+        zip.file(target).async('string'),
+        zip.file('xl/styles.xml').async('string')
+      ]).then(function(shRes){
+        var shXml=shRes[0],stylesXml=shRes[1];
         var doc=par.parseFromString(shXml,'application/xml');
+        var stylesDoc=par.parseFromString(stylesXml,'application/xml');
         var S=function(ref,val){ dlSetCell(doc,ref,val,false); };
         var N=function(ref,val){ dlSetCell(doc,ref,val,true); };
         var d=parseLocalDate(ds);
@@ -32227,7 +32318,19 @@ function dlExportExcel(){
         fill(['E49','E50','E51','E52','E53','E54','E55'],P.td);
         var floors=dlFinalFloors(P);
         Object.keys(DL_GRA_CELL).forEach(function(fl){ S(DL_GRA_CELL[fl],dlShortName(floors[fl])); });
-        fill(DL_FLOATER_CELL,dlUnplacedFloaters(P).map(dlShortName));
+        fill(DL_FLOATER_CELL,dlFloaterCellValues(dlUnplacedFloaters(P).map(dlShortName),DL_FLOATER_CELL.length));
+        /* "Studio Tower" labels + distinctive fill — see the comment
+           above DL_FLOATER_LABEL_CELL. The new fill is cloned off
+           whichever style F45 already carries in THIS copy of the
+           template, not a hardcoded index, so a future re-save of the
+           template that renumbers its styles can't silently point this
+           at the wrong one. */
+        var _studioBaseStyle=parseInt(dlFindCell(doc,DL_FLOATER_LABEL_CELL[0]).getAttribute('s')||'0',10);
+        var _studioStyle=dlAddCellXf(stylesDoc,_studioBaseStyle,DL_FLOATER_FILL_ID);
+        DL_FLOATER_LABEL_CELL.forEach(function(ref){
+          S(ref,DL_FLOATER_LABEL_TEXT);
+          dlSetCellStyle(doc,ref,_studioStyle);
+        });
         DL_EXTRA_FIELDS.forEach(function(f){ S(f.cell,P.extras[f.key]||''); });
 
         /* ── Pin the printed page to the FILE, not to the machine ──
@@ -32264,6 +32367,7 @@ function dlExportExcel(){
         var ser=new XMLSerializer();
         zip.file(target,ser.serializeToString(doc));
         zip.file('xl/workbook.xml',ser.serializeToString(wbDoc));
+        zip.file('xl/styles.xml',ser.serializeToString(stylesDoc));
         return zip.generateAsync({type:'blob',compression:'DEFLATE'});
       });
     });
