@@ -72,5 +72,31 @@ module.exports = {
     t.eq(nodes[2].getAttribute('fillId'), '3', 'the new one carries the requested fill');
     t.eq(nodes[2].getAttribute('borderId'), '8', "cloned from index 1, so it keeps that style's border");
     t.eq(nodes[1].getAttribute('fillId'), '12', 'the ORIGINAL style at index 1 is completely untouched — this is a clone, not an edit');
+
+    // ── dlAddCellXf with a fontIdOverride repoints the clone's font too ──
+    const newIdxWithFont = win.dlAddCellXf(stylesDoc, 1, 3, 7);
+    t.eq(nodes.length, 4, 'a second call appends a fourth xf');
+    t.eq(stylesDoc.getElementsByTagNameNS(win.DL_XNS, 'xf')[newIdxWithFont].getAttribute('fontId'), '7',
+      'passing a fontIdOverride repoints the clone at that font instead of the one it was cloned from');
+
+    // ── dlAddFont: additive clone, smaller size, everything else kept ──
+    // Carlos's real report, 2026-12-08, right after "Studio Tower" shipped:
+    // the label's 18pt font (sized for the 9-character "Floater 1" it used
+    // to hold) ran past the column's edge for the 12-character "Studio
+    // Tower" text.
+    const FONTS_XML = '<?xml version="1.0" encoding="UTF-8"?>'
+      + '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+      + '<fonts count="1"><font><b/><i/><sz val="18"/><color theme="1"/><name val="Calibri"/></font></fonts>'
+      + '</styleSheet>';
+    const fontsDoc = new win.DOMParser().parseFromString(FONTS_XML, 'application/xml');
+    const newFontIdx = win.dlAddFont(fontsDoc, 0, 12);
+    t.eq(newFontIdx, 1, 'the new font lands at the next free index');
+    const fontsEl = fontsDoc.getElementsByTagNameNS(win.DL_XNS, 'fonts')[0];
+    t.eq(fontsEl.getAttribute('count'), '2', 'fonts count is bumped to match');
+    const fontNodes = fontsEl.getElementsByTagNameNS(win.DL_XNS, 'font');
+    t.eq(fontNodes[1].getElementsByTagNameNS(win.DL_XNS, 'sz')[0].getAttribute('val'), '12', 'the new font carries the smaller size');
+    t.assert(fontNodes[1].getElementsByTagNameNS(win.DL_XNS, 'b').length === 1, 'bold is kept from the original font');
+    t.assert(fontNodes[1].getElementsByTagNameNS(win.DL_XNS, 'i').length === 1, 'italic is kept too');
+    t.eq(fontNodes[0].getElementsByTagNameNS(win.DL_XNS, 'sz')[0].getAttribute('val'), '18', 'the ORIGINAL font is untouched — this is a clone, not an edit');
   }
 };
