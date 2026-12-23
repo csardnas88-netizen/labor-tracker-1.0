@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Labor"/>
-<meta name="app-version" content="7.148.0"/>
+<meta name="app-version" content="7.149.0"/>
 <meta name="theme-color" content="#1B2230"/>
 <title>Labor</title>
 <link rel="manifest" href="./manifest.json"/>
@@ -4970,6 +4970,10 @@ function playConfettiSound(){
    can see, in plain language, what changed.
    ══════════════════════════════════════════════════════ */
 var CHANGELOG=[
+  {
+    v:'7.149.0', date:'2026-12-23',
+    fixes:['Carlos\'s follow-up on the Christmas preview shipped in 7.148.0: a separate text box reading straight off the Schedule Draft didn\'t look like part of Holiday Rotation\'s own grid, so he didn\'t register it as the answer even though the names were right there. The upcoming holiday now shows as a real extra column in the SAME grid — same blue "had it off" / outlined "worked" / dashed "no report" cells as New Year\'s, MLK, Memorial Day and the rest — marked with a gold ring and a small clock icon so it still reads as a preview, not confirmed history. Someone with no OTHER holiday-off record at all (nothing to show her in the historical columns) now correctly joins the roster the moment she has a real row on the upcoming date; the "Had / N" count and the amber/green tenure markers stay based on confirmed history only, so the preview never inflates either one.']
+  },
   {
     v:'7.148.0', date:'2026-12-17',
     fixes:['Carlos\'s real reports about Request Off: (1) Vacation\'s old "tap the first day, tap the last" 2-tap range shortcut silently discarded everything already picked the moment a third day was tapped — read as "it only lets me pick two." Every type now behaves the same simple way R-OFF/Flex always did: each tap just toggles that one day, never resetting anything. (2) Logging a second request for the SAME employee (often a different type right after the first) used to force re-searching her name from scratch, since saving cleared the employee selection along with the picked days. The employee now stays selected after Save — only the picked days reset. (3) HK Week\'s entries were read-only, so a wrong type logged there (his real example: Olga A as R-OFF instead of Vacation) meant no way to fix it from that screen. Tapping an entry now opens an edit dialog to change its type, which rewrites the Schedule cells the old type had written.'],
@@ -26790,33 +26794,16 @@ function _schedHolidayDayState(SCH,ds,bk,name){
 /* Carlos's real ask, 2026-12-17: Christmas Day was already right there
    in the week he'd just built, with real people marked off on it, but
    Holiday Rotation's own grid only ever counts a holiday once it's
-   actually happened — so it showed nothing for it at all yet. This
-   reads straight off the current Schedule Draft for the single
-   upcoming date (not the historical occurrences list above, and not
-   affected by the 1/2/3-yr window), so it can show up before the day
-   itself arrives — explicitly labeled as a live preview, since whoever
-   is marked off today could still change by the time it's real. Empty
-   string (nothing rendered) when that week isn't built yet, or nobody's
-   off, so this never prints an empty box. */
-function _schedHolidayUpcomingHtml(SCH,nextHoliday){
-  if(!nextHoliday)return '';
-  var day=SCH.days[nextHoliday.ds];
-  if(!day)return '';
-  var byCrew=[];
-  SCHED_BLOCKS.forEach(function(b){
-    var off=(day[b.key]||[]).filter(function(p){return schedIsOff(p[1]);}).map(function(p){return p[0];});
-    if(off.length)byCrew.push({label:b.label,names:off});
-  });
-  if(!byCrew.length)return '';
-  var html='<div style="border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:12px;background:var(--surface);">';
-  html+='<div style="font-size:10.5px;font-weight:800;color:var(--text1);margin-bottom:2px;">&#128197; '+escHtml(nextHoliday.label)+' ('+nextHoliday.date.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})+') &mdash; already scheduled off</div>';
-  html+='<div style="font-size:9.5px;color:var(--text3);margin-bottom:8px;">From the current Schedule Draft, before the day itself happens — this can still change.</div>';
-  byCrew.forEach(function(c){
-    html+='<div style="font-size:11px;margin-bottom:4px;"><span style="font-weight:700;color:var(--text2);">'+escHtml(c.label)+':</span> '+c.names.map(escHtml).join(', ')+'</div>';
-  });
-  html+='</div>';
-  return html;
-}
+   actually happened — so it showed nothing for it at all yet. First
+   version of this was a separate text summary read straight off the
+   current Schedule Draft; Carlos's follow-up, 2026-12-23, after it
+   shipped: it didn't look like part of the same feature sitting next to
+   the grid's own blue/outline/dashed cells, so it didn't register as
+   "the answer" even though the names were right there. Replaced by
+   folding the upcoming date in as a genuine extra column in
+   _buildHolidayRotationHTML itself (see displayOccurrences there) —
+   same cell styling, marked with a gold ring + clock icon instead of a
+   separate block. */
 /* Mirrors schedWeekendGap, but walking discrete holiday occurrences
    (newest first) instead of week-pairs — same "only count an occurrence
    she actually had a row for" rule, same reason (a crew she joined after
@@ -26908,20 +26895,42 @@ function _buildHolidayRotationHTML(SCH){
     +'<span style="display:flex;align-items:center;gap:5px;"><span style="width:13px;height:13px;border-radius:4px;background:#1565C0;"></span>Had it off</span>'
     +'<span style="display:flex;align-items:center;gap:5px;"><span style="width:13px;height:13px;border-radius:4px;border:1px solid var(--border2);"></span>Worked</span>'
     +'<span style="display:flex;align-items:center;gap:5px;"><span style="width:13px;height:13px;border-radius:4px;border:1px dashed var(--border);"></span>No report</span>'
+    +'<span style="display:flex;align-items:center;gap:5px;"><span style="width:13px;height:13px;border-radius:4px;background:#1565C0;box-shadow:0 0 0 1.5px var(--gold);"></span>Preview &#9203; — scheduled, not yet happened</span>'
     +'<span style="display:flex;align-items:center;gap:5px;"><span style="width:7px;height:7px;border-radius:50%;background:var(--yellow);"></span>Longest since her last holiday off</span>'
     +'<span style="display:flex;align-items:center;gap:5px;"><span style="width:7px;height:7px;border-radius:50%;background:var(--green);"></span>Suggested for the next holiday</span>'
     +'</div>';
 
-  html+=_schedHolidayUpcomingHtml(SCH,nextHoliday);
+  /* Carlos's real ask, 2026-12-23: Christmas was already in the week he'd
+     just built, with real people marked off on it, but this grid only
+     ever counts a holiday once it's actually happened — so it showed
+     nothing for it. A separate text summary (the first version of this)
+     didn't read as part of the same feature; he asked for it to look
+     exactly like every other holiday instead — one more column, same
+     blue/outline/dashed cells — so it's appended here as a genuine extra
+     column rather than a separate block. Still excluded from "Had / N"
+     and the worst/suggested-marker math below (both stay keyed off
+     `occurrences`, confirmed history only) since a day that hasn't
+     happened yet isn't a real tenure data point — only `displayOccurrences`
+     (used for layout/rendering) picks it up, and only when that week is
+     actually loaded (nothing to preview otherwise). */
+  var upcomingShown=!!(nextHoliday&&SCH.days[nextHoliday.ds]);
+  var displayOccurrences=occurrences.concat(upcomingShown?[nextHoliday]:[]);
+  /* The crew roster below is built from whichever dates it's handed —
+     someone with NO historical holiday-off record at all (a brand-new
+     hire, or simply no history loaded yet) still needs to show up once
+     she has a real row on the upcoming date, so that date joins the
+     roster lookup here even though it's deliberately excluded from the
+     occurrences/offCount math above. */
+  var rosterDates=upcomingShown?mostRecentFirst.concat([nextHoliday.ds]):mostRecentFirst;
 
-  if(!occurrences.length){
+  if(!occurrences.length&&!upcomingShown){
     html+='<div style="padding:20px;text-align:center;font-size:12px;color:var(--text3);">No holiday has happened yet within the loaded schedule.</div>';
     return html;
   }
 
   var cellPx=64;
   SCHED_BLOCKS.forEach(function(b){
-    var people=_schedCrewRef(SCH,b.key,mostRecentFirst).map(function(p){return p[0];});
+    var people=_schedCrewRef(SCH,b.key,rosterDates).map(function(p){return p[0];});
     if(!people.length)return;
     var collapsed=!!schedHolidayRotationCollapsed[b.key];
 
@@ -26965,12 +26974,13 @@ function _buildHolidayRotationHTML(SCH){
       +'<span style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;">'+escHtml(b.label)+'</span>'
       +'<span style="font-size:10px;color:rgba(255,255,255,.5);">'+people.length+' people &#8201;'+(collapsed?'&#9656;':'&#9662;')+'</span></div>';
     if(!collapsed){
-      html+='<div style="overflow-x:auto;"><div style="min-width:'+(170+occurrences.length*cellPx+100)+'px;">';
-      html+='<div style="display:grid;grid-template-columns:minmax(150px,1fr) repeat('+occurrences.length+','+cellPx+'px) 92px;gap:4px;padding:6px 14px 8px;background:var(--surface);border-bottom:1px solid var(--border);">';
+      html+='<div style="overflow-x:auto;"><div style="min-width:'+(170+displayOccurrences.length*cellPx+100)+'px;">';
+      html+='<div style="display:grid;grid-template-columns:minmax(150px,1fr) repeat('+displayOccurrences.length+','+cellPx+'px) 92px;gap:4px;padding:6px 14px 8px;background:var(--surface);border-bottom:1px solid var(--border);">';
       html+='<div></div>';
-      occurrences.forEach(function(o){
-        html+='<div style="text-align:center;"><div style="font-size:8.5px;font-weight:700;color:var(--text3);text-transform:uppercase;line-height:1.2;">'
-          +escHtml(SCHED_HOLIDAY_ABBR[o.key]||o.label)+'</div>'
+      displayOccurrences.forEach(function(o){
+        var upcoming=(upcomingShown&&o===nextHoliday);
+        html+='<div style="text-align:center;" title="'+(upcoming?'Not yet happened — from the current Schedule Draft, can still change':'')+'"><div style="font-size:8.5px;font-weight:700;color:'+(upcoming?'var(--gd)':'var(--text3)')+';text-transform:uppercase;line-height:1.2;">'
+          +escHtml(SCHED_HOLIDAY_ABBR[o.key]||o.label)+(upcoming?' &#9203;':'')+'</div>'
           +'<div style="font-size:8px;color:var(--text3);">'+o.date.getFullYear()+'</div></div>';
       });
       html+='<div style="text-align:center;font-size:8.5px;font-weight:700;color:var(--text3);text-transform:uppercase;">Had / '+occurrences.length+'</div>';
@@ -26978,15 +26988,22 @@ function _buildHolidayRotationHTML(SCH){
 
       people.forEach(function(nm){
         var offCount=0,cellsHtml='';
-        occurrences.forEach(function(o){
+        displayOccurrences.forEach(function(o){
+          var upcoming=(upcomingShown&&o===nextHoliday);
           var state=_schedHolidayDayState(SCH,o.ds,b.key,nm);
-          if(state==='off')offCount++;
+          if(state==='off'&&!upcoming)offCount++;
           var cls=state==='off'?'full':(state==='work'?'work':'none');
           var S={full:{bg:'#1565C0',border:'#1565C0'},work:{bg:'transparent',border:'var(--border2)'},none:{bg:'transparent',border:'var(--border)'}};
           var styleExtra=cls==='none'?'border-style:dashed;':'';
-          cellsHtml+='<div title="'+escHtml(o.label)+' '+o.date.getFullYear()+'" style="height:20px;border-radius:4px;background:'+S[cls].bg+';border:1px solid '+S[cls].border+';'+styleExtra+'"></div>';
+          /* The upcoming column keeps the exact same off/work/none colors
+             (so "is she off" reads the same at a glance) but gets its own
+             gold dashed ring on top, same visual language as the header's
+             clock icon — marks the whole column as a preview, not a
+             second meaning for the cell colors themselves. */
+          if(upcoming)styleExtra+='box-shadow:0 0 0 1.5px var(--gold);';
+          cellsHtml+='<div title="'+escHtml(o.label)+' '+o.date.getFullYear()+(upcoming?' — not yet happened, can still change':'')+'" style="height:20px;border-radius:4px;background:'+S[cls].bg+';border:1px solid '+S[cls].border+';'+styleExtra+'"></div>';
         });
-        html+='<div style="display:grid;grid-template-columns:minmax(150px,1fr) repeat('+occurrences.length+','+cellPx+'px) 92px;gap:4px;padding:6px 14px;align-items:center;border-bottom:1px solid var(--border);">';
+        html+='<div style="display:grid;grid-template-columns:minmax(150px,1fr) repeat('+displayOccurrences.length+','+cellPx+'px) 92px;gap:4px;padding:6px 14px;align-items:center;border-bottom:1px solid var(--border);">';
         html+='<div style="display:flex;align-items:center;gap:6px;min-width:0;">'
           +(nm===worstName?'<span style="width:7px;height:7px;border-radius:50%;background:var(--yellow);flex-shrink:0;" title="Longest since her last holiday off"></span>':'')
           +(nm===suggestedName?'<span style="width:7px;height:7px;border-radius:50%;background:var(--green);flex-shrink:0;" title="Suggested for the next holiday'+(nextHoliday?(': '+escHtml(nextHoliday.label)):'')+'"></span>':'')
