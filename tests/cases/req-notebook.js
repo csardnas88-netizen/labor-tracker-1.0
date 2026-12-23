@@ -173,30 +173,31 @@ module.exports = {
     let list2 = win.loadReqNotebook();
     t.assert(list2.some((r) => r.name === 'Karla Varela' && r.dates.includes(dates[4])), 'the tapped day is saved');
 
-    // Vacation: first tap sets the range anchor, second tap fills the whole range in between (inclusive).
+    // Vacation used to have its own 2-tap "first day, last day" range
+    // shortcut (rnRangeAnchor) — Carlos's real report, 2026-12-17: a
+    // third tap silently started a brand-new range instead of adding to
+    // it, discarding whatever was already picked, which read as "it
+    // only lets me pick two." Removed in favor of the same toggle every
+    // other type already used: each tap just adds or removes that one
+    // day, however many taps it takes.
     win.rnPickedDates = [];
     win.rnSelectedType = 'vac';
     win.renderReqNotebook();
     selectRn(win, 'Karla Varela', 'gra', 'AM Room Attendant');
     win.rnCalTap(dates[0]);
-    t.eq(win.rnPickedDates.join(','), dates[0], 'the first tap alone just picks that one day, awaiting the second tap');
-    t.eq(win.rnRangeAnchor, dates[0]);
+    t.eq(win.rnPickedDates.join(','), dates[0], 'a single tap picks just that one day');
+    win.rnCalTap(dates[1]);
     win.rnCalTap(dates[2]);
-    t.eq(win.rnPickedDates.join(','), [dates[0], dates[1], dates[2]].join(','), 'the second tap fills in every day between the two, inclusive');
-    t.eq(win.rnRangeAnchor, null, 'the anchor clears once the range is confirmed, ready for a fresh range next time');
+    t.eq(win.rnPickedDates.join(','), [dates[0], dates[1], dates[2]].join(','), 'tapping each day in the span picks all three — no 2-tap shortcut needed');
+    win.rnCalTap(dates[4]);
+    t.eq(win.rnPickedDates.length, 4, "a 4th (non-contiguous) tap ADDS to the set — it doesn't start a fresh range and discard the first three");
+    win.rnCalTap(dates[4]);
+    t.eq(win.rnPickedDates.join(','), [dates[0], dates[1], dates[2]].join(','), 'tapping that same day again toggles it back off, leaving the other three untouched');
     win.rnAddRequest();
     list2 = win.loadReqNotebook();
     const vacEntry = list2.find((r) => r.type === 'vac' && r.dates.length === 3);
-    t.assert(!!vacEntry, 'the whole tapped range is saved as one Vacation entry');
+    t.assert(!!vacEntry, 'the three tapped days are saved as one Vacation entry');
     t.eq(vacEntry.dates.join(','), [dates[0], dates[1], dates[2]].join(','), 'day by day, not just the two endpoints');
-
-    // Tapping the LATER day first still produces the same range, in order.
-    win.rnPickedDates = [];
-    win.rnSelectedType = 'vac';
-    win.renderReqNotebook();
-    win.rnCalTap(dates[2]);
-    win.rnCalTap(dates[0]);
-    t.eq(win.rnPickedDates.join(','), [dates[0], dates[1], dates[2]].join(','), 'tap order does not matter — the range always comes out chronological');
 
     // ── Selecting an employee survives a Request-type toggle (the bug that motivated promoting selection to JS state) ──
     win.rnPickedDates = [];
@@ -210,9 +211,7 @@ module.exports = {
     win.rnSetType('roff');
 
     // ── A day already picked under one type does not carry into another —
-    // found live: switching to Vacation after picking an R-OFF day left it
-    // highlighted on screen looking like a confirmed range anchor, but the
-    // next tap silently wiped it instead of completing a range from it. ──
+    // 5 Vacation days requested isn't also 5 R-OFF days. ──
     win.rnPickedDates = [];
     win.rnSelectedType = 'roff';
     win.renderReqNotebook();
@@ -220,7 +219,6 @@ module.exports = {
     t.assert(win.rnPickedDates.includes(dates[0]), 'a day picked under R-OFF is in the set');
     win.rnSetType('vac');
     t.eq(win.rnPickedDates.length, 0, 'switching type clears the picked-days set — nothing ambiguous carries over');
-    t.eq(win.rnRangeAnchor, null);
     win.rnSetType('roff');
 
     // ── Capture-time cover-chain conflict (Phase 3) — reads the exact

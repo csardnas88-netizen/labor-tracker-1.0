@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Labor"/>
-<meta name="app-version" content="7.147.0"/>
+<meta name="app-version" content="7.148.0"/>
 <meta name="theme-color" content="#1B2230"/>
 <title>Labor</title>
 <link rel="manifest" href="./manifest.json"/>
@@ -4970,6 +4970,11 @@ function playConfettiSound(){
    can see, in plain language, what changed.
    ══════════════════════════════════════════════════════ */
 var CHANGELOG=[
+  {
+    v:'7.148.0', date:'2026-12-17',
+    fixes:['Carlos\'s real reports about Request Off: (1) Vacation\'s old "tap the first day, tap the last" 2-tap range shortcut silently discarded everything already picked the moment a third day was tapped — read as "it only lets me pick two." Every type now behaves the same simple way R-OFF/Flex always did: each tap just toggles that one day, never resetting anything. (2) Logging a second request for the SAME employee (often a different type right after the first) used to force re-searching her name from scratch, since saving cleared the employee selection along with the picked days. The employee now stays selected after Save — only the picked days reset. (3) HK Week\'s entries were read-only, so a wrong type logged there (his real example: Olga A as R-OFF instead of Vacation) meant no way to fix it from that screen. Tapping an entry now opens an edit dialog to change its type, which rewrites the Schedule cells the old type had written.'],
+    features:['Holiday Rotation now previews who\'s already scheduled off for the NEXT holiday, straight from the current Schedule Draft — Carlos\'s real case: Christmas Day was already in the week he\'d just built, with real people marked off on it, but the rotation grid only ever counts a holiday once it\'s actually happened, so it showed nothing for it yet. Clearly labeled as a live preview (it can still change before the day arrives), separate from the confirmed historical grid below it.']
+  },
   {
     v:'7.147.0', date:'2026-12-08',
     fixes:['Carlos\'s real report right after the "Studio Tower" cells shipped: the label text ran past the edge of its cell, cut off mid-word ("Studio Towe"). The font was still the original one sized for the 9-character "Floater 1/2/3" it used to say — 18pt bold italic — which the 12-character "Studio Tower" simply doesn\'t fit at. Shrunk to 12pt (same bold italic look, same yellow fill, same border), cloned the same additive way as the fill itself so nothing already in the template is touched.']
@@ -26782,6 +26787,36 @@ function _schedHolidayDayState(SCH,ds,bk,name){
   if(v==='')return 'none';
   return schedIsOff(v)?'off':'work';
 }
+/* Carlos's real ask, 2026-12-17: Christmas Day was already right there
+   in the week he'd just built, with real people marked off on it, but
+   Holiday Rotation's own grid only ever counts a holiday once it's
+   actually happened — so it showed nothing for it at all yet. This
+   reads straight off the current Schedule Draft for the single
+   upcoming date (not the historical occurrences list above, and not
+   affected by the 1/2/3-yr window), so it can show up before the day
+   itself arrives — explicitly labeled as a live preview, since whoever
+   is marked off today could still change by the time it's real. Empty
+   string (nothing rendered) when that week isn't built yet, or nobody's
+   off, so this never prints an empty box. */
+function _schedHolidayUpcomingHtml(SCH,nextHoliday){
+  if(!nextHoliday)return '';
+  var day=SCH.days[nextHoliday.ds];
+  if(!day)return '';
+  var byCrew=[];
+  SCHED_BLOCKS.forEach(function(b){
+    var off=(day[b.key]||[]).filter(function(p){return schedIsOff(p[1]);}).map(function(p){return p[0];});
+    if(off.length)byCrew.push({label:b.label,names:off});
+  });
+  if(!byCrew.length)return '';
+  var html='<div style="border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:12px;background:var(--surface);">';
+  html+='<div style="font-size:10.5px;font-weight:800;color:var(--text1);margin-bottom:2px;">&#128197; '+escHtml(nextHoliday.label)+' ('+nextHoliday.date.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})+') &mdash; already scheduled off</div>';
+  html+='<div style="font-size:9.5px;color:var(--text3);margin-bottom:8px;">From the current Schedule Draft, before the day itself happens — this can still change.</div>';
+  byCrew.forEach(function(c){
+    html+='<div style="font-size:11px;margin-bottom:4px;"><span style="font-weight:700;color:var(--text2);">'+escHtml(c.label)+':</span> '+c.names.map(escHtml).join(', ')+'</div>';
+  });
+  html+='</div>';
+  return html;
+}
 /* Mirrors schedWeekendGap, but walking discrete holiday occurrences
    (newest first) instead of week-pairs — same "only count an occurrence
    she actually had a row for" rule, same reason (a crew she joined after
@@ -26876,6 +26911,8 @@ function _buildHolidayRotationHTML(SCH){
     +'<span style="display:flex;align-items:center;gap:5px;"><span style="width:7px;height:7px;border-radius:50%;background:var(--yellow);"></span>Longest since her last holiday off</span>'
     +'<span style="display:flex;align-items:center;gap:5px;"><span style="width:7px;height:7px;border-radius:50%;background:var(--green);"></span>Suggested for the next holiday</span>'
     +'</div>';
+
+  html+=_schedHolidayUpcomingHtml(SCH,nextHoliday);
 
   if(!occurrences.length){
     html+='<div style="padding:20px;text-align:center;font-size:12px;color:var(--text3);">No holiday has happened yet within the loaded schedule.</div>';
@@ -31100,7 +31137,12 @@ function rnWeekBoardHtml(){
     if(!entries.length)html+='<div style="min-height:6px;"></div>';
     entries.forEach(function(en){
       var col=RN_TYPE_COLOR[en.type]||RN_TYPE_COLOR.roff;
-      html+='<div style="background:'+col.bg+';color:'+col.text+';border-radius:8px;padding:5px 3px;margin-bottom:4px;text-align:center;">'
+      /* Carlos's real ask, 2026-12-17: checking this board against his
+         paper notebook, he often spots a wrong type logged (his real
+         example: Olga A as R-OFF instead of Vacation) — tapping the
+         chip right here opens the edit so he can fix it on the spot,
+         no need to hunt for her elsewhere. */
+      html+='<div onclick="rnOpenEditEntry('+en.id+')" title="Tap to edit" style="cursor:pointer;background:'+col.bg+';color:'+col.text+';border-radius:8px;padding:5px 3px;margin-bottom:4px;text-align:center;">'
         +'<div style="font-size:10px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">'+escHtml(en.name)+'</div>'
         +'<div style="font-size:8px;font-weight:700;opacity:.85;">'+rnTypeLabel(en.type).toUpperCase()+'</div></div>';
     });
@@ -31177,19 +31219,21 @@ function rnRefreshPickedDays(){
 }
 function rnRemovePickedDay(ds){
   rnPickedDates=rnPickedDates.filter(function(d){return d!==ds;});
-  if(rnRangeAnchor===ds)rnRangeAnchor=null;
   rnRefreshPickedDays();
   rnRenderCal();
   rnRefreshAlerts();
 }
 /* ── tap calendar (Libreta Phase 2) ── Replaces the plain date-input +
    "Add day"/"Add range" flow with the same tap-a-day interaction
-   Schedule Builder's own capture calendar uses. R-OFF/Flex: each tap
+   Schedule Builder's own capture calendar uses. Every type: each tap
    toggles that day in/out of the picked set — pick as many as needed.
-   Vacation: the first tap sets the range anchor; the second tap fills
-   in every day between the two (inclusive, regardless of which one was
-   tapped first); tapping a third time starts a new range from scratch. */
-var rnCalYear=null, rnCalMonth=null, rnRangeAnchor=null;
+   Vacation used to have its own 2-tap "first day, last day" range
+   shortcut; Carlos's real report, 2026-12-17: a third tap silently
+   started a new range instead of adding to it, discarding whatever was
+   already picked, which read as "it only lets me pick two." Removed in
+   favor of this same toggle-every-type behavior, his explicit choice
+   over keeping the shortcut and merely making a 3rd+ tap additive. */
+var rnCalYear=null, rnCalMonth=null;
 function rnCalInit(){
   if(rnCalYear==null){
     var d=new Date();
@@ -31202,23 +31246,17 @@ function rnCalNav(delta){
   rnCalYear=d.getFullYear(); rnCalMonth=d.getMonth();
   rnRenderCal();
 }
+/* Carlos's real report, 2026-12-17: Vacation's old 2-tap range (tap the
+   first day, tap the last, the whole span fills in) felt like it "only
+   let him pick two" — a third tap started a brand-new range instead of
+   adding to the set, silently discarding whatever he'd already picked.
+   Asked directly: he wants every type to behave the same simple way
+   R-OFF/Flex already did — each tap toggles that one day in or out,
+   never resetting anything already picked. A 5-day vacation request
+   just means tapping all 5 days; nothing is lost by tapping a 6th. */
 function rnCalTap(ds){
-  if(rnSelectedType==='vac'){
-    if(!rnRangeAnchor){
-      rnRangeAnchor=ds;
-      rnPickedDates=[ds];
-    } else {
-      var a=parseLocalDate(rnRangeAnchor), b=parseLocalDate(ds);
-      var start=a<=b?a:b, end=a<=b?b:a;
-      var out=[],d=new Date(start),guard=0;
-      while(d<=end&&guard++<400){ out.push(dateStr(d)); d.setDate(d.getDate()+1); }
-      rnPickedDates=out;
-      rnRangeAnchor=null;
-    }
-  } else {
-    var idx=rnPickedDates.indexOf(ds);
-    if(idx===-1)rnPickedDates.push(ds); else rnPickedDates.splice(idx,1);
-  }
+  var idx=rnPickedDates.indexOf(ds);
+  if(idx===-1)rnPickedDates.push(ds); else rnPickedDates.splice(idx,1);
   rnRenderCal();
   rnRefreshPickedDays();
   rnRefreshAlerts();
@@ -31246,15 +31284,12 @@ function rnCalHtml(){
     var dObj=new Date(rnCalYear,rnCalMonth,day);
     var ds=dateStr(dObj);
     var picked=rnPickedDates.indexOf(ds)!==-1;
-    var isAnchor=(rnSelectedType==='vac'&&rnRangeAnchor===ds);
     var isToday=(ds===todayDs);
     var bg=picked?'var(--navy)':'transparent';
     var fg=picked?'#fff':(isToday?'var(--gd)':'var(--text1)');
-    var border=isAnchor?'1.5px solid var(--gold)':'1px solid transparent';
-    html+='<div onclick="rnCalTap(\''+ds+'\')" style="text-align:center;padding:6px 0;border-radius:6px;font-size:11px;font-weight:'+(picked||isToday?'800':'600')+';cursor:pointer;background:'+bg+';color:'+fg+';border:'+border+';">'+day+'</div>';
+    html+='<div onclick="rnCalTap(\''+ds+'\')" style="text-align:center;padding:6px 0;border-radius:6px;font-size:11px;font-weight:'+(picked||isToday?'800':'600')+';cursor:pointer;background:'+bg+';color:'+fg+';border:1px solid transparent;">'+day+'</div>';
   }
   html+='</div>';
-  if(rnSelectedType==='vac')html+='<div style="font-size:9.5px;color:var(--text3);margin-top:6px;">Vacation: tap the first day, then the last day — the whole range fills in.</div>';
   html+='</div>';
   return html;
 }
@@ -31265,16 +31300,10 @@ function rnRenderCal(){
 function rnSetType(t){
   if(t===rnSelectedType)return;
   rnSelectedType=t;
-  rnRangeAnchor=null;
-  /* R-OFF/Flex's multi-day set and Vacation's range mean different
-     things — carrying picked days across a type switch produced a real
-     bug found live: a day picked under R-OFF stayed highlighted after
-     switching to Vacation, looking like it was already the range
-     anchor, but the next tap silently wiped it instead of completing a
-     range from it (rnRangeAnchor had just been cleared above, so that
-     tap started a brand-new anchor). Clearing here makes every type
-     switch start day-picking fresh, so there's nothing ambiguous left
-     on screen to misread. */
+  /* Each type's picked days mean something different (5 Vacation days
+     requested isn't also 5 R-OFF days) — switching type starts the day
+     picker fresh rather than carrying the old selection over under a
+     new meaning. */
   rnPickedDates=[];
   renderReqNotebook();
 }
@@ -31403,8 +31432,13 @@ function rnAddRequest(){
   list.unshift(entry);
   saveReqNotebook(list);
   rnPickedDates=[];
-  rnRangeAnchor=null;
-  rnSelName=''; rnSelCrewKey=''; rnSelCrewLabel='';
+  /* Carlos's real ask, 2026-12-17: the SAME employee often needs a
+     second request logged right after the first — e.g. 5 days of
+     Vacation, then 2 more days of R-OFF for her — and re-typing/
+     re-finding her name every time was the actual friction. The
+     employee selection now survives a save; only the picked days
+     clear, so the next request just needs a type (if different) and
+     new days tapped in. */
   showToast(msg);
   renderReqNotebook();
 }
@@ -31422,6 +31456,64 @@ function rnDeleteRequest(id){
      would silently resurrect it. Same fix Call-Offs already needed. */
   addDeletedId('req_notebook_deleted_ids',id);
   showToast('Request removed');
+  renderReqNotebook();
+}
+/* Carlos's real ask, 2026-12-17: checking HK Week against his paper
+   notebook, he often finds one logged as the wrong type (his real
+   example: Olga A marked R-OFF when it should have been Vacation) —
+   tapping her chip right there should let him fix it, not force a
+   delete-and-redo. Only the TYPE is editable here (what he actually
+   asked for); the dates stay the same. Clears whatever the OLD type
+   wrote to the Schedule for these exact dates, then writes the new
+   type in — same two calls rnDeleteRequest + rnAddRequest would make
+   between them, just without actually deleting the entry (keeps its
+   id, capturedBy/capturedAt history intact). */
+var _rnEditId=null, _rnEditType=null;
+function rnOpenEditEntry(id){
+  var entry=loadReqNotebook().filter(function(r){return r.id===id;})[0];
+  if(!entry)return;
+  _rnEditId=id; _rnEditType=entry.type;
+  var overlay=document.createElement('div');
+  overlay.id='rnEditModal';
+  overlay.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;';
+  overlay.innerHTML='<div style="background:var(--sur);border-radius:14px;padding:22px;width:100%;max-width:380px;box-shadow:0 20px 60px rgba(0,0,0,.2);">'
+    +'<div style="font-size:15px;font-weight:800;color:var(--ink-strong);margin-bottom:4px;">Edit request</div>'
+    +'<div style="font-size:12px;color:var(--text3);margin-bottom:16px;">'+escHtml(entry.name)+' &middot; '+escHtml((entry.dates||[]).join(', '))+'</div>'
+    +'<label style="font-size:10.5px;font-weight:700;color:var(--text2);display:block;margin-bottom:6px;">Request type</label>'
+    +'<div id="rnEditTypeRow" style="display:flex;gap:6px;margin-bottom:20px;">'+rnEditTypeRowHtml()+'</div>'
+    +'<div style="display:flex;gap:8px;">'
+    +'<button onclick="document.getElementById(\'rnEditModal\').remove()" style="flex:1;padding:11px;border:1.5px solid var(--border);background:var(--sur);border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;color:var(--text2);">Cancel</button>'
+    +'<button onclick="rnSaveEditEntry()" style="flex:2;padding:11px;background:var(--navy);color:var(--on-fill);border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;">Save</button>'
+    +'</div></div>';
+  document.body.appendChild(overlay);
+}
+function rnEditTypeRowHtml(){
+  return ['roff','flex','vac'].map(function(t){
+    var col=RN_TYPE_COLOR[t];
+    var active=(_rnEditType===t);
+    return '<button type="button" onclick="rnEditEntrySetType(\''+t+'\')" style="flex:1;padding:8px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;border:1.5px solid '+(active?col.dot:'var(--border)')+';background:'+(active?col.bg:'var(--sur)')+';color:'+(active?col.text:'var(--text1)')+';">'+rnTypeLabel(t)+'</button>';
+  }).join('');
+}
+function rnEditEntrySetType(t){
+  _rnEditType=t;
+  var row=document.getElementById('rnEditTypeRow');
+  if(row)row.innerHTML=rnEditTypeRowHtml();
+}
+function rnSaveEditEntry(){
+  var id=_rnEditId;
+  var list=loadReqNotebook();
+  var entry=list.filter(function(r){return r.id===id;})[0];
+  if(!entry){ var m0=document.getElementById('rnEditModal'); if(m0)m0.remove(); return; }
+  if(_rnEditType!==entry.type){
+    if((entry.writtenDates||[]).length)reqClearFromSchedule(entry.name,entry.crewKey,entry.writtenDates,entry.type);
+    var res=reqWriteToSchedule(entry.name,entry.crewKey,entry.dates,_rnEditType);
+    entry.type=_rnEditType;
+    entry.writtenDates=res.written;
+    entry.missingDates=res.missing;
+    saveReqNotebook(list);
+    showToast('Request updated');
+  }
+  var m=document.getElementById('rnEditModal'); if(m)m.remove();
   renderReqNotebook();
 }
 function renderReqNotebook(){
