@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Labor"/>
-<meta name="app-version" content="7.153.0"/>
+<meta name="app-version" content="7.155.0"/>
 <meta name="theme-color" content="#1B2230"/>
 <title>Labor</title>
 <link rel="manifest" href="./manifest.json"/>
@@ -1167,7 +1167,8 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
 #tasks-app .tk-list-col{flex:2 1 420px;min-width:0;}
 #tasks-app .tk-detail-col{flex:1 1 340px;min-width:280px;max-width:420px;border-left:1px solid #E1E6E6;padding-left:24px;}
 #tasks-app .tk-summary{font-size:15px;color:#5F6673;margin:4px 0 14px;}
-#tasks-app .tk-row{display:flex;align-items:flex-start;gap:4px;padding:10px 4px;border-bottom:1px solid #E8ECEC;cursor:pointer;border-radius:8px;}
+#tasks-app .tk-row-block{border-bottom:1px solid #E8ECEC;}
+#tasks-app .tk-row{display:flex;align-items:flex-start;gap:4px;padding:10px 4px;cursor:pointer;border-radius:8px;}
 #tasks-app .tk-row:hover{background:#F6F8F8;}
 #tasks-app .tk-row.sel{background:#EFF5F3;}
 #tasks-app .tk-check{flex-shrink:0;width:40px;height:44px;margin-left:-9px;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;}
@@ -1175,6 +1176,13 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
 #tasks-app .tk-row-title{font-size:16px;font-weight:500;line-height:1.35;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;}
 #tasks-app .tk-row-meta{font-size:14px;color:#5F6673;margin-top:3px;}
 #tasks-app .tk-pill-high{padding:2px 8px;border-radius:10px;background:#FDEBE3;color:#A1350F;font-size:13px;font-weight:600;}
+#tasks-app .tk-pill-steps{padding:2px 8px;border-radius:10px;background:#EFF5F3;color:#0B6E5A;font-size:13px;font-weight:600;}
+#tasks-app .tk-row-steps{padding:0 4px 10px 40px;display:flex;flex-direction:column;gap:5px;}
+#tasks-app .tk-row-step{display:flex;align-items:center;gap:8px;}
+#tasks-app .tk-row-step-check{border:0;background:transparent;padding:0;cursor:pointer;flex-shrink:0;}
+#tasks-app .tk-row-step-title{font-size:13.5px;color:#5F6673;flex:1;min-width:0;}
+#tasks-app .tk-row-step-title.done{color:#8A939E;text-decoration:line-through;}
+#tasks-app .tk-row-step-avatar{flex-shrink:0;}
 #tasks-app .tk-due-today{color:#A1350F;font-weight:600;}
 #tasks-app .tk-empty{padding:40px 4px;font-size:16px;color:#5F6673;text-align:center;}
 #tasks-app .tk-error{padding:14px 4px;font-size:14px;color:#A1350F;}
@@ -1188,7 +1196,22 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
 #tasks-app .tk-complete-btn:disabled{opacity:.6;cursor:default;}
 #tasks-app .tk-fields{display:grid;grid-template-columns:90px minmax(0,1fr);gap:6px 12px;align-items:center;font-size:15px;margin-bottom:18px;}
 #tasks-app .tk-fields label{color:#5F6673;}
-#tasks-app .tk-fields select,#tasks-app .tk-fields input[type=date]{height:40px;padding:0 4px;border:0;border-radius:8px;background:#F5F7F7;color:#1B2028;font-size:15px;font-weight:500;width:100%;}
+#tasks-app .tk-fields select{height:40px;padding:0 4px;border:0;border-radius:8px;background:#F5F7F7;color:#1B2028;font-size:15px;font-weight:500;width:100%;}
+#tasks-app .tk-due-wrap{position:relative;}
+#tasks-app .tk-due-btn{height:40px;width:100%;padding:0 10px;border:0;border-radius:8px;background:#F5F7F7;color:#1B2028;font-size:15px;font-weight:500;text-align:left;cursor:pointer;font-family:Figtree,system-ui,sans-serif;}
+#tasks-app .tk-due-cal{position:absolute;top:44px;left:0;z-index:30;width:246px;background:#fff;border:1px solid #E1E6E6;border-radius:14px;box-shadow:0 10px 28px rgba(27,32,40,.2);padding:12px;}
+#tasks-app .tk-due-cal-head{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:700;color:#1B2028;margin-bottom:8px;}
+#tasks-app .tk-due-cal-nav{border:0;background:transparent;font-size:17px;line-height:1;color:#5F6673;cursor:pointer;padding:3px 9px;border-radius:6px;}
+#tasks-app .tk-due-cal-nav:hover{background:#F5F7F7;}
+#tasks-app .tk-due-cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);font-size:10.5px;font-weight:700;color:#8A939E;text-align:center;margin-bottom:4px;}
+#tasks-app .tk-due-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;}
+#tasks-app .tk-due-cal-day,#tasks-app .tk-due-cal-blank{height:28px;}
+#tasks-app .tk-due-cal-day{border:0;background:transparent;border-radius:50%;font-size:13px;color:#1B2028;cursor:pointer;font-family:Figtree,system-ui,sans-serif;}
+#tasks-app .tk-due-cal-day:hover{background:#F5F7F7;}
+#tasks-app .tk-due-cal-day.today{font-weight:700;color:#0B6E5A;}
+#tasks-app .tk-due-cal-day.sel{background:#0B6E5A;color:#fff;}
+#tasks-app .tk-due-cal-foot{display:flex;justify-content:space-between;margin-top:10px;padding-top:8px;border-top:1px solid #E8ECEC;}
+#tasks-app .tk-due-cal-link{border:0;background:transparent;color:#0B6E5A;font-size:13px;font-weight:600;cursor:pointer;padding:4px 2px;font-family:Figtree,system-ui,sans-serif;}
 #tasks-app .tk-timebox{background:#F5F7F7;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.4;margin-bottom:18px;}
 #tasks-app .tk-timebox-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;}
 #tasks-app .tk-timebox-val{font-size:22px;font-weight:700;letter-spacing:-.01em;}
@@ -1235,6 +1258,8 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
 #tasks-app .tk-color-opt{width:24px;height:24px;padding:0;border-radius:50%;border:2px solid transparent;cursor:pointer;}
 #tasks-app .tk-color-opt.sel{border-color:#1B2028;}
 #tasks-app .tk-save-err{font-size:12px;color:#A1350F;margin-top:-10px;margin-bottom:12px;}
+#tasks-app .tk-delete-btn{display:block;margin:28px 0 0;border:0;background:transparent;color:#A1350F;font-size:13px;font-weight:600;cursor:pointer;padding:6px 2px;font-family:Figtree,system-ui,sans-serif;}
+#tasks-app .tk-delete-btn:hover{text-decoration:underline;}
 @media (max-width:760px){
   #tasks-app .tk-layout{display:block;}
   #tasks-app .tk-detail-col{border-left:0;padding-left:0;max-width:none;display:none;}
@@ -5021,6 +5046,14 @@ function playConfettiSound(){
    can see, in plain language, what changed.
    ══════════════════════════════════════════════════════ */
 var CHANGELOG=[
+  {
+    v:'7.155.0', date:'2026-12-24',
+    features:['Tasks: a task can now be deleted (with a confirmation first) from its detail panel. Subtasks also show right under a task in the main list now, not just inside it — a progress pill ("1/3"), each subtask checkable right there, and the avatar of whoever completed it, so the whole team can see progress at a glance.']
+  },
+  {
+    v:'7.154.0', date:'2026-12-24',
+    features:['Tasks: the Due date is now a real calendar — tap it and a month grid pops open to pick a day (with quick "Today" and "Clear" links), instead of typing a date by hand.']
+  },
   {
     v:'7.153.0', date:'2026-12-24',
     features:['Tasks, "más profesional, como Asana": every task now has a free-text Description, a Subtasks checklist (add one, check it off, reopen it — with a live "2/5" progress count), and a Comments thread (who said what, and when, permanent once posted). All three live right in the task\'s own detail panel, synced live between managers the same as everything else in Tasks.']
@@ -21534,7 +21567,8 @@ var TK_STATE={
   members:[], membersById:{},
   items:[], steps:[], comments:[],
   tab:'all', sel:null,
-  myId:'', avatarPickerOpen:false
+  myId:'', avatarPickerOpen:false,
+  dueCalOpen:false, dueCalMonth:null
 };
 var _tkChannel=null;
 /* [outer halo, inner solid] — vivid on purpose (Carlos's ask: a bolder
@@ -21594,6 +21628,22 @@ function tkDueLabel(dueDate){
   if(dueDate===today)return 'Today';
   if(dueDate===tkAddDaysISO(today,1))return 'Tomorrow';
   return tkFormatDateShort(dueDate);
+}
+/* due_date is a plain Postgres "date" (no timezone component), so
+   calendar-grid math uses the local Date(year,monthIndex,day)
+   constructor throughout — unlike parsing an ISO date STRING (new
+   Date('2026-01-01')), which Carlos's earlier Chicago-timezone bugs
+   showed gets read as UTC midnight and can land on the wrong day. */
+function tkCalGridDays(year,monthIndex){
+  var startWeekday=new Date(year,monthIndex,1).getDay();
+  var daysInMonth=new Date(year,monthIndex+1,0).getDate();
+  var cells=[];
+  for(var i=0;i<startWeekday;i++)cells.push(null);
+  for(var d=1;d<=daysInMonth;d++)cells.push(d);
+  return cells;
+}
+function tkYmd(year,monthIndex,day){
+  return year+'-'+String(monthIndex+1).padStart(2,'0')+'-'+String(day).padStart(2,'0');
 }
 function tkFmtDateTime(iso){
   if(!iso)return '';
@@ -21803,7 +21853,10 @@ function tkRowHtml(t,sel){
     metaHtml=dueLbl==='No date'?'no date':(dueLbl==='Today'?'<span class="tk-due-today">due today</span>':'due '+dueLbl);
   }
   var isSel=sel&&sel.id===t.id;
-  return '<div class="tk-row'+(isSel?' sel':'')+'">'
+  var steps=tkStepsForTask(t.id);
+  var prog=tkStepProgress(steps);
+  var html='<div class="tk-row-block">';
+  html+='<div class="tk-row'+(isSel?' sel':'')+'">'
     +'<button class="tk-check" onclick="event.stopPropagation();tkToggleComplete(\''+t.id+'\')" aria-label="'+(t.completed_at?'Reopen':'Mark complete')+': '+escHtml(t.title)+'">'
     +'<span style="width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;'
     +(t.completed_at?'background:#0B6E5A;color:#fff;':'background:#fff;border:1.6px solid #6B7480;color:transparent;')+'">&#10003;</span>'
@@ -21811,11 +21864,31 @@ function tkRowHtml(t,sel){
     +'<div class="tk-row-body" onclick="tkSelect(\''+t.id+'\')">'
     +'<div class="tk-row-title"><span>'+escHtml(t.title)+'</span>'
     +(t.priority==='high'&&!t.completed_at?'<span class="tk-pill-high">High</span>':'')
+    +(prog.total?'<span class="tk-pill-steps">'+prog.done+'/'+prog.total+'</span>':'')
     +'</div>'
     +'<div class="tk-row-meta">'+metaHtml+'</div>'
     +'</div>'
     +'<span style="align-self:center;">'+tkAvatarHtml(person,32)+'</span>'
     +'</div>';
+  /* Subtasks render right under the task — Carlos's explicit ask: he
+     shouldn't have to open a task to see its checklist or who's
+     making progress on it. Checking one off here calls the very same
+     tkToggleStep() the detail panel uses, with stopPropagation so it
+     doesn't also select/open the parent task. */
+  if(steps.length){
+    html+='<div class="tk-row-steps">';
+    steps.forEach(function(s){
+      html+='<div class="tk-row-step">'
+        +'<button class="tk-row-step-check" onclick="event.stopPropagation();tkToggleStep(\''+s.id+'\')" aria-label="'+(s.completed_at?'Reopen':'Mark complete')+' subtask: '+escHtml(s.title)+'">'
+        +'<span class="tk-step-check-dot'+(s.completed_at?' done':'')+'">&#10003;</span></button>'
+        +'<span class="tk-row-step-title'+(s.completed_at?' done':'')+'">'+escHtml(s.title)+'</span>'
+        +(s.completed_at?'<span class="tk-row-step-avatar">'+tkAvatarHtml(s.completed_by,20)+'</span>':'')
+        +'</div>';
+    });
+    html+='</div>';
+  }
+  html+='</div>'; /* tk-row-block */
+  return html;
 }
 function tkDetailHtml(t){
   var assigneeOptions='<option value=""'+(!t.assignee_id?' selected':'')+'>Anyone</option>'
@@ -21827,7 +21900,10 @@ function tkDetailHtml(t){
   html+='<textarea class="tk-detail-desc" id="tkDescInput" placeholder="Add a description…" onchange="tkSetDescription(\''+t.id+'\',this.value)" aria-label="Task description">'+escHtml(t.description||'')+'</textarea>';
   html+='<div class="tk-fields">'
     +'<label for="tkWho">Assignee</label><select id="tkWho" onchange="tkSetAssignee(\''+t.id+'\',this.value)">'+assigneeOptions+'</select>'
-    +'<label for="tkDue">Due</label><input type="date" id="tkDue" value="'+(t.due_date||'')+'" onchange="tkSetDue(\''+t.id+'\',this.value)">'
+    +'<label>Due</label><div class="tk-due-wrap">'
+      +'<button type="button" class="tk-due-btn" onclick="tkToggleDueCal(\''+t.id+'\')" aria-haspopup="true" aria-expanded="'+(TK_STATE.dueCalOpen?'true':'false')+'">'+escHtml(tkDueLabel(t.due_date))+'</button>'
+      +(TK_STATE.dueCalOpen?tkDueCalHtml(t):'')
+      +'</div>'
     +'<label for="tkPri">Priority</label><select id="tkPri" onchange="tkSetPriority(\''+t.id+'\',this.value)">'
     +'<option value="normal"'+(t.priority!=='high'?' selected':'')+'>Normal</option>'
     +'<option value="high"'+(t.priority==='high'?' selected':'')+'>High</option>'
@@ -21877,6 +21953,8 @@ function tkDetailHtml(t){
   html+='<div class="tk-comment-add-row"><textarea id="tkCommentInput_'+t.id+'" placeholder="Write a comment…" aria-label="Write a comment"></textarea>'
     +'<button class="tk-add-btn" onclick="tkAddComment(\''+t.id+'\')">Post</button></div>';
   html+='</div>'; /* tk-section: comments */
+
+  html+='<button type="button" class="tk-delete-btn" onclick="tkDeleteTask(\''+t.id+'\')">Delete task</button>';
   return html;
 }
 function tkBuildHtml(){
@@ -21998,6 +22076,63 @@ function tkSetField(id,field,rawValue){
 function tkSetAssignee(id,v){ tkSetField(id,'assignee_id',v); }
 function tkSetDue(id,v){ tkSetField(id,'due_date',v); }
 function tkSetPriority(id,v){ tkSetField(id,'priority',v); }
+
+/* ══════════════════════════════════════════════════════
+   Due-date picker — a calendar popover instead of the native
+   <input type=date>, which on some browsers/OSes opens as a plain
+   typed mm/dd/yyyy field rather than a visual calendar (Carlos's ask).
+   Open/month-in-view live in TK_STATE since only one task's detail
+   panel is ever shown at a time, same approach as avatarPickerOpen.
+   ══════════════════════════════════════════════════════ */
+function tkDueCalHtml(t){
+  var ym=TK_STATE.dueCalMonth||(t.due_date?t.due_date.slice(0,7):tkChicagoToday().slice(0,7));
+  var year=parseInt(ym.slice(0,4),10), monthIdx=parseInt(ym.slice(5,7),10)-1;
+  var today=tkChicagoToday();
+  var monthLabel=new Intl.DateTimeFormat('en-US',{month:'long',year:'numeric'}).format(new Date(year,monthIdx,1));
+  var html='<div class="tk-due-cal" id="tkDueCal">';
+  html+='<div class="tk-due-cal-head">'
+    +'<button type="button" class="tk-due-cal-nav" onclick="tkDueCalMonthStep(\''+t.id+'\',-1)" aria-label="Previous month">&#8249;</button>'
+    +'<span>'+monthLabel+'</span>'
+    +'<button type="button" class="tk-due-cal-nav" onclick="tkDueCalMonthStep(\''+t.id+'\',1)" aria-label="Next month">&#8250;</button>'
+    +'</div>';
+  html+='<div class="tk-due-cal-weekdays">'+['S','M','T','W','T','F','S'].map(function(w){return '<span>'+w+'</span>';}).join('')+'</div>';
+  html+='<div class="tk-due-cal-grid">';
+  tkCalGridDays(year,monthIdx).forEach(function(d){
+    if(d===null){ html+='<span class="tk-due-cal-blank"></span>'; return; }
+    var ds=tkYmd(year,monthIdx,d);
+    var cls='tk-due-cal-day'+(ds===today?' today':'')+(ds===t.due_date?' sel':'');
+    html+='<button type="button" class="'+cls+'" onclick="tkPickDueDate(\''+t.id+'\',\''+ds+'\')">'+d+'</button>';
+  });
+  html+='</div>';
+  html+='<div class="tk-due-cal-foot">'
+    +'<button type="button" class="tk-due-cal-link" onclick="tkPickDueDate(\''+t.id+'\',\''+today+'\')">Today</button>'
+    +(t.due_date?'<button type="button" class="tk-due-cal-link" onclick="tkClearDueDate(\''+t.id+'\')">Clear</button>':'')
+    +'</div>';
+  html+='</div>';
+  return html;
+}
+function tkToggleDueCal(taskId){
+  if(TK_STATE.dueCalOpen){ TK_STATE.dueCalOpen=false; TK_STATE.dueCalMonth=null; tkRender(); return; }
+  var t=TK_STATE.items.find(function(x){return x.id===taskId;});
+  TK_STATE.dueCalMonth=(t&&t.due_date)?t.due_date.slice(0,7):tkChicagoToday().slice(0,7);
+  TK_STATE.dueCalOpen=true;
+  tkRender();
+}
+function tkDueCalMonthStep(taskId,delta){
+  var ym=TK_STATE.dueCalMonth||tkChicagoToday().slice(0,7);
+  var year=parseInt(ym.slice(0,4),10), monthIdx=parseInt(ym.slice(5,7),10)-1;
+  var next=new Date(year,monthIdx+delta,1);
+  TK_STATE.dueCalMonth=next.getFullYear()+'-'+String(next.getMonth()+1).padStart(2,'0');
+  tkRender();
+}
+function tkPickDueDate(taskId,dateStr){
+  TK_STATE.dueCalOpen=false; TK_STATE.dueCalMonth=null;
+  tkSetDue(taskId,dateStr);
+}
+function tkClearDueDate(taskId){
+  TK_STATE.dueCalOpen=false; TK_STATE.dueCalMonth=null;
+  tkSetDue(taskId,'');
+}
 /* Clicking the option already selected clears it back to the default
    (hash-assigned color / plain initials), a reset with no separate
    button needed. tkRender() rebuilds the whole #tasksAppRoot, which
@@ -22097,6 +22232,27 @@ function tkSetTitle(id,newTitle){
     });
 }
 function tkSetDescription(id,v){ tkSetField(id,'description',v); }
+/* soft_delete_task has existed server-side (RLS + RPC) since Phase 1 —
+   this just wires up the button Carlos asked for. The confirm() dialog
+   matches every other destructive action already in this app (delete
+   project, remove trainee, clear a week, etc.) rather than a new,
+   one-off pattern. */
+function tkDeleteTask(id){
+  var t=TK_STATE.items.find(function(x){return x.id===id;});
+  if(!t)return;
+  if(!confirm('Delete "'+t.title+'"? This cannot be undone.'))return;
+  TK_STATE.items=TK_STATE.items.filter(function(x){return x.id!==id;});
+  TK_STATE.sel=null;
+  tkRender();
+  authedFetch(SUPA_URL+'/rest/v1/rpc/soft_delete_task',{method:'POST',body:JSON.stringify({p_task_id:id})})
+    .then(function(r){ if(!r.ok){var e=new Error('http');e.status=r.status;throw e;} })
+    .catch(function(e){
+      TK_STATE.items.unshift(t);
+      TK_STATE.sel=id;
+      tkRender();
+      showToast(accessErrorMessage(e,'delete that task'));
+    });
+}
 
 /* ══════════════════════════════════════════════════════
    SUBTASKS — a lightweight checklist inside a task (task_steps).

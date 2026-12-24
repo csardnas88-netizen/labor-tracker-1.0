@@ -187,5 +187,52 @@ module.exports = {
     win.tkUpsertComment({ id: 'c1', task_id: 'taskA', author_id: 'uid-1', body: 'edited?', created_at: '2026-12-22T10:00:00Z' });
     t.eq(win.TK_STATE.comments.length, commentCountBefore, "tkUpsertComment is a no-op for a comment id that already exists — comments can't be edited");
     t.eq(win.TK_STATE.comments.find(c => c.id === 'c1').body, 'Later note', 'an existing comment keeps its original body — tkUpsertComment never overwrites it');
+
+    // ── Due-date calendar popover (tkCalGridDays/tkYmd) — replaced the
+    // native <input type=date>, which on some browsers/OSes opens as a
+    // plain typed mm/dd/yyyy field instead of a visual calendar. ──
+    // January 2026: 31 days. Leading blanks must match the real weekday
+    // Jan 1 falls on, computed independently rather than hardcoded.
+    const janLeading = new win.Date(2026, 0, 1).getDay();
+    const janCells = win.tkCalGridDays(2026, 0);
+    t.eq(janCells.length, janLeading + 31, 'January has the right number of leading blanks plus 31 day cells');
+    t.eq(janCells.slice(0, janLeading).every(c => c === null), true, 'the leading cells before the 1st are blank, not day 0 or negative');
+    t.eq(janCells[janLeading], 1, 'the first real cell after the blanks is the 1st of the month');
+    t.eq(janCells[janCells.length - 1], 31, 'the last cell is the last day of the month');
+
+    // February: non-leap (2026) vs leap (2028) — the days-in-month math
+    // must come from the calendar itself, not a hardcoded 28/29.
+    const febLeading2026 = new win.Date(2026, 1, 1).getDay();
+    t.eq(win.tkCalGridDays(2026, 1).length, febLeading2026 + 28, '2026 is not a leap year — February has 28 days');
+    const febLeading2028 = new win.Date(2028, 1, 1).getDay();
+    t.eq(win.tkCalGridDays(2028, 1).length, febLeading2028 + 29, '2028 is a leap year — February has 29 days');
+
+    t.eq(win.tkYmd(2026, 0, 5), '2026-01-05', 'tkYmd zero-pads a single-digit month and day');
+    t.eq(win.tkYmd(2026, 11, 31), '2026-12-31', 'tkYmd handles December (monthIndex 11) and a two-digit day');
+
+    // ── Subtasks inline in the list row — Carlos's ask: see a task's
+    // checklist and progress without opening it, and check one off
+    // right there, without accidentally opening the task underneath it
+    // (stopPropagation) or losing who completed it. ──
+    win.TK_STATE.membersById['uid-completer'] = { user_id: 'uid-completer', display_name: 'Vanesa Ruiz' };
+    win.TK_STATE.items = [{ id: 'row-task', title: 'Row with subtasks', assignee_id: null, due_date: null, priority: 'normal', created_by: 'uid-1', created_at: '2026-12-20T10:00:00Z', completed_by: null, completed_at: null }];
+    win.TK_STATE.steps = [
+      { id: 'rs1', task_id: 'row-task', title: 'Done one', created_at: '2026-12-20T09:00:00Z', completed_by: 'uid-completer', completed_at: '2026-12-21T10:00:00Z' },
+      { id: 'rs2', task_id: 'row-task', title: 'Still open', created_at: '2026-12-20T10:00:00Z', completed_by: null, completed_at: null },
+    ];
+    const rowHtml = win.tkRowHtml(win.TK_STATE.items[0], null);
+    t.assert(rowHtml.indexOf('tk-pill-steps') !== -1 && rowHtml.indexOf('>1/2<') !== -1, 'the row shows a 1/2 progress pill without opening the task');
+    t.assert(rowHtml.indexOf('Done one') !== -1 && rowHtml.indexOf('Still open') !== -1, 'both subtasks are listed directly under the row');
+    t.assert(/tk-row-step-title done">Done one/.test(rowHtml), 'a completed subtask reads with a done/strikethrough style inline in the list, not just inside the task');
+    t.assert(rowHtml.indexOf('title="Vanesa Ruiz"') !== -1, "a completed subtask shows WHO completed it, right there in the list");
+    t.assert(/tkToggleStep\('rs1'\)/.test(rowHtml) && /tkToggleStep\('rs2'\)/.test(rowHtml), 'each inline subtask checkbox targets its own step id');
+    t.assert(/event\.stopPropagation\(\);tkToggleStep/.test(rowHtml), "checking a subtask inline stops the click from also bubbling up to select/open the parent task");
+    const openIdx = rowHtml.indexOf('Still open');
+    const avatarNearOpen = rowHtml.slice(openIdx, openIdx + 120).indexOf('tk-avatar') !== -1;
+    t.assert(!avatarNearOpen, 'an OPEN subtask shows no completer avatar — there is no one to show yet');
+
+    const noStepsHtml = win.tkRowHtml({ id: 'no-steps-task', title: 'Plain task', assignee_id: null, due_date: null, priority: 'normal', created_by: 'uid-1', created_at: '2026-12-20T10:00:00Z', completed_by: null, completed_at: null }, null);
+    t.assert(noStepsHtml.indexOf('tk-pill-steps') === -1, 'a task with no subtasks at all shows no progress pill');
+    t.assert(noStepsHtml.indexOf('tk-row-steps') === -1, 'a task with no subtasks renders no inline checklist block');
   }
 };
