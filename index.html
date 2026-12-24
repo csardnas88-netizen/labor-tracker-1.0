@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Labor"/>
-<meta name="app-version" content="7.151.0"/>
+<meta name="app-version" content="7.152.0"/>
 <meta name="theme-color" content="#1B2230"/>
 <title>Labor</title>
 <link rel="manifest" href="./manifest.json"/>
@@ -1193,9 +1193,22 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
 #tasks-app .tk-timebox-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;}
 #tasks-app .tk-timebox-val{font-size:22px;font-weight:700;letter-spacing:-.01em;}
 #tasks-app .tk-nodetail{color:#5F6673;font-size:15px;padding:30px 4px;}
-#tasks-app .tk-avatar{border-radius:50%;display:inline-flex;align-items:center;justify-content:center;padding:3px;box-sizing:border-box;flex-shrink:0;cursor:default;box-shadow:0 3px 6px rgba(27,32,40,.2),0 1px 2px rgba(27,32,40,.14);transition:transform .15s ease,box-shadow .15s ease;}
-#tasks-app .tk-avatar:hover{transform:translateY(-1px) scale(1.05);box-shadow:0 5px 10px rgba(27,32,40,.26),0 2px 3px rgba(27,32,40,.16);}
-#tasks-app .tk-avatar-inner{width:100%;height:100%;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;box-shadow:inset 0 -3px 5px rgba(0,0,0,.28),inset 0 2px 2px rgba(255,255,255,.35);}
+#tasks-app .tk-avatar{border-radius:50%;display:inline-flex;align-items:center;justify-content:center;padding:3px;box-sizing:border-box;flex-shrink:0;cursor:default;box-shadow:0 2px 4px rgba(27,32,40,.16),0 1px 2px rgba(27,32,40,.1);transition:transform .15s ease,box-shadow .15s ease;}
+#tasks-app .tk-avatar:hover{transform:translateY(-1px) scale(1.05);box-shadow:0 4px 8px rgba(27,32,40,.2),0 1px 2px rgba(27,32,40,.12);}
+#tasks-app .tk-avatar-inner{width:100%;height:100%;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;box-shadow:inset 0 -2px 4px rgba(0,0,0,.18),inset 0 1px 1px rgba(255,255,255,.2);}
+#tasks-app .tk-my-avatar-wrap{position:relative;flex-shrink:0;}
+#tasks-app .tk-my-avatar-btn{position:relative;flex-shrink:0;border:0;background:transparent;padding:0;cursor:pointer;border-radius:50%;line-height:0;}
+#tasks-app .tk-my-avatar-edit-badge{position:absolute;right:-3px;bottom:-3px;width:16px;height:16px;border-radius:50%;background:#1B2028;color:#fff;font-size:9px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;}
+#tasks-app .tk-avatar-picker-pop{position:absolute;top:40px;right:0;z-index:30;width:258px;background:#fff;border:1px solid #E1E6E6;border-radius:14px;box-shadow:0 10px 28px rgba(27,32,40,.2);padding:14px 16px;text-align:left;}
+#tasks-app .tk-avatar-picker-head{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:700;color:#1B2028;margin-bottom:10px;}
+#tasks-app .tk-avatar-picker-close{border:0;background:transparent;color:#5F6673;font-size:13px;cursor:pointer;padding:2px 4px;}
+#tasks-app .tk-avatar-picker-label{font-size:10.5px;font-weight:700;color:#5F6673;text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px;}
+#tasks-app .tk-avatar-picker-emoji-grid{display:grid;grid-template-columns:repeat(8,24px);gap:6px;margin-bottom:14px;}
+#tasks-app .tk-emoji-opt{width:24px;height:24px;padding:0;border-radius:7px;border:1.5px solid transparent;background:#F5F7F7;font-size:14px;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+#tasks-app .tk-emoji-opt.sel{border-color:#0B6E5A;background:#EFF5F3;}
+#tasks-app .tk-avatar-picker-color-grid{display:flex;gap:9px;}
+#tasks-app .tk-color-opt{width:24px;height:24px;padding:0;border-radius:50%;border:2px solid transparent;cursor:pointer;}
+#tasks-app .tk-color-opt.sel{border-color:#1B2028;}
 #tasks-app .tk-save-err{font-size:12px;color:#A1350F;margin-top:-10px;margin-bottom:12px;}
 @media (max-width:760px){
   #tasks-app .tk-layout{display:block;}
@@ -2017,21 +2030,6 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
         <div class="settings-info-row">
           <span class="settings-info-label">Signed in as</span>
           <span class="settings-info-value" id="settingsSignedInEmail">—</span>
-        </div>
-      </div>
-
-      <!-- Task members only. Hidden entirely for anyone not in task_members. -->
-      <div class="card" id="taskAvatarCard" style="margin-bottom:14px;display:none;">
-        <div class="card-head"><div class="card-title">My Tasks Icon &amp; Color</div></div>
-        <div style="padding:12px 16px 0;font-size:11.5px;color:var(--text3);line-height:1.55;">
-          Personalizes your avatar in Tasks — only you can change yours.
-        </div>
-        <div style="padding:12px 16px 16px;">
-          <div id="taskAvatarPreview" style="margin-bottom:16px;"></div>
-          <div style="font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;">Icon</div>
-          <div id="taskAvatarEmojiGrid" style="display:grid;grid-template-columns:repeat(8,36px);gap:8px;margin-bottom:18px;"></div>
-          <div style="font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;">Color</div>
-          <div id="taskAvatarColorGrid" style="display:flex;gap:10px;"></div>
         </div>
       </div>
 
@@ -4998,6 +4996,10 @@ function playConfettiSound(){
    can see, in plain language, what changed.
    ══════════════════════════════════════════════════════ */
 var CHANGELOG=[
+  {
+    v:'7.152.0', date:'2026-12-24',
+    fixes:['Tasks: the glossy icon highlight from 7.151.0 was too bright — toned down the sheen on every avatar. Also moved the icon/color picker back out of Settings: tap your own avatar right in the Tasks toolbar and a small panel opens on the spot to pick your icon and color — no trip to the app\'s Settings page needed.']
+  },
   {
     v:'7.151.0', date:'2026-12-24',
     features:['Tasks: a task\'s title can now be edited after creation — Carlos\'s real case, a typo in "Sign Carpet Shampoo Studio Tower 10th Floor" with no way to fix it. Tap into the task and the title itself is editable (a blank title is rejected, not saved). Also new: a "My Tasks Icon & Color" card in Settings, where each manager picks their own icon (16 faces/figures) and avatar color — personal, never visible to or changeable by anyone else. The avatar itself carries no name text at all; the full name only shows as a hover tooltip, and a chosen emoji replaces the initials. Gave the avatar a glossy, 3D sphere look (soft drop shadow + a light sheen) instead of a flat tinted circle, per Carlos\'s ask for something that "pops" more.']
@@ -12477,7 +12479,6 @@ function showPage(page){
     try{updateOfflineReadyLabel();}catch(e){}
     try{refreshOwnerOnlyUI();}catch(e){}
     try{if(_isOwnerCached)loadAllowedUsers();}catch(e){}
-    try{refreshTaskAvatarSettings();}catch(e){}
   }
 }
 
@@ -21504,7 +21505,7 @@ var TK_STATE={
   members:[], membersById:{},
   items:[],
   tab:'all', sel:null,
-  myId:''
+  myId:'', avatarPickerOpen:false
 };
 var _tkChannel=null;
 /* [outer halo, inner solid] — vivid on purpose (Carlos's ask: a bolder
@@ -21624,8 +21625,8 @@ function tkAvatarHtml(userId,size){
      asked for, read as a glossy 3D sphere rather than a flat tinted
      disc. Multiple comma-separated backgrounds paint top layer first;
      the radial highlight sits over the plain color underneath. */
-  var outerBg='radial-gradient(circle at 32% 28%, rgba(255,255,255,.4), rgba(255,255,255,0) 60%), '+st.outer;
-  var innerBg='radial-gradient(circle at 32% 26%, rgba(255,255,255,.55), rgba(255,255,255,0) 55%), '+st.inner;
+  var outerBg='radial-gradient(circle at 32% 28%, rgba(255,255,255,.18), rgba(255,255,255,0) 60%), '+st.outer;
+  var innerBg='radial-gradient(circle at 32% 26%, rgba(255,255,255,.28), rgba(255,255,255,0) 55%), '+st.inner;
   return '<span class="tk-avatar" title="'+escHtml(name)+'" style="width:'+size+'px;height:'+size+'px;background:'+outerBg+';">'
     +'<span class="tk-avatar-inner" style="background:'+innerBg+';font-size:'+labelSize+'px;">'+label+'</span></span>';
 }
@@ -21775,7 +21776,15 @@ function tkBuildHtml(){
     var n=TK_STATE.items.filter(function(t){return tkMatchTab(t,k,TK_STATE.myId);}).length;
     html+='<button class="tk-tab'+(TK_STATE.tab===k?' active':'')+'" onclick="tkSetTab(\''+k+'\')">'+names[k]+' ('+n+')</button>';
   });
-  html+='</div></div>';
+  html+='</div>';
+  if(TK_STATE.myId&&TK_STATE.membersById[TK_STATE.myId]){
+    html+='<div class="tk-my-avatar-wrap">';
+    html+='<button class="tk-my-avatar-btn" onclick="tkToggleAvatarPicker()" title="Edit your icon &amp; color" aria-label="Edit your Tasks icon and color">'
+      +tkAvatarHtml(TK_STATE.myId,30)+'<span class="tk-my-avatar-edit-badge">&#9998;</span></button>';
+    if(TK_STATE.avatarPickerOpen)html+=tkAvatarPickerHtml();
+    html+='</div>';
+  }
+  html+='</div>';
   if(TK_STATE.tab==='done'){
     var avgMs=list.length?list.reduce(function(n,t){return n+tkAge(t,Date.now());},0)/list.length:0;
     html+='<div class="tk-summary">'+(list.length?list.length+' completed, average time '+tkTook(avgMs):'None completed')+'</div>';
@@ -21866,12 +21875,11 @@ function tkSetField(id,field,rawValue){
 function tkSetAssignee(id,v){ tkSetField(id,'assignee_id',v); }
 function tkSetDue(id,v){ tkSetField(id,'due_date',v); }
 function tkSetPriority(id,v){ tkSetField(id,'priority',v); }
-/* Lives in Settings (not inside Tasks itself, per Carlos's ask) — see
-   the "My Tasks Icon & Color" card markup and refreshTaskAvatarSettings
-   below. Clicking the option already selected clears it back to the
-   default (hash-assigned color / plain initials), a reset with no
-   separate button needed. Returns the save promise so the Settings UI
-   can re-render once it actually settles (confirmed or rolled back). */
+/* Clicking the option already selected clears it back to the default
+   (hash-assigned color / plain initials), a reset with no separate
+   button needed. tkRender() rebuilds the whole #tasksAppRoot, which
+   is also what keeps the picker popover itself in sync (its HTML is
+   produced by tkAvatarPickerHtml() below, driven off TK_STATE). */
 function tkSaveMyAvatar(emoji,color){
   if(!TK_STATE.myId)TK_STATE.myId=tkMyUserId();
   var me=TK_STATE.membersById[TK_STATE.myId];
@@ -21888,85 +21896,55 @@ function tkSaveMyAvatar(emoji,color){
 }
 
 /* ══════════════════════════════════════════════════════
-   SETTINGS → "My Tasks Icon & Color"
-   Lives in the main Settings page (Carlos's ask, after the first
-   version put this inside Tasks itself behind a "Task Settings" link
-   whose back button turned out invisible on desktop — .tk-back is
-   deliberately hidden above the 760px breakpoint, since on desktop the
-   list stays on screen next to the detail panel. A full-screen
-   settings view inside Tasks had no list to go back to, so the only
-   way out was invisible. Simpler to put this where Settings already
-   lives, with the app's own navigation getting you out for free.
+   Icon & color picker — a popover anchored to the toolbar's own
+   avatar button, right inside Tasks (Carlos's explicit ask: he didn't
+   want a trip to the app's main Settings page for this). An earlier
+   version put the same picker on a full-screen view inside Tasks with
+   a back button that turned out invisible on desktop (.tk-back is
+   deliberately hidden above the 760px breakpoint, since the list
+   stays on screen next to the detail panel there) — a popover avoids
+   that trap entirely since it's just an overlay over the existing
+   screen, closed with its own × or a click outside it.
    ══════════════════════════════════════════════════════ */
-function refreshTaskAvatarSettings(){
-  var card=document.getElementById('taskAvatarCard');
-  if(!card)return;
-  var myId=tkMyUserId();
-  if(!myId){ card.style.display='none'; return; }
-  authedFetch(SUPA_URL+'/rest/v1/task_members?select=user_id,display_name,avatar_emoji,avatar_color&user_id=eq.'+myId)
-    .then(function(r){ return r.ok?r.json():[]; })
-    .then(function(rows){
-      var me=rows&&rows[0];
-      if(!me){ card.style.display='none'; return; }
-      card.style.display='';
-      TK_STATE.myId=myId;
-      TK_STATE.membersById[myId]=Object.assign({},TK_STATE.membersById[myId]||{},me);
-      renderTaskAvatarSettingsUI(TK_STATE.membersById[myId]);
-    })
-    .catch(function(){ card.style.display='none'; });
+function tkToggleAvatarPicker(){
+  TK_STATE.avatarPickerOpen=!TK_STATE.avatarPickerOpen;
+  tkRender();
 }
-function renderTaskAvatarSettingsUI(me){
-  if(!me)return;
-  var prevEl=document.getElementById('taskAvatarPreview');
-  if(prevEl)prevEl.innerHTML=tkAvatarHtml(me.user_id,44);
-  var grid=document.getElementById('taskAvatarEmojiGrid');
-  if(grid){
-    grid.innerHTML='';
-    TK_EMOJI_CHOICES.forEach(function(e){
-      var btn=document.createElement('button');
-      btn.type='button';
-      btn.textContent=e;
-      var sel=me.avatar_emoji===e;
-      btn.setAttribute('aria-label','Use '+e+' as my icon');
-      btn.setAttribute('aria-pressed',sel?'true':'false');
-      btn.style.cssText='width:36px;height:36px;border-radius:9px;border:1.5px solid '+(sel?'var(--green)':'var(--border2)')+';background:'+(sel?'var(--green-bg)':'var(--surface)')+';font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;';
-      btn.onclick=function(){ tkPickEmojiFromSettings(e); };
-      grid.appendChild(btn);
-    });
-  }
-  var cgrid=document.getElementById('taskAvatarColorGrid');
-  if(cgrid){
-    cgrid.innerHTML='';
-    TK_COLOR_KEYS.forEach(function(k){
-      var pair=TK_COLOR_PALETTE[k];
-      var btn=document.createElement('button');
-      btn.type='button';
-      var sel=me.avatar_color===k;
-      btn.setAttribute('aria-label','Use '+k+' as my color');
-      btn.setAttribute('aria-pressed',sel?'true':'false');
-      btn.style.cssText='width:32px;height:32px;border-radius:50%;border:2px solid '+(sel?'var(--text1)':'transparent')+';background:'+pair[1]+';cursor:pointer;padding:0;';
-      btn.onclick=function(){ tkPickColorFromSettings(k); };
-      cgrid.appendChild(btn);
-    });
-  }
+function tkCloseAvatarPicker(){
+  TK_STATE.avatarPickerOpen=false;
+  tkRender();
 }
-function tkPickEmojiFromSettings(e){
+function tkPickEmojiInline(e){
   var me=TK_STATE.membersById[TK_STATE.myId];
   if(!me)return;
   var newEmoji=me.avatar_emoji===e?null:e;
-  renderTaskAvatarSettingsUI(Object.assign({},me,{avatar_emoji:newEmoji}));
-  tkSaveMyAvatar(newEmoji,me.avatar_color||null).then(function(){
-    renderTaskAvatarSettingsUI(TK_STATE.membersById[TK_STATE.myId]);
-  });
+  tkSaveMyAvatar(newEmoji,me.avatar_color||null);
 }
-function tkPickColorFromSettings(c){
+function tkPickColorInline(c){
   var me=TK_STATE.membersById[TK_STATE.myId];
   if(!me)return;
   var newColor=me.avatar_color===c?null:c;
-  renderTaskAvatarSettingsUI(Object.assign({},me,{avatar_color:newColor}));
-  tkSaveMyAvatar(me.avatar_emoji||null,newColor).then(function(){
-    renderTaskAvatarSettingsUI(TK_STATE.membersById[TK_STATE.myId]);
+  tkSaveMyAvatar(me.avatar_emoji||null,newColor);
+}
+function tkAvatarPickerHtml(){
+  var me=TK_STATE.membersById[TK_STATE.myId]||{};
+  var html='<div class="tk-avatar-picker-pop" id="tkAvatarPickerPop">';
+  html+='<div class="tk-avatar-picker-head"><span>My icon &amp; color</span>'
+    +'<button type="button" class="tk-avatar-picker-close" onclick="tkCloseAvatarPicker()" aria-label="Close">&#10005;</button></div>';
+  html+='<div class="tk-avatar-picker-label">Icon</div><div class="tk-avatar-picker-emoji-grid">';
+  TK_EMOJI_CHOICES.forEach(function(e){
+    var sel=me.avatar_emoji===e;
+    html+='<button type="button" class="tk-emoji-opt'+(sel?' sel':'')+'" aria-label="Use '+e+' as my icon" aria-pressed="'+(sel?'true':'false')+'" onclick="tkPickEmojiInline(\''+e+'\')">'+e+'</button>';
   });
+  html+='</div>';
+  html+='<div class="tk-avatar-picker-label">Color</div><div class="tk-avatar-picker-color-grid">';
+  TK_COLOR_KEYS.forEach(function(k){
+    var pair=TK_COLOR_PALETTE[k];
+    var sel=me.avatar_color===k;
+    html+='<button type="button" class="tk-color-opt'+(sel?' sel':'')+'" style="background:'+pair[1]+';" aria-label="Use '+k+' as my color" aria-pressed="'+(sel?'true':'false')+'" onclick="tkPickColorInline(\''+k+'\')"></button>';
+  });
+  html+='</div></div>';
+  return html;
 }
 
 /* Carlos's real case: "Sign Carpet Shampoo Studio Tower 10th Floor"
