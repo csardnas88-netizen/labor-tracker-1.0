@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Labor"/>
-<meta name="app-version" content="7.149.0"/>
+<meta name="app-version" content="7.150.0"/>
 <meta name="theme-color" content="#1B2230"/>
 <title>Labor</title>
 <link rel="manifest" href="./manifest.json"/>
@@ -15,6 +15,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+<!-- Tasks section only (#tasks-app) — rest of the app stays on its own navy/gold/cream look -->
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <!-- The Schedule's own "Export Excel" (schedExportExcel) generates a
@@ -1192,6 +1194,60 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
 .auth-btn:disabled{opacity:.5;cursor:default;}
 .auth-err{font-size:12px;color:#ef9a9a;min-height:16px;margin-top:10px;text-align:center;line-height:1.4;}
 .auth-note{font-size:10px;color:rgba(255,255,255,.28);text-align:center;margin-top:14px;line-height:1.5;}
+
+/* ══ TASKS (#tasks-app) ══════════════════════════════════
+   Scoped on purpose — the rest of the app stays navy/gold/cream.
+   Palette/type match ModernDesktop.dc.html / ModernPhone.dc.html. */
+#tasks-app{font-family:Figtree,system-ui,sans-serif;color:#1B2028;}
+#tasks-app *{box-sizing:border-box;}
+#tasks-app button,#tasks-app input,#tasks-app select{font-family:Figtree,system-ui,sans-serif;}
+#tasks-app .tk-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;}
+#tasks-app .tk-tabs{display:flex;gap:22px;}
+#tasks-app .tk-tab{height:40px;padding:0;border:0;border-bottom:3px solid transparent;background:transparent;font-size:15px;font-weight:600;color:#5F6673;cursor:pointer;}
+#tasks-app .tk-tab.active{color:#1B2028;border-bottom-color:#0B6E5A;}
+#tasks-app .tk-add-row{display:flex;align-items:center;gap:12px;height:52px;border-bottom:1px solid #C9D1D1;margin-bottom:4px;}
+#tasks-app .tk-add-row input{flex:1;min-width:0;height:44px;border:0;background:transparent;font-size:16px;color:#1B2028;outline:none;}
+#tasks-app .tk-add-row input::placeholder{color:#5F6673;}
+#tasks-app .tk-add-btn{height:36px;padding:0 16px;border:0;border-radius:18px;background:#0B6E5A;color:#fff;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;}
+#tasks-app .tk-add-btn:disabled{opacity:.4;cursor:default;}
+#tasks-app .tk-layout{display:flex;gap:28px;align-items:flex-start;}
+#tasks-app .tk-list-col{flex:2 1 420px;min-width:0;}
+#tasks-app .tk-detail-col{flex:1 1 340px;min-width:280px;max-width:420px;border-left:1px solid #E1E6E6;padding-left:24px;}
+#tasks-app .tk-summary{font-size:15px;color:#5F6673;margin:4px 0 14px;}
+#tasks-app .tk-row{display:flex;align-items:flex-start;gap:4px;padding:10px 4px;border-bottom:1px solid #E8ECEC;cursor:pointer;border-radius:8px;}
+#tasks-app .tk-row:hover{background:#F6F8F8;}
+#tasks-app .tk-row.sel{background:#EFF5F3;}
+#tasks-app .tk-check{flex-shrink:0;width:40px;height:44px;margin-left:-9px;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+#tasks-app .tk-row-body{flex:1;min-width:0;padding-top:2px;}
+#tasks-app .tk-row-title{font-size:16px;font-weight:500;line-height:1.35;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;}
+#tasks-app .tk-row-meta{font-size:14px;color:#5F6673;margin-top:3px;}
+#tasks-app .tk-pill-high{padding:2px 8px;border-radius:10px;background:#FDEBE3;color:#A1350F;font-size:13px;font-weight:600;}
+#tasks-app .tk-due-today{color:#A1350F;font-weight:600;}
+#tasks-app .tk-empty{padding:40px 4px;font-size:16px;color:#5F6673;text-align:center;}
+#tasks-app .tk-error{padding:14px 4px;font-size:14px;color:#A1350F;}
+#tasks-app .tk-offline{padding:10px 4px;font-size:13px;color:#5F6673;display:flex;align-items:center;gap:6px;}
+#tasks-app .tk-detail-title{font-size:24px;font-weight:700;letter-spacing:-.015em;margin:0 0 16px;line-height:1.3;}
+#tasks-app .tk-back{display:none;height:44px;padding:0 8px 0 4px;margin-bottom:4px;border:0;background:transparent;color:#1B2028;font-size:16px;font-weight:600;align-items:center;gap:8px;cursor:pointer;}
+#tasks-app .tk-complete-btn{height:44px;padding:0 18px 0 14px;border:1px solid #8A939E;border-radius:22px;background:#fff;color:#1B2028;font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:8px;cursor:pointer;margin-bottom:18px;}
+#tasks-app .tk-complete-btn.done{background:#0B6E5A;border-color:#0B6E5A;color:#fff;}
+#tasks-app .tk-complete-btn:disabled{opacity:.6;cursor:default;}
+#tasks-app .tk-fields{display:grid;grid-template-columns:90px minmax(0,1fr);gap:6px 12px;align-items:center;font-size:15px;margin-bottom:18px;}
+#tasks-app .tk-fields label{color:#5F6673;}
+#tasks-app .tk-fields select,#tasks-app .tk-fields input[type=date]{height:40px;padding:0 4px;border:0;border-radius:8px;background:#F5F7F7;color:#1B2028;font-size:15px;font-weight:500;width:100%;}
+#tasks-app .tk-timebox{background:#F5F7F7;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.4;margin-bottom:18px;}
+#tasks-app .tk-timebox-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;}
+#tasks-app .tk-timebox-val{font-size:22px;font-weight:700;letter-spacing:-.01em;}
+#tasks-app .tk-nodetail{color:#5F6673;font-size:15px;padding:30px 4px;}
+#tasks-app .tk-avatar{width:26px;height:26px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;}
+#tasks-app .tk-save-err{font-size:12px;color:#A1350F;margin-top:-10px;margin-bottom:12px;}
+@media (max-width:760px){
+  #tasks-app .tk-layout{display:block;}
+  #tasks-app .tk-detail-col{border-left:0;padding-left:0;max-width:none;display:none;}
+  #tasks-app .tk-list-col{display:none;}
+  #tasks-app.tk-mode-list .tk-list-col{display:block;}
+  #tasks-app.tk-mode-detail .tk-detail-col{display:block;}
+  #tasks-app .tk-back{display:inline-flex;}
+}
 </style>
 </head>
 <body>
@@ -1603,7 +1659,7 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
   </div>
   </div>
 
-  <div class="nav-section-label collapsible" data-group="management" data-open="false" onclick="toggleNavGroup(this)"><span class="nav-group-icon">&#128188;</span>Management<span class="nav-group-count">5</span><span class="nav-group-chev">&#9662;</span></div>
+  <div class="nav-section-label collapsible" data-group="management" data-open="false" onclick="toggleNavGroup(this)"><span class="nav-group-icon">&#128188;</span>Management<span class="nav-group-count">6</span><span class="nav-group-chev">&#9662;</span></div>
   <div class="nav-group-body" data-open="false">
   <div class="nav-item" id="nav-staffing" onclick="showPage('staffing')">
     <span class="nav-icon">&#129489;&#8205;&#128188;</span> Staffing
@@ -1611,6 +1667,10 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
   <div class="nav-item" id="nav-projects" onclick="showPage('projects')">
     <span class="nav-icon">&#128193;</span> Projects
     <span class="nav-badge" id="navProjectsBadge" style="display:none;">0</span>
+  </div>
+  <div class="nav-item" id="nav-tasks" onclick="showPage('tasks')">
+    <span class="nav-icon">&#9989;</span> Tasks
+    <span class="nav-badge" id="navTasksBadge" style="display:none;">0</span>
   </div>
   <div class="nav-item" id="nav-trainhours" onclick="showPage('trainhours')">
     <span class="nav-icon">&#127891;</span> Training Hours
@@ -1956,6 +2016,15 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
         <div class="page-sub">Track special assignments and extra work hours</div>
       </div>
       <div id="projectsContent"></div>
+    </div>
+
+    <div id="page-tasks" style="display:none;">
+      <button class="back-to-hub" onclick="showPage('dashboard')">&#8592; Dashboard</button>
+      <div class="page-header">
+        <div class="page-title">&#9989; Tasks</div>
+        <div class="page-sub">Shared tasks and projects for the Housekeeping team</div>
+      </div>
+      <div id="tasksAppRoot"></div>
     </div>
 
     <div id="page-trainhours" style="display:none;">
@@ -4971,6 +5040,10 @@ function playConfettiSound(){
    ══════════════════════════════════════════════════════ */
 var CHANGELOG=[
   {
+    v:'7.150.0', date:'2026-12-24',
+    features:['New "Tasks" section (Management group) — shared tasks and projects for the Housekeeping team, requested via Prompt_Tasks_Claude_Code.md. This first phase covers the core: create a task by typing a title and pressing Enter (or tapping Add), All/My tasks/Completed tabs with live counts, a detail panel to set Assignee/Due/Priority, complete/reopen with who-and-when recorded server-side (never the device clock, never a field the client can fake), and a live "Open for"/"Time taken" clock. Reuses the same sign-in and membership model as the rest of the app — no second password. Live sync between managers via Supabase Realtime, each change written as just the one field that changed so two people editing different things at once never clobber each other. Dashboard\'s old "No active projects" placeholder card is now a real Tasks summary (open count + due-today), and the sidebar carries an open-tasks badge. Projects-with-steps, comments and photos are a later phase.']
+  },
+  {
     v:'7.149.0', date:'2026-12-23',
     fixes:['Carlos\'s follow-up on the Christmas preview shipped in 7.148.0: a separate text box reading straight off the Schedule Draft didn\'t look like part of Holiday Rotation\'s own grid, so he didn\'t register it as the answer even though the names were right there. The upcoming holiday now shows as a real extra column in the SAME grid — same blue "had it off" / outlined "worked" / dashed "no report" cells as New Year\'s, MLK, Memorial Day and the rest — marked with a gold ring and a small clock icon so it still reads as a preview, not confirmed history. Someone with no OTHER holiday-off record at all (nothing to show her in the historical columns) now correctly joins the roster the moment she has a real row on the upcoming date; the "Had / N" count and the amber/green tenure markers stay based on confirmed history only, so the preview never inflates either one.']
   },
@@ -7712,6 +7785,8 @@ function _clearSession(){
   localStorage.removeItem(_SA_TOK);localStorage.removeItem(_SA_REF);localStorage.removeItem(_SA_EXP);
   _isOwnerCached=null;
   SUPA_HEADERS['Authorization']='Bearer '+SUPA_KEY;
+  try{tkUpdateNavBadge(0);}catch(e){}
+  TK_STATE.loaded=false;TK_STATE.items=[];TK_STATE.members=[];TK_STATE.membersById={};TK_STATE.sel=null;
 }
 function authSignOut(){
   if(!confirm('Sign out? You\'ll need to sign in next time.'))return;
@@ -7789,6 +7864,7 @@ function _authUpdateUI(){
   if(em)em.textContent=getSignedInEmail()||'—';
   refreshOwnerOnlyUI();
   updateProfileAvatar();
+  try{tkRefreshCounts();}catch(e){}
 }
 
 /* ── Profile avatar + dropdown menu (top-right) ── */
@@ -12375,7 +12451,7 @@ function _revealNavGroupFor(page){
 }
 
 /* ── Navigation ── */
-var PAGES=['dashboard','labor','wtc','daily','breaks','overtime','position','roster','recap','occupancy','dnds','latedep','labormodel','pnl','staffing','projects','trainhours','training','calloffs','schedule','reqnotebook','dailylineup','assignments','sectionrotation','settings'];
+var PAGES=['dashboard','labor','wtc','daily','breaks','overtime','position','roster','recap','occupancy','dnds','latedep','labormodel','pnl','staffing','projects','tasks','trainhours','training','calloffs','schedule','reqnotebook','dailylineup','assignments','sectionrotation','settings'];
 var _pinGateBypass=false;
 var pendingGatePage=null;
 var PIN_GATED_PAGES=['labormodel','pnl','settings'];
@@ -12427,6 +12503,7 @@ function showPage(page){
   if(page==='pnl'){renderPnl();renderPaychexRecon();}
   if(page==='staffing')renderStaffing();
   if(page==='projects')renderProjects();
+  if(page==='tasks')renderTasksPage();
   if(page==='trainhours')renderTrainingHours();
   if(page==='training')renderTraining();
   if(page==='calloffs')renderCallOffs();
@@ -12728,19 +12805,15 @@ function renderDashHub(){
       +'<div class="hub-zero-ico">&#128222;</div><div class="hub-zero-txt">No call-offs this month</div><div class="hub-zero-sub">Full team &#128077;</div></div>';
   }
 
-  /* Projects */
-  if(activeProj){
-    var pName=escHtml(activeProj.name||'Project');
-    html+='<div class="hub-card" onclick="showPage(\'projects\')">'
-      +'<div class="hub-card-top"><div class="hub-card-icon" style="background:var(--s3);">&#128193;</div><span class="hub-card-arrow">&#8594;</span></div>'
-      +'<div class="hub-card-title">Active project</div>'
-      +'<div class="hub-proj-name">'+pName+'</div>'
-      +'<div class="hub-proj-meta">'+projHours.toFixed(2)+'h logged'+(projPending>0?' &middot; '+projPending+' pending':'')+'</div>'
-      +'</div>';
-  }else{
-    html+='<div class="hub-card hub-zero" onclick="showPage(\'projects\')">'
-      +'<div class="hub-zero-ico">&#128193;</div><div class="hub-zero-txt">No active projects</div><div class="hub-zero-sub">Create a project</div></div>';
-  }
+  /* Tasks — summary card, filled in async by tkRefreshDashCard() below
+     (task_items lives only in Supabase, never in the locally-loaded
+     month/labor data this function otherwise reads synchronously). */
+  html+='<div class="hub-card" id="hubTasksCard" onclick="showPage(\'tasks\')">'
+    +'<div class="hub-card-top"><div class="hub-card-icon" style="background:var(--gt);">&#9989;</div><span class="hub-card-arrow">&#8594;</span></div>'
+    +'<div class="hub-card-title">Tasks</div>'
+    +'<div class="hub-card-big" id="hubTasksCount">&hellip;</div>'
+    +'<div class="hub-card-foot" id="hubTasksFoot"></div>'
+    +'</div>';
 
   html+='</div>';
 
@@ -12823,6 +12896,7 @@ function renderDashHub(){
     +'</div>';
 
   c.innerHTML=html;
+  try{tkRefreshDashCard();}catch(e){}
 }
 
 /* ════════════════════════════════════════════
@@ -21575,6 +21649,365 @@ function exportProjectPDF(projIdx, scope){
   win.document.close();
   setTimeout(function(){win.print();},500);
 }
+
+/* ══════════════════════════════════════════════════════
+   TASKS
+   Shared tasks/projects for the Housekeeping team. Lives in its own
+   Supabase tables (task_members/task_items/...) on this app's own
+   project — reuses the existing sign-in and allowed_users-style
+   membership model instead of a second login (see CHANGELOG).
+   Comments/photos/steps (projects) are a later phase; this one is
+   just the list/detail/complete/reopen/time-tracking core.
+   ══════════════════════════════════════════════════════ */
+var TK_STATE={
+  loaded:false, loading:false, error:null,
+  members:[], membersById:{},
+  items:[],
+  tab:'all', sel:null,
+  myId:''
+};
+var _tkChannel=null;
+var TK_AVATAR_PALETTE=[['#D6EBE5','#07493B'],['#E0E4FA','#2B3A8C'],['#F8E3C8','#6B3F06'],['#FCE4EC','#883046'],['#E3F2E1','#2E5E2A'],['#E8EAF6','#303F9F']];
+
+/* ── pure helpers (no network — these are what tests/cases/tasks-*.js pins) ── */
+function tkMyUserId(){
+  var t=_authToken();
+  if(!t)return '';
+  try{
+    var p=t.split('.')[1];
+    if(!p)return '';
+    p=p.replace(/-/g,'+').replace(/_/g,'/');
+    while(p.length%4)p+='=';
+    var claims=JSON.parse(decodeURIComponent(escape(atob(p))));
+    return claims.sub||'';
+  }catch(e){ return ''; }
+}
+function tkTook(ms){
+  var m=Math.floor(ms/60000),h=Math.floor(m/60),d=Math.floor(h/24);
+  if(m<1)return 'under 1 min';
+  if(h<1)return m+' min';
+  return d<1 ? (h+' h '+(m%60)+' min') : (d+' d '+(h%24)+' h');
+}
+function tkAge(task,nowMs){
+  var created=new Date(task.created_at).getTime();
+  var end=task.completed_at?new Date(task.completed_at).getTime():(nowMs||Date.now());
+  return end-created;
+}
+function tkChicagoToday(){
+  return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+}
+function tkAddDaysISO(iso,n){
+  var d=new Date(iso+'T12:00:00Z'); /* noon UTC sidesteps DST/date-boundary edge cases */
+  d.setUTCDate(d.getUTCDate()+n);
+  return d.toISOString().slice(0,10);
+}
+function tkFormatDateShort(iso){
+  var d=new Date(iso+'T12:00:00Z');
+  return new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',month:'short',day:'numeric'}).format(d);
+}
+function tkDueLabel(dueDate){
+  if(!dueDate)return 'No date';
+  var today=tkChicagoToday();
+  if(dueDate===today)return 'Today';
+  if(dueDate===tkAddDaysISO(today,1))return 'Tomorrow';
+  return tkFormatDateShort(dueDate);
+}
+function tkFmtDateTime(iso){
+  if(!iso)return '';
+  return new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).format(new Date(iso));
+}
+function tkMatchTab(task,tab,myId){
+  if(tab==='done')return !!task.completed_at;
+  if(tab==='mine')return !task.completed_at && task.assignee_id===myId;
+  return !task.completed_at; /* 'all' = every open task */
+}
+function tkSortList(list){
+  return list.slice().sort(function(a,b){
+    var ah=(a.priority==='high'&&!a.completed_at)?1:0, bh=(b.priority==='high'&&!b.completed_at)?1:0;
+    return bh-ah;
+  });
+}
+function tkMemberName(userId){
+  if(!userId)return 'Anyone';
+  var m=TK_STATE.membersById[userId];
+  return m?m.display_name:'Former member';
+}
+function tkInitials(name){
+  name=(name||'').trim();
+  if(!name)return '?';
+  var parts=name.split(/\s+/);
+  return (parts.length>1?(parts[0].charAt(0)+parts[parts.length-1].charAt(0)):name.slice(0,2)).toUpperCase();
+}
+function tkAvatarStyle(userId){
+  if(!userId)return {bg:'#FFFFFF',fg:'#1B2028',border:'1.5px dashed #7C8590'};
+  var idx=0;
+  for(var i=0;i<userId.length;i++)idx=(idx+userId.charCodeAt(i))%TK_AVATAR_PALETTE.length;
+  var pair=TK_AVATAR_PALETTE[idx];
+  return {bg:pair[0],fg:pair[1],border:'0'};
+}
+
+/* ── data layer ── */
+function tkUpsertItem(row){
+  var idx=TK_STATE.items.findIndex(function(x){return x.id===row.id;});
+  if(row.deleted_at){ if(idx!==-1)TK_STATE.items.splice(idx,1); }
+  else if(idx!==-1){ TK_STATE.items[idx]=row; }
+  else { TK_STATE.items.unshift(row); }
+}
+function tkLoadAll(){
+  TK_STATE.loading=true; TK_STATE.error=null; tkRender();
+  TK_STATE.myId=tkMyUserId();
+  var pMembers=authedFetch(SUPA_URL+'/rest/v1/task_members?select=user_id,display_name,role,active&active=eq.true&order=display_name.asc')
+    .then(function(r){ if(!r.ok){var e=new Error('http');e.status=r.status;throw e;} return r.json(); });
+  var pItems=authedFetch(SUPA_URL+'/rest/v1/task_items?select=*&deleted_at=is.null&order=created_at.desc')
+    .then(function(r){ if(!r.ok){var e=new Error('http');e.status=r.status;throw e;} return r.json(); });
+  Promise.all([pMembers,pItems]).then(function(res){
+    TK_STATE.members=res[0]||[];
+    TK_STATE.membersById={};
+    TK_STATE.members.forEach(function(m){ TK_STATE.membersById[m.user_id]=m; });
+    TK_STATE.items=res[1]||[];
+    TK_STATE.loaded=true; TK_STATE.loading=false; TK_STATE.error=null;
+    tkRender();
+    try{tkSubscribeRealtime();}catch(e){}
+    try{tkRefreshCounts();}catch(e){}
+  }).catch(function(e){
+    TK_STATE.loading=false;
+    TK_STATE.error=(e&&(e.sessionExpired||e.status===401))
+      ? 'Your session expired. Go to Settings → Sign out, then sign in again.'
+      : (navigator.onLine===false ? 'You’re offline — Tasks needs a connection the first time it loads.' : 'Could not load Tasks — check your connection and try again.');
+    tkRender();
+  });
+}
+function tkRefreshOne(id){
+  return authedFetch(SUPA_URL+'/rest/v1/task_items?id=eq.'+id+'&select=*')
+    .then(function(r){ return r.ok?r.json():[]; })
+    .then(function(rows){ if(rows&&rows[0]){ tkUpsertItem(rows[0]); tkRender(); } try{tkRefreshCounts();}catch(e){} });
+}
+function tkSubscribeRealtime(){
+  if(_tkChannel)return;
+  _loadSupabaseLib().then(function(){
+    if(_tkChannel)return;
+    if(!_rtClient){
+      _rtClient=window.supabase.createClient(SUPA_URL,SUPA_KEY,{
+        auth:{persistSession:false,autoRefreshToken:false},
+        realtime:{params:{eventsPerSecond:2}}
+      });
+    }
+    _rtSetAuth(_authToken());
+    _tkChannel=_rtClient.channel('task_items_live')
+      .on('postgres_changes',{event:'*',schema:'public',table:'task_items'},function(payload){
+        if(payload.eventType==='DELETE'){
+          var idx=TK_STATE.items.findIndex(function(x){return x.id===(payload.old&&payload.old.id);});
+          if(idx!==-1)TK_STATE.items.splice(idx,1);
+        } else if(payload.new){
+          tkUpsertItem(payload.new);
+        }
+        if(TK_STATE.loaded)tkRender();
+        try{tkRefreshCounts();}catch(e){}
+      })
+      .subscribe();
+  }).catch(function(){ /* Tasks still works via a fresh fetch each time the page opens */ });
+}
+
+/* ── nav badge + dashboard summary card (hub-row3, renderDashHub) ── */
+function tkUpdateNavBadge(openCount){
+  var badge=document.getElementById('navTasksBadge');
+  if(!badge)return;
+  if(openCount>0){ badge.textContent=openCount; badge.style.display='inline-flex'; }
+  else{ badge.style.display='none'; }
+}
+function tkRefreshCounts(){
+  if(!_authToken())return;
+  authedFetch(SUPA_URL+'/rest/v1/task_items?select=id,due_date&deleted_at=is.null&completed_at=is.null')
+    .then(function(r){ if(!r.ok){var e=new Error('http');e.status=r.status;throw e;} return r.json(); })
+    .then(function(rows){
+      var open=rows||[];
+      var today=tkChicagoToday();
+      var dueToday=open.filter(function(t){return t.due_date===today;}).length;
+      tkUpdateNavBadge(open.length);
+      var countEl=document.getElementById('hubTasksCount'), footEl=document.getElementById('hubTasksFoot');
+      if(countEl){
+        countEl.textContent=String(open.length);
+        if(footEl){
+          footEl.innerHTML=open.length
+            ? (dueToday>0?'<span class="hub-pill" style="background:var(--ad);color:var(--amb);">'+dueToday+' due today</span>':'')
+            : '<span class="hub-pill" style="background:var(--s3);color:var(--text3);">All caught up</span>';
+        }
+      }
+    })
+    .catch(function(){
+      var countEl=document.getElementById('hubTasksCount');
+      if(countEl){ countEl.textContent='—'; var footEl=document.getElementById('hubTasksFoot'); if(footEl)footEl.innerHTML=''; }
+    });
+}
+
+/* ── rendering ── */
+function renderTasksPage(){ tkLoadAll(); }
+function tkSetTab(tab){ TK_STATE.tab=tab; tkRender(); }
+function tkSelect(id){ TK_STATE.sel=id; tkRender(); }
+function tkBack(){ TK_STATE.sel=null; tkRender(); }
+function tkRender(){
+  var root=document.getElementById('tasksAppRoot');
+  if(!root)return;
+  var di=document.getElementById('tkDraftInput');
+  var prevDraft=di?di.value:'';
+  root.innerHTML=tkBuildHtml();
+  if(prevDraft){ var ndi=document.getElementById('tkDraftInput'); if(ndi)ndi.value=prevDraft; }
+}
+function tkRowHtml(t,sel){
+  var person=t.completed_at?t.completed_by:t.assignee_id;
+  var name=escHtml(tkMemberName(person));
+  var dueLbl=tkDueLabel(t.due_date);
+  var metaHtml;
+  if(t.completed_at){
+    metaHtml='Completed by '+name+', '+tkFmtDateTime(t.completed_at);
+  }else{
+    metaHtml=name+' &middot; '+(dueLbl==='No date'?'no date':(dueLbl==='Today'?'<span class="tk-due-today">due today</span>':'due '+dueLbl));
+  }
+  var isSel=sel&&sel.id===t.id;
+  return '<div class="tk-row'+(isSel?' sel':'')+'">'
+    +'<button class="tk-check" onclick="event.stopPropagation();tkToggleComplete(\''+t.id+'\')" aria-label="'+(t.completed_at?'Reopen':'Mark complete')+': '+escHtml(t.title)+'">'
+    +'<span style="width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;'
+    +(t.completed_at?'background:#0B6E5A;color:#fff;':'background:#fff;border:1.6px solid #6B7480;color:transparent;')+'">&#10003;</span>'
+    +'</button>'
+    +'<div class="tk-row-body" onclick="tkSelect(\''+t.id+'\')">'
+    +'<div class="tk-row-title"><span>'+escHtml(t.title)+'</span>'
+    +(t.priority==='high'&&!t.completed_at?'<span class="tk-pill-high">High</span>':'')
+    +'</div>'
+    +'<div class="tk-row-meta">'+metaHtml+'</div>'
+    +'</div>'
+    +'</div>';
+}
+function tkDetailHtml(t){
+  var assigneeOptions='<option value=""'+(!t.assignee_id?' selected':'')+'>Anyone</option>'
+    +TK_STATE.members.map(function(m){return '<option value="'+m.user_id+'"'+(t.assignee_id===m.user_id?' selected':'')+'>'+escHtml(m.display_name)+'</option>';}).join('');
+  var html='<button class="tk-back" onclick="tkBack()">&#8592; Tasks</button>';
+  html+='<button class="tk-complete-btn'+(t.completed_at?' done':'')+'" onclick="tkToggleComplete(\''+t.id+'\')">'
+    +'<span>&#10003;</span>'+(t.completed_at?'Completed':'Mark complete')+'</button>';
+  html+='<h2 class="tk-detail-title">'+escHtml(t.title)+'</h2>';
+  html+='<div class="tk-fields">'
+    +'<label for="tkWho">Assignee</label><select id="tkWho" onchange="tkSetAssignee(\''+t.id+'\',this.value)">'+assigneeOptions+'</select>'
+    +'<label for="tkDue">Due</label><input type="date" id="tkDue" value="'+(t.due_date||'')+'" onchange="tkSetDue(\''+t.id+'\',this.value)">'
+    +'<label for="tkPri">Priority</label><select id="tkPri" onchange="tkSetPriority(\''+t.id+'\',this.value)">'
+    +'<option value="normal"'+(t.priority!=='high'?' selected':'')+'>Normal</option>'
+    +'<option value="high"'+(t.priority==='high'?' selected':'')+'>High</option>'
+    +'</select>'
+    +'</div>';
+  html+='<div class="tk-timebox">'
+    +'<div class="tk-timebox-top"><span>'+(t.completed_at?'Time taken':'Open for')+'</span><span class="tk-timebox-val" id="tkDetailTimeVal" data-task-id="'+t.id+'">'+tkTook(tkAge(t,Date.now()))+'</span></div>'
+    +'<div>Created by <strong>'+escHtml(tkMemberName(t.created_by))+'</strong>, '+tkFmtDateTime(t.created_at)+'</div>';
+  if(t.completed_at){
+    html+='<div>Completed by <strong>'+escHtml(tkMemberName(t.completed_by))+'</strong>, '+tkFmtDateTime(t.completed_at)+'</div>';
+  }
+  html+='</div>';
+  return html;
+}
+function tkBuildHtml(){
+  if(TK_STATE.error){
+    return '<div id="tasks-app" class="tk-mode-list"><div class="tk-error">&#9888; '+escHtml(TK_STATE.error)+'</div>'
+      +'<button class="tk-add-btn" onclick="tkLoadAll()">Try again</button></div>';
+  }
+  if(TK_STATE.loading&&!TK_STATE.loaded){
+    return '<div id="tasks-app" class="tk-mode-list"><div class="tk-empty">Loading…</div></div>';
+  }
+  var sel=TK_STATE.sel?TK_STATE.items.find(function(x){return x.id===TK_STATE.sel;}):null;
+  var names={all:'All tasks',mine:'My tasks',done:'Completed'};
+  var list=tkSortList(TK_STATE.items.filter(function(t){return tkMatchTab(t,TK_STATE.tab,TK_STATE.myId);}));
+  var html='<div id="tasks-app" class="'+(sel?'tk-mode-detail':'tk-mode-list')+'">';
+  html+='<div class="tk-layout">';
+
+  html+='<div class="tk-list-col">';
+  html+='<div class="tk-toolbar"><div class="tk-tabs">';
+  ['all','mine','done'].forEach(function(k){
+    var n=TK_STATE.items.filter(function(t){return tkMatchTab(t,k,TK_STATE.myId);}).length;
+    html+='<button class="tk-tab'+(TK_STATE.tab===k?' active':'')+'" onclick="tkSetTab(\''+k+'\')">'+names[k]+' ('+n+')</button>';
+  });
+  html+='</div></div>';
+  if(TK_STATE.tab==='done'){
+    var avgMs=list.length?list.reduce(function(n,t){return n+tkAge(t,Date.now());},0)/list.length:0;
+    html+='<div class="tk-summary">'+(list.length?list.length+' completed, average time '+tkTook(avgMs):'None completed')+'</div>';
+  }else{
+    var dueToday=list.filter(function(t){return tkDueLabel(t.due_date)==='Today';}).length;
+    html+='<div class="tk-summary">'+list.length+' open, '+dueToday+' due today</div>';
+  }
+  html+='<div class="tk-add-row"><input id="tkDraftInput" placeholder="Add a task and press Enter" onkeydown="tkDraftKey(event)">'
+    +'<button class="tk-add-btn" onclick="tkAddTask()">Add</button></div>';
+  if(!list.length){ html+='<div class="tk-empty">Nothing here yet.</div>'; }
+  else{ list.forEach(function(t){ html+=tkRowHtml(t,sel); }); }
+  html+='</div>'; /* tk-list-col */
+
+  html+='<div class="tk-detail-col">';
+  html+=sel?tkDetailHtml(sel):'<div class="tk-nodetail">Select a task to see its details.</div>';
+  html+='</div>'; /* tk-detail-col */
+
+  html+='</div></div>'; /* tk-layout, tasks-app */
+  return html;
+}
+setInterval(function(){
+  var el=document.getElementById('tkDetailTimeVal');
+  if(!el)return;
+  var id=el.getAttribute('data-task-id');
+  var t=TK_STATE.items.find(function(x){return x.id===id;});
+  if(!t||t.completed_at)return; /* completed tasks' time is frozen — nothing to tick */
+  el.textContent=tkTook(tkAge(t,Date.now()));
+},60000);
+
+/* ── mutations ── */
+function tkDraftKey(e){ if(e.key==='Enter'){ e.preventDefault(); tkAddTask(); } }
+function tkAddTask(){
+  var input=document.getElementById('tkDraftInput');
+  if(!input)return;
+  var title=(input.value||'').trim();
+  if(!title)return;
+  input.value='';
+  authedFetch(SUPA_URL+'/rest/v1/task_items',{method:'POST',headers:{'Prefer':'return=representation'},body:JSON.stringify({title:title})})
+    .then(function(r){ if(!r.ok){var e=new Error('http');e.status=r.status;throw e;} return r.json(); })
+    .then(function(rows){
+      var row=rows&&rows[0];
+      if(row)TK_STATE.items.unshift(row);
+      TK_STATE.tab='all';
+      tkRender();
+      try{tkRefreshCounts();}catch(e){}
+    })
+    .catch(function(e){
+      var fi=document.getElementById('tkDraftInput');
+      if(fi)fi.value=title;
+      showToast(accessErrorMessage(e,'add that task'));
+    });
+}
+function tkToggleComplete(id){
+  var t=TK_STATE.items.find(function(x){return x.id===id;});
+  if(!t)return;
+  var reopening=!!t.completed_at;
+  var fn=reopening?'reopen_task':'complete_task';
+  var prevBy=t.completed_by, prevAt=t.completed_at;
+  if(reopening){ t.completed_by=null; t.completed_at=null; }
+  else{ t.completed_by=TK_STATE.myId; t.completed_at=new Date().toISOString(); }
+  tkRender();
+  authedFetch(SUPA_URL+'/rest/v1/rpc/'+fn,{method:'POST',body:JSON.stringify({p_task_id:id})})
+    .then(function(r){ if(!r.ok){var e=new Error('http');e.status=r.status;throw e;} return tkRefreshOne(id); })
+    .catch(function(e){
+      t.completed_by=prevBy; t.completed_at=prevAt; tkRender();
+      showToast(accessErrorMessage(e,reopening?'reopen that task':'complete that task'));
+    });
+}
+function tkSetField(id,field,rawValue){
+  var t=TK_STATE.items.find(function(x){return x.id===id;});
+  if(!t)return;
+  var value=rawValue===''?null:rawValue;
+  var prev=t[field];
+  t[field]=value;
+  tkRender();
+  var body={}; body[field]=value;
+  authedFetch(SUPA_URL+'/rest/v1/task_items?id=eq.'+id,{method:'PATCH',headers:{'Prefer':'return=minimal'},body:JSON.stringify(body)})
+    .then(function(r){ if(!r.ok){var e=new Error('http');e.status=r.status;throw e;} try{tkRefreshCounts();}catch(e){} })
+    .catch(function(e){
+      t[field]=prev; tkRender();
+      showToast(accessErrorMessage(e,'save that change'));
+    });
+}
+function tkSetAssignee(id,v){ tkSetField(id,'assignee_id',v); }
+function tkSetDue(id,v){ tkSetField(id,'due_date',v); }
+function tkSetPriority(id,v){ tkSetField(id,'priority',v); }
 
 /* ══════════════════════════════════════════════════════
    CALL-OFFS TRACKER

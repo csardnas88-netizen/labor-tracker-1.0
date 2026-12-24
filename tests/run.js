@@ -177,6 +177,7 @@ const cases = [
   require('./cases/schedule-holiday-upcoming-column'),
   require('./cases/call-off-summary'),
   require('./cases/request-off-multi-day-and-edit'),
+  require('./cases/tasks-pure-logic'),
 ];
 
 function assert(cond, msg) { if (!cond) throw new Error(msg || 'assertion failed'); }

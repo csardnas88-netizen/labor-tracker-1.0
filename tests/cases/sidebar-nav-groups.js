@@ -73,8 +73,8 @@ module.exports = {
     // spans still exist in the markup but are hidden by CSS, so asserting
     // their presence would prove nothing about what the user sees. ──
     const mgmt = win.document.querySelector('.nav-section-label[data-group="management"]');
-    t.eq(mgmt.querySelector('.nav-group-count').textContent, '5', "Management's count matches the 5 pages hidden inside it");
-    t.eq(bodyOf(win, 'management').querySelectorAll('.nav-item').length, 5,
+    t.eq(mgmt.querySelector('.nav-group-count').textContent, '6', "Management's count matches the 6 pages hidden inside it (Staffing, Projects, Tasks, Training Hours, Training, Call-Offs)");
+    t.eq(bodyOf(win, 'management').querySelectorAll('.nav-item').length, 6,
       'and that count is not a stale literal — it equals the real number of items in the body');
 
     // ── Toggling persists, so the menu reopens the way it was left. ──

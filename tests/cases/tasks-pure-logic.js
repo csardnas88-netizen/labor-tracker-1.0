@@ -1,0 +1,124 @@
+/* Carlos's Tasks feature (Prompt_Tasks_Claude_Code.md, 2026-12-23), Phase 3:
+   list/detail/complete/reopen/time-tracking. Network calls (REST + realtime
+   against task_items/task_members) aren't covered by this jsdom harness —
+   same established exception as dlExportExcel's zip/XML (see
+   daily-lineup-excel-floater-cells.js) — but every pure function the UI
+   leans on (time formatting, tab filtering, sort order, due-date labels in
+   America/Chicago, member display helpers, and the auth.uid()-from-JWT
+   decode used for "Mine"/avatar highlighting) is plain JS and is pinned
+   here. */
+const { loadApp, fakeSession } = require('../_harness');
+
+function pinClock(win, isoLocal) {
+  const fixed = new win.Date(isoLocal);
+  const RealDate = win.Date;
+  function FakeDate(...args) {
+    if (args.length === 0) return new RealDate(fixed.getTime());
+    return new RealDate(...args);
+  }
+  FakeDate.prototype = RealDate.prototype;
+  FakeDate.now = () => fixed.getTime();
+  win.Date = FakeDate;
+}
+
+module.exports = {
+  name: "Tasks: time formatting, tab filters, high-priority sort, America/Chicago due-date labels, and member/identity helpers are all pure and correct",
+  async run(t) {
+    const { win } = await loadApp({ seed: fakeSession() });
+
+    // ── tkTook: the same under-1-min/min/h-min/d-h ladder as the mockup's
+    // own took() helper, Request Off/Labor Sprint's established pattern. ──
+    t.eq(win.tkTook(30 * 1000), 'under 1 min', 'under a minute');
+    t.eq(win.tkTook(45 * 60 * 1000), '45 min', 'under an hour');
+    t.eq(win.tkTook((2 * 60 + 18) * 60 * 1000), '2 h 18 min', 'hours and minutes');
+    t.eq(win.tkTook((26 * 60 + 5) * 60 * 1000), '1 d 2 h', 'a day and some hours');
+
+    // ── tkAge: open task ages against "now"; a completed task's age is
+    // frozen at completed_at regardless of what "now" is passed in — this
+    // is exactly why a completed task's time never keeps ticking. ──
+    const created = new win.Date('2026-12-23T10:00:00-06:00').toISOString();
+    const openTask = { created_at: created, completed_at: null };
+    const now1 = new win.Date('2026-12-23T12:18:00-06:00').getTime();
+    t.eq(win.tkAge(openTask, now1), (2 * 60 + 18) * 60 * 1000, "open task's age is now - created");
+    const completedAt = new win.Date('2026-12-23T11:00:00-06:00').toISOString();
+    const doneTask = { created_at: created, completed_at: completedAt };
+    const now2 = new win.Date('2026-12-24T09:00:00-06:00').getTime(); // a full day later
+    t.eq(win.tkAge(doneTask, now2), 60 * 60 * 1000, "a completed task's age stays fixed at completed_at - created, ignoring how much later 'now' is");
+
+    // ── America/Chicago due-date labels, pinned to a fixed instant so
+    // "Today"/"Tomorrow" are deterministic regardless of when tests run. ──
+    pinClock(win, '2026-12-23T18:00:00Z'); // noon in Chicago (CST, UTC-6)
+    t.eq(win.tkChicagoToday(), '2026-12-23', 'Chicago-local today, not UTC-shifted');
+    t.eq(win.tkDueLabel(null), 'No date', 'no due date set');
+    t.eq(win.tkDueLabel('2026-12-23'), 'Today', "today's date reads as Today");
+    t.eq(win.tkDueLabel('2026-12-24'), 'Tomorrow', "tomorrow's date reads as Tomorrow");
+    t.eq(win.tkDueLabel('2026-12-28'), 'Dec 28', 'any other date is a short formatted label');
+    // A UTC-naive check would read Dec 24 00:30 UTC as "tomorrow" in
+    // Chicago too — but at 18:00Z Chicago is still the 23rd, so a date of
+    // 2026-12-24 really is tomorrow, not today twice-over. Cross-checked
+    // against a late-UTC instant where Chicago is already the next day:
+    pinClock(win, '2026-12-24T05:30:00Z'); // 23:30 CST on the 23rd — still the 23rd in Chicago
+    t.eq(win.tkChicagoToday(), '2026-12-23', "late-UTC instant still reads as the 23rd in Chicago, not the 24th");
+
+    // ── tkFmtDateTime: a real instant formatted in Chicago time. ──
+    const fmted = win.tkFmtDateTime('2026-12-23T20:14:00Z'); // 2:14 PM CST
+    t.assert(/Dec 23/.test(fmted), 'formatted date carries the right month/day');
+    t.assert(/2:14\s*PM/.test(fmted), 'formatted time is converted to Chicago, not left in UTC');
+    t.eq(win.tkFmtDateTime(null), '', 'no timestamp formats to an empty string, not "Invalid Date"');
+
+    // ── tkMatchTab: All = every open task; Mine = open AND assigned to me;
+    // Completed = anyone's completed task, including someone else's. ──
+    const myId = 'uid-carlos';
+    const mine = { assignee_id: myId, completed_at: null };
+    const othersOpen = { assignee_id: 'uid-other', completed_at: null };
+    const anyoneOpen = { assignee_id: null, completed_at: null };
+    const mineButDone = { assignee_id: myId, completed_at: '2026-12-20T10:00:00Z' };
+    const othersDone = { assignee_id: 'uid-other', completed_at: '2026-12-20T10:00:00Z' };
+    t.assert(win.tkMatchTab(mine, 'all', myId), "All includes my own open task");
+    t.assert(win.tkMatchTab(othersOpen, 'all', myId), "All includes someone else's open task too");
+    t.assert(!win.tkMatchTab(mineButDone, 'all', myId), "All excludes a completed task, even mine");
+    t.assert(win.tkMatchTab(mine, 'mine', myId), "Mine includes my own open task");
+    t.assert(!win.tkMatchTab(othersOpen, 'mine', myId), "Mine excludes someone else's open task");
+    t.assert(!win.tkMatchTab(anyoneOpen, 'mine', myId), "Mine excludes an unassigned ('Anyone') open task");
+    t.assert(!win.tkMatchTab(mineButDone, 'mine', myId), "Mine excludes my own task once it's completed");
+    t.assert(win.tkMatchTab(othersDone, 'done', myId), "Completed includes someone else's completed task too — anyone can complete anyone's task");
+    t.assert(!win.tkMatchTab(mine, 'done', myId), "Completed excludes a still-open task");
+
+    // ── tkSortList: High-priority OPEN tasks sort first; a completed
+    // task that happens to carry priority:'high' from before it was done
+    // must NOT jump ahead of other open tasks (it's leaving the list's
+    // "needs attention" ordering the moment it's done). ──
+    const a = { id: 'a', priority: 'normal', completed_at: null };
+    const b = { id: 'b', priority: 'high', completed_at: null };
+    const c = { id: 'c', priority: 'normal', completed_at: null };
+    const dOldHighButDone = { id: 'd', priority: 'high', completed_at: '2026-12-20T10:00:00Z' };
+    const sorted = win.tkSortList([a, b, c, dOldHighButDone]);
+    t.eq(sorted[0].id, 'b', 'the open High task sorts first');
+    t.eq(sorted.map(x => x.id).includes('d'), true, 'the completed task is still present');
+    t.assert(sorted[0].id === 'b' && sorted.findIndex(x => x.id === 'd') > 0, "a completed task's old 'high' priority doesn't bump it to the front");
+
+    // ── Member display helpers ──
+    t.eq(win.tkMemberName(null), 'Anyone', 'an unassigned task reads as Anyone');
+    win.TK_STATE.membersById = { 'uid-1': { user_id: 'uid-1', display_name: 'Rebeca' } };
+    t.eq(win.tkMemberName('uid-1'), 'Rebeca', 'a known member resolves to her display name');
+    t.eq(win.tkMemberName('uid-gone'), 'Former member', "a member no longer active (removed from task_members) doesn't crash or show 'undefined' — old history still reads sensibly");
+    t.eq(win.tkInitials('Rebeca Alvarez'), 'RA', 'two-word name initials');
+    t.eq(win.tkInitials('Carlos'), 'CA', 'single-word name falls back to its first two letters');
+    t.eq(win.tkInitials(''), '?', 'no name at all is a safe placeholder, not a crash');
+    const anyoneStyle = win.tkAvatarStyle(null);
+    t.assert(anyoneStyle.border.indexOf('dashed') !== -1, "the 'Anyone' avatar is visually distinct (dashed outline), not just another color in the palette");
+    const style1 = win.tkAvatarStyle('uid-1');
+    const style1Again = win.tkAvatarStyle('uid-1');
+    t.eq(style1.bg, style1Again.bg, 'the same user id always gets the same avatar color (not random per render)');
+
+    // ── tkMyUserId: decodes the JWT's own `sub` claim (the actual Supabase
+    // auth.uid()), never anything the client could substitute — this is
+    // what "Mine" and avatar-highlighting key off of. ──
+    const claims = { email: 'carlos@example.com', sub: 'uid-carlos-real' };
+    const payload = Buffer.from(JSON.stringify(claims)).toString('base64').replace(/=/g, '');
+    win.localStorage.setItem('hk_sa_tok', 'eyJhbGciOiJIUzI1NiJ9.' + payload + '.sig');
+    t.eq(win.tkMyUserId(), 'uid-carlos-real', "tkMyUserId reads the sub claim out of the signed-in session's own token");
+    win.localStorage.removeItem('hk_sa_tok');
+    t.eq(win.tkMyUserId(), '', 'with no session at all, there is no uid — not a crash, not a stale leftover value');
+  }
+};
