@@ -122,6 +122,23 @@ module.exports = {
     const anyoneAvatarHtml = win.tkAvatarHtml(null, 32);
     t.assert(anyoneAvatarHtml.indexOf('title="Anyone"') !== -1, "an unassigned task's avatar tooltips as Anyone");
 
+    // ── Task Settings: a member's own chosen color/icon overrides the
+    // hash-assigned default; a member who hasn't picked one yet still
+    // gets a stable, deterministic color (tested above). ──
+    win.TK_STATE.membersById['uid-1'] = { user_id: 'uid-1', display_name: 'Ingrid Gomez', avatar_color: 'coral' };
+    const customStyle = win.tkAvatarStyle('uid-1');
+    t.eq(customStyle.colorKey, 'coral', "a member's chosen color key wins over the hash-assigned default");
+    t.eq(customStyle.outer, win.TK_COLOR_PALETTE.coral[0], 'the outer halo matches the coral ramp');
+    win.TK_STATE.membersById['uid-1'].avatar_color = 'not-a-real-color';
+    const badColorStyle = win.tkAvatarStyle('uid-1');
+    t.assert(win.TK_COLOR_KEYS.indexOf(badColorStyle.colorKey) !== -1, 'an unrecognized stored color key falls back to a real palette color, never crashes');
+    win.TK_STATE.membersById['uid-1'].avatar_color = null;
+    win.TK_STATE.membersById['uid-1'].avatar_emoji = '🦊';
+    const emojiAvatarHtml = win.tkAvatarHtml('uid-1', 32);
+    t.assert(emojiAvatarHtml.indexOf('>🦊<') !== -1, "a member's chosen emoji replaces their initials in the avatar");
+    t.assert(emojiAvatarHtml.indexOf('>IG<') === -1, 'the initials are gone once an emoji is set');
+    t.assert(emojiAvatarHtml.indexOf('title="Ingrid Gomez"') !== -1, 'the hover tooltip still carries the full name either way');
+
     // ── tkMyUserId: decodes the JWT's own `sub` claim (the actual Supabase
     // auth.uid()), never anything the client could substitute — this is
     // what "Mine" and avatar-highlighting key off of. ──
