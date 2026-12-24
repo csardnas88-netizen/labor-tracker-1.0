@@ -148,5 +148,44 @@ module.exports = {
     t.eq(win.tkMyUserId(), 'uid-carlos-real', "tkMyUserId reads the sub claim out of the signed-in session's own token");
     win.localStorage.removeItem('hk_sa_tok');
     t.eq(win.tkMyUserId(), '', 'with no session at all, there is no uid — not a crash, not a stale leftover value');
+
+    // ── Subtasks (task_steps) and Comments (task_comments) — added per
+    // Carlos's "más profesional, como Asana" ask: a checklist and a
+    // comment thread inside a task, plus a free-text description. ──
+    win.TK_STATE.steps = [
+      { id: 's1', task_id: 'taskA', title: 'First', created_at: '2026-12-20T10:00:00Z', completed_at: null },
+      { id: 's2', task_id: 'taskA', title: 'Second', created_at: '2026-12-20T09:00:00Z', completed_at: '2026-12-21T10:00:00Z' },
+      { id: 's3', task_id: 'taskB', title: 'Other task entirely', created_at: '2026-12-20T09:30:00Z', completed_at: null },
+    ];
+    const taskASteps = win.tkStepsForTask('taskA');
+    t.eq(taskASteps.length, 2, "tkStepsForTask only returns steps belonging to that task, not another task's");
+    t.eq(taskASteps[0].id, 's2', 'steps for a task are sorted oldest-created first');
+    t.eq(taskASteps[1].id, 's1', 'steps for a task are sorted oldest-created first (second position)');
+    const prog = win.tkStepProgress(taskASteps);
+    t.eq(prog.done, 1, 'tkStepProgress counts only the completed steps');
+    t.eq(prog.total, 2, 'tkStepProgress counts every step for that task');
+    t.eq(win.tkStepProgress([]).total, 0, 'a task with no subtasks reports 0 of 0, not a crash');
+
+    win.TK_STATE.comments = [
+      { id: 'c1', task_id: 'taskA', author_id: 'uid-1', body: 'Later note', created_at: '2026-12-22T10:00:00Z' },
+      { id: 'c2', task_id: 'taskA', author_id: 'uid-1', body: 'Earlier note', created_at: '2026-12-21T10:00:00Z' },
+      { id: 'c3', task_id: 'taskB', author_id: 'uid-1', body: 'Wrong task', created_at: '2026-12-21T10:00:00Z' },
+    ];
+    const taskAComments = win.tkCommentsForTask('taskA');
+    t.eq(taskAComments.length, 2, "tkCommentsForTask only returns comments belonging to that task");
+    t.eq(taskAComments[0].id, 'c2', 'comments for a task read oldest first, like a chronological thread');
+    t.eq(taskAComments[1].id, 'c1', 'comments for a task read oldest first (second position)');
+
+    // tkUpsertStep/tkUpsertComment: realtime pushes upsert by id, and a
+    // comment (append-only — task_comments carries no UPDATE/DELETE RLS
+    // policy) is never overwritten once it exists locally.
+    win.tkUpsertStep({ id: 's1', task_id: 'taskA', title: 'First', created_at: '2026-12-20T10:00:00Z', completed_at: '2026-12-23T10:00:00Z' });
+    t.eq(win.TK_STATE.steps.find(s => s.id === 's1').completed_at, '2026-12-23T10:00:00Z', 'tkUpsertStep updates an existing step in place by id');
+    win.tkUpsertStep({ id: 's4', task_id: 'taskA', title: 'Brand new', created_at: '2026-12-24T10:00:00Z', completed_at: null });
+    t.eq(win.tkStepsForTask('taskA').length, 3, 'tkUpsertStep adds a step that was not already in state');
+    const commentCountBefore = win.TK_STATE.comments.length;
+    win.tkUpsertComment({ id: 'c1', task_id: 'taskA', author_id: 'uid-1', body: 'edited?', created_at: '2026-12-22T10:00:00Z' });
+    t.eq(win.TK_STATE.comments.length, commentCountBefore, "tkUpsertComment is a no-op for a comment id that already exists — comments can't be edited");
+    t.eq(win.TK_STATE.comments.find(c => c.id === 'c1').body, 'Later note', 'an existing comment keeps its original body — tkUpsertComment never overwrites it');
   }
 };

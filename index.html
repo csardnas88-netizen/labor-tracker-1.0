@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Labor"/>
-<meta name="app-version" content="7.152.0"/>
+<meta name="app-version" content="7.153.0"/>
 <meta name="theme-color" content="#1B2230"/>
 <title>Labor</title>
 <link rel="manifest" href="./manifest.json"/>
@@ -1193,6 +1193,31 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
 #tasks-app .tk-timebox-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;}
 #tasks-app .tk-timebox-val{font-size:22px;font-weight:700;letter-spacing:-.01em;}
 #tasks-app .tk-nodetail{color:#5F6673;font-size:15px;padding:30px 4px;}
+#tasks-app .tk-detail-desc{width:100%;min-height:60px;border:0;background:#F5F7F7;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.45;color:#1B2028;font-family:Figtree,system-ui,sans-serif;resize:vertical;margin-bottom:18px;}
+#tasks-app .tk-detail-desc::placeholder{color:#8A939E;}
+#tasks-app .tk-section{margin-top:22px;}
+#tasks-app .tk-section-head{display:flex;align-items:baseline;gap:8px;font-size:13px;font-weight:700;color:#5F6673;text-transform:uppercase;letter-spacing:.4px;margin-bottom:10px;}
+#tasks-app .tk-section-count{font-size:12px;font-weight:600;color:#8A939E;text-transform:none;letter-spacing:0;}
+#tasks-app .tk-steps-list{display:flex;flex-direction:column;}
+#tasks-app .tk-step-row{display:flex;align-items:center;gap:10px;padding:6px 2px;}
+#tasks-app .tk-step-check{border:0;background:transparent;padding:0;cursor:pointer;flex-shrink:0;}
+#tasks-app .tk-step-check-dot{width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:#fff;border:1.6px solid #6B7480;color:transparent;}
+#tasks-app .tk-step-check-dot.done{background:#0B6E5A;border-color:#0B6E5A;color:#fff;}
+#tasks-app .tk-step-title{font-size:14px;color:#1B2028;}
+#tasks-app .tk-step-title.done{color:#8A939E;text-decoration:line-through;}
+#tasks-app .tk-step-add-row{display:flex;gap:10px;align-items:center;height:38px;margin-top:4px;}
+#tasks-app .tk-step-add-row input{flex:1;min-width:0;height:34px;border:0;border-bottom:1px solid #E1E6E6;background:transparent;font-size:14px;color:#1B2028;outline:none;}
+#tasks-app .tk-step-add-row input::placeholder{color:#8A939E;}
+#tasks-app .tk-comments-list{display:flex;flex-direction:column;gap:14px;margin-bottom:14px;}
+#tasks-app .tk-comment-row{display:flex;gap:10px;align-items:flex-start;}
+#tasks-app .tk-comment-body{flex:1;min-width:0;}
+#tasks-app .tk-comment-meta{font-size:12px;color:#8A939E;margin-bottom:2px;}
+#tasks-app .tk-comment-meta strong{color:#1B2028;font-weight:600;}
+#tasks-app .tk-comment-text{font-size:14px;color:#1B2028;line-height:1.45;white-space:pre-wrap;}
+#tasks-app .tk-empty-sm{font-size:13px;color:#8A939E;padding:2px 0 14px;}
+#tasks-app .tk-comment-add-row{display:flex;flex-direction:column;gap:8px;align-items:flex-end;}
+#tasks-app .tk-comment-add-row textarea{width:100%;min-height:52px;border:0;background:#F5F7F7;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.4;color:#1B2028;font-family:Figtree,system-ui,sans-serif;resize:vertical;}
+#tasks-app .tk-comment-add-row textarea::placeholder{color:#8A939E;}
 #tasks-app .tk-avatar{border-radius:50%;display:inline-flex;align-items:center;justify-content:center;padding:3px;box-sizing:border-box;flex-shrink:0;cursor:default;box-shadow:0 2px 4px rgba(27,32,40,.16),0 1px 2px rgba(27,32,40,.1);transition:transform .15s ease,box-shadow .15s ease;}
 #tasks-app .tk-avatar:hover{transform:translateY(-1px) scale(1.05);box-shadow:0 4px 8px rgba(27,32,40,.2),0 1px 2px rgba(27,32,40,.12);}
 #tasks-app .tk-avatar-inner{width:100%;height:100%;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;box-shadow:inset 0 -2px 4px rgba(0,0,0,.18),inset 0 1px 1px rgba(255,255,255,.2);}
@@ -4996,6 +5021,10 @@ function playConfettiSound(){
    can see, in plain language, what changed.
    ══════════════════════════════════════════════════════ */
 var CHANGELOG=[
+  {
+    v:'7.153.0', date:'2026-12-24',
+    features:['Tasks, "más profesional, como Asana": every task now has a free-text Description, a Subtasks checklist (add one, check it off, reopen it — with a live "2/5" progress count), and a Comments thread (who said what, and when, permanent once posted). All three live right in the task\'s own detail panel, synced live between managers the same as everything else in Tasks.']
+  },
   {
     v:'7.152.0', date:'2026-12-24',
     fixes:['Tasks: the glossy icon highlight from 7.151.0 was too bright — toned down the sheen on every avatar. Also moved the icon/color picker back out of Settings: tap your own avatar right in the Tasks toolbar and a small panel opens on the spot to pick your icon and color — no trip to the app\'s Settings page needed.']
@@ -21503,7 +21532,7 @@ function exportProjectPDF(projIdx, scope){
 var TK_STATE={
   loaded:false, loading:false, error:null,
   members:[], membersById:{},
-  items:[],
+  items:[], steps:[], comments:[],
   tab:'all', sel:null,
   myId:'', avatarPickerOpen:false
 };
@@ -21638,6 +21667,25 @@ function tkUpsertItem(row){
   else if(idx!==-1){ TK_STATE.items[idx]=row; }
   else { TK_STATE.items.unshift(row); }
 }
+function tkUpsertStep(row){
+  var idx=TK_STATE.steps.findIndex(function(x){return x.id===row.id;});
+  if(idx!==-1){ TK_STATE.steps[idx]=row; } else { TK_STATE.steps.push(row); }
+}
+function tkUpsertComment(row){
+  var idx=TK_STATE.comments.findIndex(function(x){return x.id===row.id;});
+  if(idx===-1)TK_STATE.comments.push(row); /* comments are append-only — never edited or deleted */
+}
+function tkStepsForTask(taskId){
+  return TK_STATE.steps.filter(function(s){return s.task_id===taskId;})
+    .sort(function(a,b){return new Date(a.created_at)-new Date(b.created_at);});
+}
+function tkCommentsForTask(taskId){
+  return TK_STATE.comments.filter(function(c){return c.task_id===taskId;})
+    .sort(function(a,b){return new Date(a.created_at)-new Date(b.created_at);});
+}
+function tkStepProgress(steps){
+  return {done:steps.filter(function(s){return s.completed_at;}).length, total:steps.length};
+}
 function tkLoadAll(){
   TK_STATE.loading=true; TK_STATE.error=null; tkRender();
   TK_STATE.myId=tkMyUserId();
@@ -21645,11 +21693,17 @@ function tkLoadAll(){
     .then(function(r){ if(!r.ok){var e=new Error('http');e.status=r.status;throw e;} return r.json(); });
   var pItems=authedFetch(SUPA_URL+'/rest/v1/task_items?select=*&deleted_at=is.null&order=created_at.desc')
     .then(function(r){ if(!r.ok){var e=new Error('http');e.status=r.status;throw e;} return r.json(); });
-  Promise.all([pMembers,pItems]).then(function(res){
+  var pSteps=authedFetch(SUPA_URL+'/rest/v1/task_steps?select=*&order=created_at.asc')
+    .then(function(r){ if(!r.ok){var e=new Error('http');e.status=r.status;throw e;} return r.json(); });
+  var pComments=authedFetch(SUPA_URL+'/rest/v1/task_comments?select=*&order=created_at.asc')
+    .then(function(r){ if(!r.ok){var e=new Error('http');e.status=r.status;throw e;} return r.json(); });
+  Promise.all([pMembers,pItems,pSteps,pComments]).then(function(res){
     TK_STATE.members=res[0]||[];
     TK_STATE.membersById={};
     TK_STATE.members.forEach(function(m){ TK_STATE.membersById[m.user_id]=m; });
     TK_STATE.items=res[1]||[];
+    TK_STATE.steps=res[2]||[];
+    TK_STATE.comments=res[3]||[];
     TK_STATE.loaded=true; TK_STATE.loading=false; TK_STATE.error=null;
     tkRender();
     try{tkSubscribeRealtime();}catch(e){}
@@ -21687,6 +21741,19 @@ function tkSubscribeRealtime(){
         }
         if(TK_STATE.loaded)tkRender();
       })
+      .on('postgres_changes',{event:'*',schema:'public',table:'task_steps'},function(payload){
+        if(payload.eventType==='DELETE'){
+          var sidx=TK_STATE.steps.findIndex(function(x){return x.id===(payload.old&&payload.old.id);});
+          if(sidx!==-1)TK_STATE.steps.splice(sidx,1);
+        } else if(payload.new){
+          tkUpsertStep(payload.new);
+        }
+        if(TK_STATE.loaded)tkRender();
+      })
+      .on('postgres_changes',{event:'INSERT',schema:'public',table:'task_comments'},function(payload){
+        if(payload.new)tkUpsertComment(payload.new);
+        if(TK_STATE.loaded)tkRender();
+      })
       .subscribe();
   }).catch(function(){ /* Tasks still works via a fresh fetch each time the page opens */ });
 }
@@ -21700,13 +21767,31 @@ function tkMount(){ tkLoadAll(); }
 function tkSetTab(tab){ TK_STATE.tab=tab; tkRender(); }
 function tkSelect(id){ TK_STATE.sel=id; tkRender(); }
 function tkBack(){ TK_STATE.sel=null; tkRender(); }
+/* A realtime push from another manager can trigger a re-render at any
+   moment, including mid-keystroke in a draft box this device hasn't
+   saved yet (the add-task box, a task's description, or a subtask/
+   comment draft on whichever task is open in the detail panel) —
+   rebuilding #tasksAppRoot would otherwise silently wipe it. Capture
+   by id (and by id-prefix for the per-task drafts, since only one
+   task's detail panel is ever open at a time) before the rebuild and
+   restore after. */
 function tkRender(){
   var root=document.getElementById('tasksAppRoot');
   if(!root)return;
-  var di=document.getElementById('tkDraftInput');
-  var prevDraft=di?di.value:'';
+  var saved={};
+  ['tkDraftInput','tkDescInput'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el&&el.value)saved[id]=el.value;
+  });
+  ['[id^="tkStepInput_"]','[id^="tkCommentInput_"]'].forEach(function(sel){
+    var el=root.querySelector(sel);
+    if(el&&el.value)saved[el.id]=el.value;
+  });
   root.innerHTML=tkBuildHtml();
-  if(prevDraft){ var ndi=document.getElementById('tkDraftInput'); if(ndi)ndi.value=prevDraft; }
+  Object.keys(saved).forEach(function(id){
+    var el=document.getElementById(id);
+    if(el)el.value=saved[id];
+  });
 }
 function tkRowHtml(t,sel){
   var person=t.completed_at?t.completed_by:t.assignee_id;
@@ -21739,6 +21824,7 @@ function tkDetailHtml(t){
   html+='<button class="tk-complete-btn'+(t.completed_at?' done':'')+'" onclick="tkToggleComplete(\''+t.id+'\')">'
     +'<span>&#10003;</span>'+(t.completed_at?'Completed':'Mark complete')+'</button>';
   html+='<input class="tk-detail-title" id="tkTitleInput" value="'+escHtml(t.title)+'" onchange="tkSetTitle(\''+t.id+'\',this.value)" aria-label="Task title">';
+  html+='<textarea class="tk-detail-desc" id="tkDescInput" placeholder="Add a description…" onchange="tkSetDescription(\''+t.id+'\',this.value)" aria-label="Task description">'+escHtml(t.description||'')+'</textarea>';
   html+='<div class="tk-fields">'
     +'<label for="tkWho">Assignee</label><select id="tkWho" onchange="tkSetAssignee(\''+t.id+'\',this.value)">'+assigneeOptions+'</select>'
     +'<label for="tkDue">Due</label><input type="date" id="tkDue" value="'+(t.due_date||'')+'" onchange="tkSetDue(\''+t.id+'\',this.value)">'
@@ -21754,6 +21840,43 @@ function tkDetailHtml(t){
     html+='<div>Completed by <strong>'+escHtml(tkMemberName(t.completed_by))+'</strong>, '+tkFmtDateTime(t.completed_at)+'</div>';
   }
   html+='</div>';
+
+  var steps=tkStepsForTask(t.id);
+  var prog=tkStepProgress(steps);
+  html+='<div class="tk-section"><div class="tk-section-head"><span>Subtasks</span>'
+    +(prog.total?'<span class="tk-section-count">'+prog.done+'/'+prog.total+'</span>':'')+'</div>';
+  if(steps.length){
+    html+='<div class="tk-steps-list">';
+    steps.forEach(function(s){
+      html+='<div class="tk-step-row">'
+        +'<button class="tk-step-check" onclick="tkToggleStep(\''+s.id+'\')" aria-label="'+(s.completed_at?'Reopen':'Mark complete')+' subtask: '+escHtml(s.title)+'">'
+        +'<span class="tk-step-check-dot'+(s.completed_at?' done':'')+'">&#10003;</span></button>'
+        +'<span class="tk-step-title'+(s.completed_at?' done':'')+'">'+escHtml(s.title)+'</span>'
+        +'</div>';
+    });
+    html+='</div>';
+  }
+  html+='<div class="tk-step-add-row"><input id="tkStepInput_'+t.id+'" placeholder="Add a subtask and press Enter" onkeydown="tkStepDraftKey(event,\''+t.id+'\')" aria-label="Add a subtask">'
+    +'<button class="tk-add-btn" onclick="tkAddStep(\''+t.id+'\')">Add</button></div>';
+  html+='</div>'; /* tk-section: subtasks */
+
+  var comments=tkCommentsForTask(t.id);
+  html+='<div class="tk-section"><div class="tk-section-head"><span>Comments</span>'
+    +(comments.length?'<span class="tk-section-count">'+comments.length+'</span>':'')+'</div>';
+  if(comments.length){
+    html+='<div class="tk-comments-list">';
+    comments.forEach(function(c){
+      html+='<div class="tk-comment-row">'+tkAvatarHtml(c.author_id,26)
+        +'<div class="tk-comment-body"><div class="tk-comment-meta"><strong>'+escHtml(tkMemberName(c.author_id))+'</strong> · '+tkFmtDateTime(c.created_at)+'</div>'
+        +'<div class="tk-comment-text">'+escHtml(c.body)+'</div></div></div>';
+    });
+    html+='</div>';
+  }else{
+    html+='<div class="tk-empty-sm">No comments yet.</div>';
+  }
+  html+='<div class="tk-comment-add-row"><textarea id="tkCommentInput_'+t.id+'" placeholder="Write a comment…" aria-label="Write a comment"></textarea>'
+    +'<button class="tk-add-btn" onclick="tkAddComment(\''+t.id+'\')">Post</button></div>';
+  html+='</div>'; /* tk-section: comments */
   return html;
 }
 function tkBuildHtml(){
@@ -21971,6 +22094,77 @@ function tkSetTitle(id,newTitle){
     .catch(function(e){
       t.title=prev; tkRender();
       showToast(accessErrorMessage(e,'save that title'));
+    });
+}
+function tkSetDescription(id,v){ tkSetField(id,'description',v); }
+
+/* ══════════════════════════════════════════════════════
+   SUBTASKS — a lightweight checklist inside a task (task_steps).
+   Complete/reopen reuse the same complete_step/reopen_step RPCs the
+   schema already shipped with in Phase 1; title/creation go straight
+   through REST since task_steps carries the identical before-insert/
+   before-update triggers as task_items (created_by forced server-side,
+   completed_by/completed_at only ever touched via the RPCs).
+   ══════════════════════════════════════════════════════ */
+function tkStepDraftKey(e,taskId){ if(e.key==='Enter'){ e.preventDefault(); tkAddStep(taskId); } }
+function tkAddStep(taskId){
+  var input=document.getElementById('tkStepInput_'+taskId);
+  if(!input)return;
+  var title=(input.value||'').trim();
+  if(!title)return;
+  input.value='';
+  authedFetch(SUPA_URL+'/rest/v1/task_steps',{method:'POST',headers:{'Prefer':'return=representation'},body:JSON.stringify({task_id:taskId,title:title})})
+    .then(function(r){ if(!r.ok){var e=new Error('http');e.status=r.status;throw e;} return r.json(); })
+    .then(function(rows){
+      var row=rows&&rows[0];
+      if(row)TK_STATE.steps.push(row);
+      tkRender();
+    })
+    .catch(function(e){
+      var fi=document.getElementById('tkStepInput_'+taskId);
+      if(fi)fi.value=title;
+      showToast(accessErrorMessage(e,'add that subtask'));
+    });
+}
+function tkToggleStep(id){
+  var s=TK_STATE.steps.find(function(x){return x.id===id;});
+  if(!s)return;
+  var reopening=!!s.completed_at;
+  var fn=reopening?'reopen_step':'complete_step';
+  var prevBy=s.completed_by, prevAt=s.completed_at;
+  if(reopening){ s.completed_by=null; s.completed_at=null; }
+  else{ s.completed_by=TK_STATE.myId; s.completed_at=new Date().toISOString(); }
+  tkRender();
+  authedFetch(SUPA_URL+'/rest/v1/rpc/'+fn,{method:'POST',body:JSON.stringify({p_step_id:id})})
+    .then(function(r){ if(!r.ok){var e=new Error('http');e.status=r.status;throw e;} })
+    .catch(function(e){
+      s.completed_by=prevBy; s.completed_at=prevAt; tkRender();
+      showToast(accessErrorMessage(e,reopening?'reopen that subtask':'complete that subtask'));
+    });
+}
+
+/* ══════════════════════════════════════════════════════
+   COMMENTS — append-only (task_comments has no update/delete RLS
+   policy, matching the audit-log-style permanence used elsewhere in
+   the app: once posted, a comment is part of the task's history).
+   ══════════════════════════════════════════════════════ */
+function tkAddComment(taskId){
+  var input=document.getElementById('tkCommentInput_'+taskId);
+  if(!input)return;
+  var body=(input.value||'').trim();
+  if(!body)return;
+  input.value='';
+  authedFetch(SUPA_URL+'/rest/v1/task_comments',{method:'POST',headers:{'Prefer':'return=representation'},body:JSON.stringify({task_id:taskId,author_id:TK_STATE.myId,body:body})})
+    .then(function(r){ if(!r.ok){var e=new Error('http');e.status=r.status;throw e;} return r.json(); })
+    .then(function(rows){
+      var row=rows&&rows[0];
+      if(row)TK_STATE.comments.push(row);
+      tkRender();
+    })
+    .catch(function(e){
+      var fi=document.getElementById('tkCommentInput_'+taskId);
+      if(fi)fi.value=body;
+      showToast(accessErrorMessage(e,'post that comment'));
     });
 }
 
