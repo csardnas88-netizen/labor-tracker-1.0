@@ -21749,7 +21749,12 @@ function tkAddTask(){
     .then(function(r){ if(!r.ok){var e=new Error('http');e.status=r.status;throw e;} return r.json(); })
     .then(function(rows){
       var row=rows&&rows[0];
-      if(row)TK_STATE.items.unshift(row);
+      /* Carlos's real feedback, 2026-12-24: typing a title, tapping Add,
+         THEN having to tap into the task again just to set who it's for
+         and when it's due felt like too many steps. Opening the new
+         task's own detail panel immediately removes that extra tap —
+         Assignee/Due are right there the moment it's created. */
+      if(row){ TK_STATE.items.unshift(row); TK_STATE.sel=row.id; }
       TK_STATE.tab='all';
       tkRender();
     })
