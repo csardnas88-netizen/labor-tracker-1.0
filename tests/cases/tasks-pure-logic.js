@@ -106,10 +106,21 @@ module.exports = {
     t.eq(win.tkInitials('Carlos'), 'CA', 'single-word name falls back to its first two letters');
     t.eq(win.tkInitials(''), '?', 'no name at all is a safe placeholder, not a crash');
     const anyoneStyle = win.tkAvatarStyle(null);
-    t.assert(anyoneStyle.border.indexOf('dashed') !== -1, "the 'Anyone' avatar is visually distinct (dashed outline), not just another color in the palette");
+    t.assert(anyoneStyle.dashed === true, "the 'Anyone' avatar is flagged for a dashed placeholder ring, not just another color in the palette");
     const style1 = win.tkAvatarStyle('uid-1');
     const style1Again = win.tkAvatarStyle('uid-1');
-    t.eq(style1.bg, style1Again.bg, 'the same user id always gets the same avatar color (not random per render)');
+    t.eq(style1.outer, style1Again.outer, 'the same user id always gets the same avatar color (not random per render)');
+    t.eq(style1.dashed, false, 'a real member is never flagged dashed');
+
+    // ── tkAvatarHtml: no visible name text — the full name only surfaces
+    // as a hover tooltip (title attribute), per Carlos's explicit ask. ──
+    win.TK_STATE.membersById['uid-1'] = { user_id: 'uid-1', display_name: 'Ingrid Gomez' };
+    const avatarHtml = win.tkAvatarHtml('uid-1', 32);
+    t.assert(avatarHtml.indexOf('title="Ingrid Gomez"') !== -1, "the avatar carries the full name as a hover tooltip");
+    t.assert(avatarHtml.indexOf('>Ingrid Gomez<') === -1, 'the full name is never shown as visible text inside/around the avatar');
+    t.assert(avatarHtml.indexOf('>IG<') !== -1, 'the avatar itself shows only the initials');
+    const anyoneAvatarHtml = win.tkAvatarHtml(null, 32);
+    t.assert(anyoneAvatarHtml.indexOf('title="Anyone"') !== -1, "an unassigned task's avatar tooltips as Anyone");
 
     // ── tkMyUserId: decodes the JWT's own `sub` claim (the actual Supabase
     // auth.uid()), never anything the client could substitute — this is

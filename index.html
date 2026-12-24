@@ -1191,7 +1191,8 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
 #tasks-app .tk-timebox-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;}
 #tasks-app .tk-timebox-val{font-size:22px;font-weight:700;letter-spacing:-.01em;}
 #tasks-app .tk-nodetail{color:#5F6673;font-size:15px;padding:30px 4px;}
-#tasks-app .tk-avatar{width:26px;height:26px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;}
+#tasks-app .tk-avatar{border-radius:50%;display:inline-flex;align-items:center;justify-content:center;padding:3px;box-sizing:border-box;flex-shrink:0;cursor:default;}
+#tasks-app .tk-avatar-inner{width:100%;height:100%;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;}
 #tasks-app .tk-save-err{font-size:12px;color:#A1350F;margin-top:-10px;margin-bottom:12px;}
 @media (max-width:760px){
   #tasks-app .tk-layout{display:block;}
@@ -21483,7 +21484,10 @@ var TK_STATE={
   myId:''
 };
 var _tkChannel=null;
-var TK_AVATAR_PALETTE=[['#D6EBE5','#07493B'],['#E0E4FA','#2B3A8C'],['#F8E3C8','#6B3F06'],['#FCE4EC','#883046'],['#E3F2E1','#2E5E2A'],['#E8EAF6','#303F9F']];
+/* [outer halo, inner solid] — vivid on purpose (Carlos's ask: a bolder
+   avatar than a pale initials circle). Outer is the lighter ring,
+   inner is the saturated center the initials sit on. */
+var TK_AVATAR_PALETTE=[['#AFA9EC','#534AB7'],['#F0997B','#D85A30'],['#ED93B1','#D4537E'],['#97C459','#3B6D11'],['#85B7EB','#378ADD'],['#EF9F27','#BA7517']];
 
 /* ── pure helpers (no network — these are what tests/cases/tasks-*.js pins) ── */
 function tkMyUserId(){
@@ -21555,11 +21559,25 @@ function tkInitials(name){
   return (parts.length>1?(parts[0].charAt(0)+parts[parts.length-1].charAt(0)):name.slice(0,2)).toUpperCase();
 }
 function tkAvatarStyle(userId){
-  if(!userId)return {bg:'#FFFFFF',fg:'#1B2028',border:'1.5px dashed #7C8590'};
+  if(!userId)return {outer:'transparent',inner:'transparent',dashed:true};
   var idx=0;
   for(var i=0;i<userId.length;i++)idx=(idx+userId.charCodeAt(i))%TK_AVATAR_PALETTE.length;
   var pair=TK_AVATAR_PALETTE[idx];
-  return {bg:pair[0],fg:pair[1],border:'0'};
+  return {outer:pair[0],inner:pair[1],dashed:false};
+}
+/* Avatar-only display — Carlos's call: no name as visible text next to
+   it, just the circle; the full name shows as a native hover tooltip
+   (title attribute) instead. "Anyone" gets a dashed placeholder ring. */
+function tkAvatarHtml(userId,size){
+  size=size||32;
+  var name=tkMemberName(userId);
+  var st=tkAvatarStyle(userId);
+  if(st.dashed){
+    return '<span class="tk-avatar" title="'+escHtml(name)+'" style="width:'+size+'px;height:'+size+'px;border:1.5px dashed #9AA3AE;background:transparent;">'
+      +'<span style="font-size:'+Math.round(size*0.4)+'px;color:#9AA3AE;">?</span></span>';
+  }
+  return '<span class="tk-avatar" title="'+escHtml(name)+'" style="width:'+size+'px;height:'+size+'px;background:'+st.outer+';">'
+    +'<span class="tk-avatar-inner" style="background:'+st.inner+';font-size:'+Math.round(size*0.33)+'px;">'+escHtml(tkInitials(name))+'</span></span>';
 }
 
 /* ── data layer ── */
@@ -21641,13 +21659,12 @@ function tkRender(){
 }
 function tkRowHtml(t,sel){
   var person=t.completed_at?t.completed_by:t.assignee_id;
-  var name=escHtml(tkMemberName(person));
   var dueLbl=tkDueLabel(t.due_date);
   var metaHtml;
   if(t.completed_at){
-    metaHtml='Completed by '+name+', '+tkFmtDateTime(t.completed_at);
+    metaHtml='Completed '+tkFmtDateTime(t.completed_at);
   }else{
-    metaHtml=name+' &middot; '+(dueLbl==='No date'?'no date':(dueLbl==='Today'?'<span class="tk-due-today">due today</span>':'due '+dueLbl));
+    metaHtml=dueLbl==='No date'?'no date':(dueLbl==='Today'?'<span class="tk-due-today">due today</span>':'due '+dueLbl);
   }
   var isSel=sel&&sel.id===t.id;
   return '<div class="tk-row'+(isSel?' sel':'')+'">'
@@ -21661,6 +21678,7 @@ function tkRowHtml(t,sel){
     +'</div>'
     +'<div class="tk-row-meta">'+metaHtml+'</div>'
     +'</div>'
+    +'<span style="align-self:center;">'+tkAvatarHtml(person,32)+'</span>'
     +'</div>';
 }
 function tkDetailHtml(t){
