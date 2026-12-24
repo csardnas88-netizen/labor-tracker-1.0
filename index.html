@@ -945,61 +945,13 @@ tr.newhire-row td:first-child{border-left:3px solid var(--gl);}
 .rooms-modal-input:focus{outline:none;border-color:var(--yellow);background:var(--yellow-bg);}
 .rooms-modal-input.filled{border-color:var(--green);background:var(--green2);}
 .empty{text-align:center;padding:var(--sp-2xl) var(--sp-lg);color:var(--text3);font-size:13px;}
-/* ── Dashboard Hub ── */
-.hub-hero{background:var(--navy);border-radius:18px;padding:24px 26px;box-shadow:var(--sh2);cursor:pointer;transition:.18s;position:relative;overflow:hidden;margin-bottom:16px;color:var(--on-fill);}
-.hub-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--gold),transparent);}
-.hub-hero:hover{transform:translateY(-2px);box-shadow:var(--sh3);}
-/* justify-content was space-between to split the icon (left) from the
-   arrow (right). With the icon hidden, this row holds only the arrow —
-   space-between then has nothing to space BETWEEN, so it falls back to
-   flex-start and strands the arrow on the left with dead space beside it
-   instead of at the corner where it reads as a card affordance. flex-end
-   plus a smaller margin (the row no longer needs to clear a 46px icon)
-   closes that gap. */
-.hub-hero-top{display:flex;align-items:flex-start;justify-content:flex-end;margin-bottom:6px;}
-.hub-hero-icon{width:46px;height:46px;border-radius:13px;background:rgba(201,168,76,.2);display:flex;align-items:center;justify-content:center;font-size:22px;border:1px solid rgba(201,168,76,.3);}
-.hub-arrow{color:rgba(255,255,255,.5);font-size:20px;transition:.18s;}
-.hub-hero:hover .hub-arrow{color:var(--gold);transform:translateX(3px);}
-.hub-hero-label{font-size:12px;font-weight:700;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px;}
-.hub-hero-row{display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap;}
-.hub-hero-big{font-size:52px;font-weight:800;line-height:.9;letter-spacing:-.02em;color:var(--on-fill);}
-.hub-hero-ctx{font-size:13px;color:rgba(255,255,255,.7);padding-bottom:6px;line-height:1.4;}
-.hub-hero-days{display:flex;gap:5px;margin-top:18px;}
-.hub-hday{flex:1;text-align:center;}
-.hub-hday-bar{height:36px;border-radius:5px;position:relative;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:4px;}
-.hub-hday-fill{width:100%;border-radius:5px;position:absolute;bottom:0;}
-.hub-hday-name{font-size:9px;color:rgba(255,255,255,.5);font-weight:600;}
-.hub-row3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
-.hub-row2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
-.hub-card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:18px;box-shadow:var(--sh1);cursor:pointer;transition:.18s;display:flex;flex-direction:column;min-height:150px;}
-.hub-card:hover{box-shadow:var(--sh3);transform:translateY(-2px);border-color:var(--gold);}
-/* Same fix as .hub-hero-top: this row is icon+arrow only, so hiding the
-   icon leaves the arrow as the sole flex child. space-between has nothing
-   to space between then and strands it on the left — not visible on
-   today's empty-state cards, but it will surface the moment any of these
-   has real content (an active training, a call-off this month, a live
-   project), which is the icon+arrow header this rule controls. */
-.hub-card-top{display:flex;align-items:flex-start;justify-content:flex-end;margin-bottom:4px;}
-.hub-card-icon{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;}
-.hub-card-arrow{color:var(--text3);font-size:16px;transition:.18s;}
-.hub-card:hover .hub-card-arrow{color:var(--gold);transform:translateX(3px);}
-.hub-card-title{font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;}
-.hub-card-big{font-size:34px;font-weight:800;line-height:1;letter-spacing:-.02em;color:var(--text1);}
-.hub-card-foot{margin-top:auto;padding-top:10px;}
-.hub-pill{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:99px;}
-.hub-proj-name{font-size:13px;font-weight:700;color:var(--text1);margin:2px 0 6px;}
-.hub-proj-meta{font-size:11px;color:var(--text3);margin-top:auto;}
-.hub-mini-track{height:6px;background:var(--s3);border-radius:99px;overflow:hidden;margin-top:8px;}
+/* ── Dashboard Hub ──
+   Labor · Week Variance / Active Training / Call-offs cards removed
+   from the Dashboard (Carlos's call, 2026-12-24) — their CSS went with
+   them. Labor/Training/Call-Offs pages are untouched. */
 .back-to-hub{display:inline-flex;align-items:center;gap:5px;background:var(--white);border:1px solid var(--border);color:var(--text2);font-size:12.5px;font-weight:600;padding:7px 14px;border-radius:99px;cursor:pointer;margin-bottom:14px;transition:.15s;}
 .back-to-hub:hover{background:var(--s2);border-color:var(--gold);color:var(--text1);}
 .back-to-hub:active{opacity:.7;}
-.hub-mini-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gd));border-radius:99px;}
-.hub-zero{justify-content:center;align-items:center;text-align:center;}
-.hub-zero-ico{width:40px;height:40px;border-radius:50%;background:var(--s2);display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:8px;color:var(--text3);}
-.hub-zero-txt{font-size:12px;font-weight:600;color:var(--text2);margin-bottom:2px;}
-.hub-zero-sub{font-size:10.5px;color:var(--text3);}
-.hub-card.hub-zero:hover .hub-zero-ico{background:var(--gt);}
-@media(max-width:640px){.hub-row3{grid-template-columns:1fr;}.hub-row2{grid-template-columns:1fr;}.hub-hero-big{font-size:42px;}}
 
 .empty-state{text-align:center;padding:var(--sp-2xl) var(--sp-lg);}
 .empty-state .es-icon{width:56px;height:56px;border-radius:50%;background:var(--s2);display:inline-flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:var(--sp-md);}
@@ -12665,135 +12617,14 @@ function renderDashHub(){
   var c=document.getElementById('dashHubContent');
   if(!c)return;
 
-  /* ---- LABOR: variance of current hotel week (Sat→today), reusing exact day logic ---- */
+  /* Carlos's call (2026-12-24): the Labor · Week Variance hero, Active
+     Training, and Call-offs this month cards are gone from the
+     Dashboard — Tasks is the lead section now. Labor/Training/Call-Offs
+     still have their own full pages (nav), untouched; this only drops
+     their Dashboard preview cards. `today` stays — Birthdays below
+     still needs it. */
   var today=new Date();today.setHours(0,0,0,0);
-  var wkOffsetSaved=dashWeekOffset;
-  dashWeekOffset=0;
-  var wk=getDashWeek();
-  dashWeekOffset=wkOffsetSaved;
-  var mData=loadMonthData(monthKey(viewMonth));
-  var days=mData.days||{};
-  var weekVar=0, daysLoaded=0;
-  var dayBars=[];
-  var DN=['SUN','MON','TUE','WED','THU','FRI','SAT'];
-  for(var d=0;d<7;d++){
-    var dd=new Date(wk.start);dd.setDate(wk.start.getDate()+d);
-    var ds=dateStr(dd);
-    var snap=days[ds];
-    var r=getRoomsForDay(ds);
-    var bud=(r>0)?dayBudget(r):0;
-    var isFuture=dd>today;
-    if(snap&&bud>0){
-      var v=snap.totalPaid-bud;
-      weekVar+=v; daysLoaded++;
-      dayBars.push({name:DN[dd.getDay()],v:v,has:true});
-    }else{
-      dayBars.push({name:DN[dd.getDay()],v:0,has:false,future:isFuture});
-    }
-  }
-  var hasLabor=daysLoaded>0;
-
-  /* ---- TRAINING: active training (least complete) with name + % + deadline ---- */
-  var trainings=loadTrainings();
-  var activeTraining=null, bestPct=101;
-  trainings.forEach(function(t){
-    var pr=trProgress(t);
-    if(pr.total>0 && pr.pct<100 && pr.pct<bestPct){ bestPct=pr.pct; activeTraining=t; }
-  });
-  if(!activeTraining && trainings.length){ activeTraining=trainings[0]; }
-  var trPct=0, trDeadline=null, trName='';
-  if(activeTraining){
-    var p2=trProgress(activeTraining);
-    trPct=p2.pct; trName=activeTraining.title||'Training';
-    [activeTraining.dlHK,activeTraining.dlHR].forEach(function(dl){
-      if(!dl)return; var dn=daysUntil(dl);
-      if(dn===null)return;
-      if(trDeadline===null||dn<trDeadline)trDeadline=dn;
-    });
-  }
-
-  /* ---- CALL-OFFS: count this MONTH (matches sidebar badge) ---- */
-  var coList=loadCallOffs();
-  var coMk=monthKey();
-  var coCount=coList.filter(function(c){return c.date&&c.date.substring(0,7)===coMk;}).length;
-
-  /* ---- PROJECTS: most recent active ---- */
-  var projects=loadProjects();
-  var activeProj=null;
-  var now=new Date();
-  projects.forEach(function(p){
-    if(!p.endDate)return;
-    var end=new Date(p.endDate+'T23:59:59');
-    if(end>=now){ if(!activeProj)activeProj=p; }
-  });
-  var projHours=0, projPending=0;
-  if(activeProj&&activeProj.log){
-    activeProj.log.forEach(function(e){ if(e.pending)projPending++; else projHours+=(e.hours||0); });
-  }
-
-  /* ===== BUILD HTML ===== */
   var html='';
-
-  /* HERO: Labor */
-  html+='<div class="hub-hero" onclick="showPage(\'labor\')">';
-  html+='<div class="hub-hero-top"><div class="hub-hero-icon">&#9201;&#65039;</div><span class="hub-arrow">&#8594;</span></div>';
-  html+='<div class="hub-hero-label">Labor &middot; week variance</div>';
-  if(hasLabor){
-    var vSign=weekVar>0?'+':'';
-    html+='<div class="hub-hero-row"><div class="hub-hero-big">'+vSign+weekVar.toFixed(2)+'h</div>'
-      +'<div class="hub-hero-ctx">'+(weekVar>0?'over':'under')+' budget &middot; hotel week (Sat\u2013Fri)<br>'+daysLoaded+' day'+(daysLoaded===1?'':'s')+' loaded</div></div>';
-    html+='<div class="hub-hero-days">';
-    dayBars.forEach(function(b){
-      var h, col;
-      if(!b.has){ h=18; col='rgba(255,255,255,.12)'; }
-      else { h=Math.min(95,Math.max(25,30+Math.abs(b.v)*1.5)); col=(b.v>0)?'var(--red)':'var(--green)'; }
-      html+='<div class="hub-hday"><div class="hub-hday-bar"><div class="hub-hday-fill" style="height:'+h+'%;background:'+col+';"></div></div><div class="hub-hday-name">'+b.name.slice(0,2)+'</div></div>';
-    });
-    html+='</div>';
-  }else{
-    html+='<div class="hub-hero-row"><div class="hub-hero-ctx" style="font-size:15px;color:rgba(255,255,255,.85);padding:8px 0;">No reports yet this week.<br><span style="color:var(--gold);font-weight:700;">Upload your first PDF to see the pace &#8594;</span></div></div>';
-  }
-  html+='</div>';
-
-  /* 2 cards — Tasks used to live here as a tiny zero-state/summary card,
-     but Carlos's call (2026-12-24) is that Tasks lives directly on the
-     Dashboard as its own full section below, not tucked into a card or
-     a separate nav page. */
-  html+='<div class="hub-row2">';
-
-  /* Training - active training name + % + deadline */
-  if(activeTraining){
-    var dlText=(trDeadline!==null)
-      ? (trDeadline<0?'Overdue by '+Math.abs(trDeadline)+'d':(trDeadline===0?'Due today':'\u23F3 '+trDeadline+(trDeadline===1?' day':' days')+' to deadline'))
-      : 'No deadline set';
-    var dlCol=(trDeadline!==null&&trDeadline<=7)?'var(--red)':'var(--amber)';
-    html+='<div class="hub-card" onclick="showPage(\'training\')">'
-      +'<div class="hub-card-top"><div class="hub-card-icon" style="background:var(--gt);">&#128218;</div><span class="hub-card-arrow">&#8594;</span></div>'
-      +'<div class="hub-card-title">Active training</div>'
-      +'<div class="hub-proj-name">'+escHtml(trName)+'</div>'
-      +'<div class="hub-mini-track"><div class="hub-mini-fill" style="width:'+trPct+'%;"></div></div>'
-      +'<div class="hub-proj-meta" style="margin-top:5px;">'+trPct+'% complete</div>'
-      +'<div class="hub-card-foot"><span class="hub-pill" style="background:var(--ad);color:'+dlCol+';">'+dlText+'</span></div>'
-      +'</div>';
-  }else{
-    html+='<div class="hub-card hub-zero" onclick="showPage(\'training\')">'
-      +'<div class="hub-zero-ico">&#128218;</div><div class="hub-zero-txt">No active trainings</div><div class="hub-zero-sub">All caught up</div></div>';
-  }
-
-  /* Call-offs - this month */
-  if(coCount>0){
-    html+='<div class="hub-card" onclick="showPage(\'calloffs\')">'
-      +'<div class="hub-card-top"><div class="hub-card-icon" style="background:var(--rd);">&#128222;</div><span class="hub-card-arrow">&#8594;</span></div>'
-      +'<div class="hub-card-title">Call-offs this month</div>'
-      +'<div class="hub-card-big">'+coCount+'</div>'
-      +'<div class="hub-card-foot"><span class="hub-pill" style="background:var(--rd);color:var(--red);">'+coMk+'</span></div>'
-      +'</div>';
-  }else{
-    html+='<div class="hub-card hub-zero" onclick="showPage(\'calloffs\')">'
-      +'<div class="hub-zero-ico">&#128222;</div><div class="hub-zero-txt">No call-offs this month</div><div class="hub-zero-sub">Full team &#128077;</div></div>';
-  }
-
-  html+='</div>';
 
   /* Tasks — the full section (list/detail/complete/reopen), embedded
      directly on the Dashboard per Carlos's explicit call, not a
