@@ -970,6 +970,7 @@ tr.newhire-row td:first-child{border-left:3px solid var(--gl);}
 .hub-hday-fill{width:100%;border-radius:5px;position:absolute;bottom:0;}
 .hub-hday-name{font-size:9px;color:rgba(255,255,255,.5);font-weight:600;}
 .hub-row3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.hub-row2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
 .hub-card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:18px;box-shadow:var(--sh1);cursor:pointer;transition:.18s;display:flex;flex-direction:column;min-height:150px;}
 .hub-card:hover{box-shadow:var(--sh3);transform:translateY(-2px);border-color:var(--gold);}
 /* Same fix as .hub-hero-top: this row is icon+arrow only, so hiding the
@@ -998,7 +999,7 @@ tr.newhire-row td:first-child{border-left:3px solid var(--gl);}
 .hub-zero-txt{font-size:12px;font-weight:600;color:var(--text2);margin-bottom:2px;}
 .hub-zero-sub{font-size:10.5px;color:var(--text3);}
 .hub-card.hub-zero:hover .hub-zero-ico{background:var(--gt);}
-@media(max-width:640px){.hub-row3{grid-template-columns:1fr;}.hub-hero-big{font-size:42px;}}
+@media(max-width:640px){.hub-row3{grid-template-columns:1fr;}.hub-row2{grid-template-columns:1fr;}.hub-hero-big{font-size:42px;}}
 
 .empty-state{text-align:center;padding:var(--sp-2xl) var(--sp-lg);}
 .empty-state .es-icon{width:56px;height:56px;border-radius:50%;background:var(--s2);display:inline-flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:var(--sp-md);}
@@ -1659,7 +1660,7 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
   </div>
   </div>
 
-  <div class="nav-section-label collapsible" data-group="management" data-open="false" onclick="toggleNavGroup(this)"><span class="nav-group-icon">&#128188;</span>Management<span class="nav-group-count">6</span><span class="nav-group-chev">&#9662;</span></div>
+  <div class="nav-section-label collapsible" data-group="management" data-open="false" onclick="toggleNavGroup(this)"><span class="nav-group-icon">&#128188;</span>Management<span class="nav-group-count">5</span><span class="nav-group-chev">&#9662;</span></div>
   <div class="nav-group-body" data-open="false">
   <div class="nav-item" id="nav-staffing" onclick="showPage('staffing')">
     <span class="nav-icon">&#129489;&#8205;&#128188;</span> Staffing
@@ -1667,10 +1668,6 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
   <div class="nav-item" id="nav-projects" onclick="showPage('projects')">
     <span class="nav-icon">&#128193;</span> Projects
     <span class="nav-badge" id="navProjectsBadge" style="display:none;">0</span>
-  </div>
-  <div class="nav-item" id="nav-tasks" onclick="showPage('tasks')">
-    <span class="nav-icon">&#9989;</span> Tasks
-    <span class="nav-badge" id="navTasksBadge" style="display:none;">0</span>
   </div>
   <div class="nav-item" id="nav-trainhours" onclick="showPage('trainhours')">
     <span class="nav-icon">&#127891;</span> Training Hours
@@ -2016,15 +2013,6 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
         <div class="page-sub">Track special assignments and extra work hours</div>
       </div>
       <div id="projectsContent"></div>
-    </div>
-
-    <div id="page-tasks" style="display:none;">
-      <button class="back-to-hub" onclick="showPage('dashboard')">&#8592; Dashboard</button>
-      <div class="page-header">
-        <div class="page-title">&#9989; Tasks</div>
-        <div class="page-sub">Shared tasks and projects for the Housekeeping team</div>
-      </div>
-      <div id="tasksAppRoot"></div>
     </div>
 
     <div id="page-trainhours" style="display:none;">
@@ -5041,7 +5029,7 @@ function playConfettiSound(){
 var CHANGELOG=[
   {
     v:'7.150.0', date:'2026-12-24',
-    features:['New "Tasks" section (Management group) — shared tasks and projects for the Housekeeping team, requested via Prompt_Tasks_Claude_Code.md. This first phase covers the core: create a task by typing a title and pressing Enter (or tapping Add), All/My tasks/Completed tabs with live counts, a detail panel to set Assignee/Due/Priority, complete/reopen with who-and-when recorded server-side (never the device clock, never a field the client can fake), and a live "Open for"/"Time taken" clock. Reuses the same sign-in and membership model as the rest of the app — no second password. Live sync between managers via Supabase Realtime, each change written as just the one field that changed so two people editing different things at once never clobber each other. Dashboard\'s old "No active projects" placeholder card is now a real Tasks summary (open count + due-today), and the sidebar carries an open-tasks badge. Projects-with-steps, comments and photos are a later phase.']
+    features:['New "Tasks" — shared tasks and projects for the Housekeeping team, requested via Prompt_Tasks_Claude_Code.md. Carlos\'s explicit call: this lives directly on the Dashboard, not behind a separate nav page. This first phase covers the core: create a task by typing a title and pressing Enter (or tapping Add), All/My tasks/Completed tabs with live counts, a detail panel to set Assignee/Due/Priority, complete/reopen with who-and-when recorded server-side (never the device clock, never a field the client can fake), and a live "Open for"/"Time taken" clock. Reuses the same sign-in and membership model as the rest of the app — no second password. Live sync between managers via Supabase Realtime, each change written as just the one field that changed so two people editing different things at once never clobber each other. Dashboard\'s old "No active projects" placeholder card is gone — Tasks now has its own full section right there on the Dashboard instead. Projects-with-steps, comments and photos are a later phase.']
   },
   {
     v:'7.149.0', date:'2026-12-23',
@@ -7785,7 +7773,6 @@ function _clearSession(){
   localStorage.removeItem(_SA_TOK);localStorage.removeItem(_SA_REF);localStorage.removeItem(_SA_EXP);
   _isOwnerCached=null;
   SUPA_HEADERS['Authorization']='Bearer '+SUPA_KEY;
-  try{tkUpdateNavBadge(0);}catch(e){}
   TK_STATE.loaded=false;TK_STATE.items=[];TK_STATE.members=[];TK_STATE.membersById={};TK_STATE.sel=null;
 }
 function authSignOut(){
@@ -7864,7 +7851,6 @@ function _authUpdateUI(){
   if(em)em.textContent=getSignedInEmail()||'—';
   refreshOwnerOnlyUI();
   updateProfileAvatar();
-  try{tkRefreshCounts();}catch(e){}
 }
 
 /* ── Profile avatar + dropdown menu (top-right) ── */
@@ -12451,7 +12437,7 @@ function _revealNavGroupFor(page){
 }
 
 /* ── Navigation ── */
-var PAGES=['dashboard','labor','wtc','daily','breaks','overtime','position','roster','recap','occupancy','dnds','latedep','labormodel','pnl','staffing','projects','tasks','trainhours','training','calloffs','schedule','reqnotebook','dailylineup','assignments','sectionrotation','settings'];
+var PAGES=['dashboard','labor','wtc','daily','breaks','overtime','position','roster','recap','occupancy','dnds','latedep','labormodel','pnl','staffing','projects','trainhours','training','calloffs','schedule','reqnotebook','dailylineup','assignments','sectionrotation','settings'];
 var _pinGateBypass=false;
 var pendingGatePage=null;
 var PIN_GATED_PAGES=['labormodel','pnl','settings'];
@@ -12503,7 +12489,6 @@ function showPage(page){
   if(page==='pnl'){renderPnl();renderPaychexRecon();}
   if(page==='staffing')renderStaffing();
   if(page==='projects')renderProjects();
-  if(page==='tasks')renderTasksPage();
   if(page==='trainhours')renderTrainingHours();
   if(page==='training')renderTraining();
   if(page==='calloffs')renderCallOffs();
@@ -12770,8 +12755,11 @@ function renderDashHub(){
   }
   html+='</div>';
 
-  /* 3 cards */
-  html+='<div class="hub-row3">';
+  /* 2 cards — Tasks used to live here as a tiny zero-state/summary card,
+     but Carlos's call (2026-12-24) is that Tasks lives directly on the
+     Dashboard as its own full section below, not tucked into a card or
+     a separate nav page. */
+  html+='<div class="hub-row2">';
 
   /* Training - active training name + % + deadline */
   if(activeTraining){
@@ -12805,17 +12793,14 @@ function renderDashHub(){
       +'<div class="hub-zero-ico">&#128222;</div><div class="hub-zero-txt">No call-offs this month</div><div class="hub-zero-sub">Full team &#128077;</div></div>';
   }
 
-  /* Tasks — summary card, filled in async by tkRefreshDashCard() below
-     (task_items lives only in Supabase, never in the locally-loaded
-     month/labor data this function otherwise reads synchronously). */
-  html+='<div class="hub-card" id="hubTasksCard" onclick="showPage(\'tasks\')">'
-    +'<div class="hub-card-top"><div class="hub-card-icon" style="background:var(--gt);">&#9989;</div><span class="hub-card-arrow">&#8594;</span></div>'
-    +'<div class="hub-card-title">Tasks</div>'
-    +'<div class="hub-card-big" id="hubTasksCount">&hellip;</div>'
-    +'<div class="hub-card-foot" id="hubTasksFoot"></div>'
-    +'</div>';
-
   html+='</div>';
+
+  /* Tasks — the full section (list/detail/complete/reopen), embedded
+     directly on the Dashboard per Carlos's explicit call, not a
+     separate nav page. tkMount() (below) fills #tasksAppRoot in once
+     this HTML is actually on the page. */
+  html+='<div style="margin-top:18px;margin-bottom:10px;font-family:var(--serif);font-size:20px;font-weight:700;color:var(--text1);display:flex;align-items:center;gap:10px;">&#9989; Tasks</div>';
+  html+='<div id="tasksAppRoot"></div>';
 
   /* Birthdays this month — Carlos's ask: a monthly reminder so he or any
      manager remembers to congratulate whoever's birthday it is, with
@@ -12896,7 +12881,7 @@ function renderDashHub(){
     +'</div>';
 
   c.innerHTML=html;
-  try{tkRefreshDashCard();}catch(e){}
+  try{tkMount();}catch(e){}
 }
 
 /* ════════════════════════════════════════════
@@ -21768,7 +21753,6 @@ function tkLoadAll(){
     TK_STATE.loaded=true; TK_STATE.loading=false; TK_STATE.error=null;
     tkRender();
     try{tkSubscribeRealtime();}catch(e){}
-    try{tkRefreshCounts();}catch(e){}
   }).catch(function(e){
     TK_STATE.loading=false;
     TK_STATE.error=(e&&(e.sessionExpired||e.status===401))
@@ -21780,7 +21764,7 @@ function tkLoadAll(){
 function tkRefreshOne(id){
   return authedFetch(SUPA_URL+'/rest/v1/task_items?id=eq.'+id+'&select=*')
     .then(function(r){ return r.ok?r.json():[]; })
-    .then(function(rows){ if(rows&&rows[0]){ tkUpsertItem(rows[0]); tkRender(); } try{tkRefreshCounts();}catch(e){} });
+    .then(function(rows){ if(rows&&rows[0]){ tkUpsertItem(rows[0]); tkRender(); } });
 }
 function tkSubscribeRealtime(){
   if(_tkChannel)return;
@@ -21802,46 +21786,17 @@ function tkSubscribeRealtime(){
           tkUpsertItem(payload.new);
         }
         if(TK_STATE.loaded)tkRender();
-        try{tkRefreshCounts();}catch(e){}
       })
       .subscribe();
   }).catch(function(){ /* Tasks still works via a fresh fetch each time the page opens */ });
 }
 
-/* ── nav badge + dashboard summary card (hub-row3, renderDashHub) ── */
-function tkUpdateNavBadge(openCount){
-  var badge=document.getElementById('navTasksBadge');
-  if(!badge)return;
-  if(openCount>0){ badge.textContent=openCount; badge.style.display='inline-flex'; }
-  else{ badge.style.display='none'; }
-}
-function tkRefreshCounts(){
-  if(!_authToken())return;
-  authedFetch(SUPA_URL+'/rest/v1/task_items?select=id,due_date&deleted_at=is.null&completed_at=is.null')
-    .then(function(r){ if(!r.ok){var e=new Error('http');e.status=r.status;throw e;} return r.json(); })
-    .then(function(rows){
-      var open=rows||[];
-      var today=tkChicagoToday();
-      var dueToday=open.filter(function(t){return t.due_date===today;}).length;
-      tkUpdateNavBadge(open.length);
-      var countEl=document.getElementById('hubTasksCount'), footEl=document.getElementById('hubTasksFoot');
-      if(countEl){
-        countEl.textContent=String(open.length);
-        if(footEl){
-          footEl.innerHTML=open.length
-            ? (dueToday>0?'<span class="hub-pill" style="background:var(--ad);color:var(--amb);">'+dueToday+' due today</span>':'')
-            : '<span class="hub-pill" style="background:var(--s3);color:var(--text3);">All caught up</span>';
-        }
-      }
-    })
-    .catch(function(){
-      var countEl=document.getElementById('hubTasksCount');
-      if(countEl){ countEl.textContent='—'; var footEl=document.getElementById('hubTasksFoot'); if(footEl)footEl.innerHTML=''; }
-    });
-}
-
-/* ── rendering ── */
-function renderTasksPage(){ tkLoadAll(); }
+/* ── rendering ──
+   Mounted straight into the Dashboard (renderDashHub, #tasksAppRoot) —
+   not a separate nav page. The widget's own tk-summary line already
+   shows "N open, M due today" from TK_STATE directly, so there's no
+   separate nav-badge/count fetch to keep in sync here. */
+function tkMount(){ tkLoadAll(); }
 function tkSetTab(tab){ TK_STATE.tab=tab; tkRender(); }
 function tkSelect(id){ TK_STATE.sel=id; tkRender(); }
 function tkBack(){ TK_STATE.sel=null; tkRender(); }
@@ -21966,7 +21921,6 @@ function tkAddTask(){
       if(row)TK_STATE.items.unshift(row);
       TK_STATE.tab='all';
       tkRender();
-      try{tkRefreshCounts();}catch(e){}
     })
     .catch(function(e){
       var fi=document.getElementById('tkDraftInput');
@@ -21999,7 +21953,7 @@ function tkSetField(id,field,rawValue){
   tkRender();
   var body={}; body[field]=value;
   authedFetch(SUPA_URL+'/rest/v1/task_items?id=eq.'+id,{method:'PATCH',headers:{'Prefer':'return=minimal'},body:JSON.stringify(body)})
-    .then(function(r){ if(!r.ok){var e=new Error('http');e.status=r.status;throw e;} try{tkRefreshCounts();}catch(e){} })
+    .then(function(r){ if(!r.ok){var e=new Error('http');e.status=r.status;throw e;} })
     .catch(function(e){
       t[field]=prev; tkRender();
       showToast(accessErrorMessage(e,'save that change'));
