@@ -178,6 +178,8 @@ const cases = [
   require('./cases/call-off-summary'),
   require('./cases/request-off-multi-day-and-edit'),
   require('./cases/tasks-pure-logic'),
+  require('./cases/dashboard-tasks-background-sync-preserves-typing'),
+  require('./cases/labor-dash-background-sync-preserves-typing'),
 ];
 
 function assert(cond, msg) { if (!cond) throw new Error(msg || 'assertion failed'); }
