@@ -234,5 +234,19 @@ module.exports = {
     const noStepsHtml = win.tkRowHtml({ id: 'no-steps-task', title: 'Plain task', assignee_id: null, due_date: null, priority: 'normal', created_by: 'uid-1', created_at: '2026-12-20T10:00:00Z', completed_by: null, completed_at: null }, null);
     t.assert(noStepsHtml.indexOf('tk-pill-steps') === -1, 'a task with no subtasks at all shows no progress pill');
     t.assert(noStepsHtml.indexOf('tk-row-steps') === -1, 'a task with no subtasks renders no inline checklist block');
+
+    // ── Comment-count signal on the list row — Carlos's real case: he
+    // read Rebeca's task as untouched from the list alone, when she'd
+    // actually left comments explaining the holdup. Nothing on the row
+    // hinted there was anything to read without opening it. ──
+    win.TK_STATE.comments = [
+      { id: 'rc1', task_id: 'commented-task', author_id: 'uid-1', body: 'Waiting on a part', created_at: '2026-12-24T10:00:00Z' },
+      { id: 'rc2', task_id: 'commented-task', author_id: 'uid-1', body: 'Still waiting', created_at: '2026-12-24T11:00:00Z' },
+      { id: 'rc3', task_id: 'other-task', author_id: 'uid-1', body: 'Unrelated', created_at: '2026-12-24T11:00:00Z' },
+    ];
+    const commentedHtml = win.tkRowHtml({ id: 'commented-task', title: 'Has comments', assignee_id: null, due_date: null, priority: 'normal', created_by: 'uid-1', created_at: '2026-12-20T10:00:00Z', completed_by: null, completed_at: null }, null);
+    t.assert(/tk-pill-comments[^>]*>&#128172; 2</.test(commentedHtml), 'a task with 2 comments (only ITS OWN, not another task\'s) shows a 2-comment signal right on the list row');
+    const noCommentsHtml = win.tkRowHtml({ id: 'no-comments-task', title: 'No comments', assignee_id: null, due_date: null, priority: 'normal', created_by: 'uid-1', created_at: '2026-12-20T10:00:00Z', completed_by: null, completed_at: null }, null);
+    t.assert(noCommentsHtml.indexOf('tk-pill-comments') === -1, 'a task with no comments shows no comment signal at all — not a "0" badge cluttering every row');
   }
 };

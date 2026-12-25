@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Labor"/>
-<meta name="app-version" content="7.156.0"/>
+<meta name="app-version" content="7.157.0"/>
 <meta name="theme-color" content="#1B2230"/>
 <title>Labor</title>
 <link rel="manifest" href="./manifest.json"/>
@@ -1177,6 +1177,7 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
 #tasks-app .tk-row-meta{font-size:14px;color:#5F6673;margin-top:3px;}
 #tasks-app .tk-pill-high{padding:2px 8px;border-radius:10px;background:#FDEBE3;color:#A1350F;font-size:13px;font-weight:600;}
 #tasks-app .tk-pill-steps{padding:2px 8px;border-radius:10px;background:#EFF5F3;color:#0B6E5A;font-size:13px;font-weight:600;}
+#tasks-app .tk-pill-comments{padding:2px 8px;border-radius:10px;background:#EAF1FB;color:#1B4F8C;font-size:13px;font-weight:600;white-space:nowrap;}
 #tasks-app .tk-row-steps{padding:0 4px 10px 40px;display:flex;flex-direction:column;gap:5px;}
 #tasks-app .tk-row-step{display:flex;align-items:center;gap:8px;}
 #tasks-app .tk-row-step-check{border:0;background:transparent;padding:0;cursor:pointer;flex-shrink:0;}
@@ -5046,6 +5047,10 @@ function playConfettiSound(){
    can see, in plain language, what changed.
    ══════════════════════════════════════════════════════ */
 var CHANGELOG=[
+  {
+    v:'7.157.0', date:'2026-12-25',
+    features:['Tasks: a task with comments now shows a "💬 N" signal right on the list row, no need to open it to know something was said. Carlos\'s real case: Rebeca\'s "Assign Carpet Shampoo" task read as untouched from the list, when she\'d actually left comments explaining the holdup.']
+  },
   {
     v:'7.156.0', date:'2026-12-25',
     fixes:['Fixed: typing a comment on a task (or a note on the Labor page\'s Weekly Pace) could get silently wiped out "without doing anything" — a background sync pull for ANY unrelated change anywhere in the app (another device\'s edit, a schedule change, anything) was rebuilding the whole page the instant it landed, destroying whatever was mid-typing. Tasks now keeps its own live section intact across a Dashboard refresh; the Labor page now skips its own refresh entirely while you\'re actively working inside it, catching up the moment you click away.']
@@ -21898,6 +21903,7 @@ function tkRowHtml(t,sel){
   var isSel=sel&&sel.id===t.id;
   var steps=tkStepsForTask(t.id);
   var prog=tkStepProgress(steps);
+  var commentCount=tkCommentsForTask(t.id).length;
   var html='<div class="tk-row-block">';
   html+='<div class="tk-row'+(isSel?' sel':'')+'">'
     +'<button class="tk-check" onclick="event.stopPropagation();tkToggleComplete(\''+t.id+'\')" aria-label="'+(t.completed_at?'Reopen':'Mark complete')+': '+escHtml(t.title)+'">'
@@ -21908,6 +21914,11 @@ function tkRowHtml(t,sel){
     +'<div class="tk-row-title"><span>'+escHtml(t.title)+'</span>'
     +(t.priority==='high'&&!t.completed_at?'<span class="tk-pill-high">High</span>':'')
     +(prog.total?'<span class="tk-pill-steps">'+prog.done+'/'+prog.total+'</span>':'')
+    /* Carlos's real case, 2026-12-25: he read Rebeca's task as "nobody
+       touched this" from the list alone, when she'd actually left
+       comments explaining why it wasn't done — nothing on the row
+       hinted there was anything to read without opening it. */
+    +(commentCount?'<span class="tk-pill-comments" title="'+commentCount+' comment'+(commentCount===1?'':'s')+'">&#128172; '+commentCount+'</span>':'')
     +'</div>'
     +'<div class="tk-row-meta">'+metaHtml+'</div>'
     +'</div>'
