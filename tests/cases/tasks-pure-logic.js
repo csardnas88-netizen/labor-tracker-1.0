@@ -84,18 +84,25 @@ module.exports = {
     t.assert(win.tkMatchTab(othersDone, 'done', myId), "Completed includes someone else's completed task too — anyone can complete anyone's task");
     t.assert(!win.tkMatchTab(mine, 'done', myId), "Completed excludes a still-open task");
 
-    // ── tkSortList: High-priority OPEN tasks sort first; a completed
-    // task that happens to carry priority:'high' from before it was done
-    // must NOT jump ahead of other open tasks (it's leaving the list's
-    // "needs attention" ordering the moment it's done). ──
-    const a = { id: 'a', priority: 'normal', completed_at: null };
+    // ── tkSortList: three levels now (Carlos's ask, 2026-12-25 — the
+    // old normal/high pair wasn't enough) — High first, then Medium,
+    // then Low; a completed task that happens to carry priority:'high'
+    // from before it was done must NOT jump ahead of any open task
+    // (it's leaving the list's "needs attention" ordering the moment
+    // it's done, regardless of which of the three levels it once was). ──
+    const a = { id: 'a', priority: 'medium', completed_at: null };
     const b = { id: 'b', priority: 'high', completed_at: null };
-    const c = { id: 'c', priority: 'normal', completed_at: null };
+    const c = { id: 'c', priority: 'low', completed_at: null };
     const dOldHighButDone = { id: 'd', priority: 'high', completed_at: '2026-12-20T10:00:00Z' };
     const sorted = win.tkSortList([a, b, c, dOldHighButDone]);
     t.eq(sorted[0].id, 'b', 'the open High task sorts first');
+    t.eq(sorted[1].id, 'a', 'the open Medium task sorts second');
+    t.eq(sorted[2].id, 'c', 'the open Low task sorts third, behind Medium');
     t.eq(sorted.map(x => x.id).includes('d'), true, 'the completed task is still present');
     t.assert(sorted[0].id === 'b' && sorted.findIndex(x => x.id === 'd') > 0, "a completed task's old 'high' priority doesn't bump it to the front");
+    t.eq(sorted[sorted.length - 1].id, 'd', "a completed task sorts behind even the open Low task, not just behind High/Medium");
+    t.eq(win.tkPriorityRank({ priority: 'medium', completed_at: null }), 1, 'an unset/medium priority ranks in the middle');
+    t.eq(win.tkPriorityRank({ priority: 'high', completed_at: '2026-12-20T10:00:00Z' }), -1, 'a completed task ranks below every open task regardless of its priority');
 
     // ── Member display helpers ──
     t.eq(win.tkMemberName(null), 'Anyone', 'an unassigned task reads as Anyone');

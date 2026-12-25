@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Labor"/>
-<meta name="app-version" content="7.157.0"/>
+<meta name="app-version" content="7.158.0"/>
 <meta name="theme-color" content="#1B2230"/>
 <title>Labor</title>
 <link rel="manifest" href="./manifest.json"/>
@@ -5047,6 +5047,10 @@ function playConfettiSound(){
    can see, in plain language, what changed.
    ══════════════════════════════════════════════════════ */
 var CHANGELOG=[
+  {
+    v:'7.158.0', date:'2026-12-25',
+    features:['Tasks: Priority now has three levels — Low, Medium, High — instead of just Normal/High. Existing tasks keep their priority (Normal became Medium); open tasks still sort High first, now followed by Medium, then Low.']
+  },
   {
     v:'7.157.0', date:'2026-12-25',
     features:['Tasks: a task with comments now shows a "💬 N" signal right on the list row, no need to open it to know something was said. Carlos\'s real case: Rebeca\'s "Assign Carpet Shampoo" task read as untouched from the list, when she\'d actually left comments explaining the holdup.']
@@ -21702,11 +21706,19 @@ function tkMatchTab(task,tab,myId){
   if(tab==='mine')return !task.completed_at && task.assignee_id===myId;
   return !task.completed_at; /* 'all' = every open task */
 }
+/* high/medium/low (Carlos's ask, 2026-12-25 — the original two-level
+   normal/high wasn't enough). Rank stays -1 for a completed task
+   regardless of its old priority — same guarantee as before, just
+   extended to three levels instead of two: a completed task never
+   jumps ahead of ANY still-open task, whatever it was once marked. */
+function tkPriorityRank(t){
+  if(t.completed_at)return -1;
+  if(t.priority==='high')return 2;
+  if(t.priority==='low')return 0;
+  return 1; /* medium — the default */
+}
 function tkSortList(list){
-  return list.slice().sort(function(a,b){
-    var ah=(a.priority==='high'&&!a.completed_at)?1:0, bh=(b.priority==='high'&&!b.completed_at)?1:0;
-    return bh-ah;
-  });
+  return list.slice().sort(function(a,b){ return tkPriorityRank(b)-tkPriorityRank(a); });
 }
 function tkMemberName(userId){
   if(!userId)return 'Anyone';
@@ -21959,7 +21971,8 @@ function tkDetailHtml(t){
       +(TK_STATE.dueCalOpen?tkDueCalHtml(t):'')
       +'</div>'
     +'<label for="tkPri">Priority</label><select id="tkPri" onchange="tkSetPriority(\''+t.id+'\',this.value)">'
-    +'<option value="normal"'+(t.priority!=='high'?' selected':'')+'>Normal</option>'
+    +'<option value="low"'+(t.priority==='low'?' selected':'')+'>Low</option>'
+    +'<option value="medium"'+(t.priority!=='high'&&t.priority!=='low'?' selected':'')+'>Medium</option>'
     +'<option value="high"'+(t.priority==='high'?' selected':'')+'>High</option>'
     +'</select>'
     +'</div>';
