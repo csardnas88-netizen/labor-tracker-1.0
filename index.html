@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Labor"/>
-<meta name="app-version" content="7.158.0"/>
+<meta name="app-version" content="7.159.0"/>
 <meta name="theme-color" content="#1B2230"/>
 <title>Labor</title>
 <link rel="manifest" href="./manifest.json"/>
@@ -5048,6 +5048,10 @@ function playConfettiSound(){
    ══════════════════════════════════════════════════════ */
 var CHANGELOG=[
   {
+    v:'7.159.0', date:'2026-12-26',
+    fixes:['Fixed a sync bug behind repeated "statement timeout" failures on labor_data: a device catching back up after being offline pushes its backlog 4-at-a-time on purpose, but each one\'s audit-log write was firing off uncapped — a 45-key backlog could still slam Supabase with dozens of connections within a second, enough to make an unrelated pull from another device (schedules, labor hours) time out. Audit-log writes are now capped by the same concurrency limit as everything else in the batch.']
+  },
+  {
     v:'7.158.0', date:'2026-12-25',
     features:['Tasks: Priority now has three levels — Low, Medium, High — instead of just Normal/High. Existing tasks keep their priority (Normal became Medium); open tasks still sort High first, now followed by Medium, then Low.']
   },
@@ -8123,15 +8127,18 @@ function removeAllowedUser(email){
    Everyone has full edit rights, so a delete or overwrite needs to be
    traceable to a person. Fire-and-forget: a failed audit write must never
    block or fail the actual save. ── */
+/* Returns the fetch's promise (callers before 2026-12-26 all fired this
+   detached and ignored the return value, so this stays compatible) — see
+   supaPut's _settle below for why one caller now actually chains it. */
 function logAudit(dataKey,action){
-  if(!_authToken())return;
+  if(!_authToken())return Promise.resolve();
   try{
-    fetch(SUPA_URL+'/rest/v1/audit_log',{
+    return fetch(SUPA_URL+'/rest/v1/audit_log',{
       method:'POST',
       headers:Object.assign({},SUPA_HEADERS,{'Prefer':'return=minimal'}),
       body:JSON.stringify({email:getSignedInEmail(),data_key:dataKey,action:action||'save'})
     }).catch(function(){});
-  }catch(e){}
+  }catch(e){return Promise.resolve();}
 }
 
 function loadAuditLog(){
@@ -8555,8 +8562,20 @@ function supaPut(key, value){
     if(r.ok){
       setSyncStatus("synced"); markSyncSuccess();
       /* Attribute the change. Snapshots and tombstone lists are machine
-         bookkeeping, not user edits, so they'd only add noise. */
-      if(key.indexOf('snapshot_')!==0&&key.indexOf('_deleted_')===-1)logAudit(key,'save');
+         bookkeeping, not user edits, so they'd only add noise.
+         Carlos's real report, 2026-12-26: a full re-sync's audit-log
+         writes (one per key, fired here) were never covered by
+         _supaPutAll's 4-lane concurrency cap below — only the labor_data
+         PUT itself was. A big backlog (a device catching back up after
+         being offline) pushed its ~45 keys 4-at-a-time as intended, but
+         each one's audit POST fired off detached and uncapped the
+         instant its PUT landed, so all ~45 still piled up against
+         Supabase within about a second — enough concurrent connections
+         to make an unrelated labor_data pull from another device time
+         out. Returning (chaining) this promise makes the lane's next()
+         wait for the audit write too, so the cap actually bounds BOTH
+         requests per key, not just the first. */
+      if(key.indexOf('snapshot_')!==0&&key.indexOf('_deleted_')===-1)return logAudit(key,'save');
     }
     else{ setSyncStatus("error"); markSyncFailure(_friendlyKeyLabel(key)); }
   }
