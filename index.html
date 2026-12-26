@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Labor"/>
-<meta name="app-version" content="7.164.0"/>
+<meta name="app-version" content="7.165.0"/>
 <meta name="theme-color" content="#1B2230"/>
 <title>Labor</title>
 <link rel="manifest" href="./manifest.json"/>
@@ -1319,6 +1319,21 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
      inherited font-size (1em) instead of a fixed px value — one class
      works everywhere without a per-context override. */
   .icon-inline{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;vertical-align:-0.125em;display:inline-block;}
+  /* Opt-in only (never a blanket rule on .icon-pt/.icon-inline) — a
+     dense table of icons should never pick up hover motion just because
+     nobody remembered to exclude it. Applied by hand to buttons/rows
+     where hovering is itself the deliberate "you can click this" cue;
+     never in the schedule grid or the P&L/labor-efficiency tables,
+     where Carlos wants speed, not delight. */
+  .icon-anim{transition:transform .18s cubic-bezier(.34,1.56,.64,1);}
+  button:hover .icon-anim,.settings-row:hover .icon-anim{transform:scale(1.15) rotate(-8deg);}
+  @keyframes icon-pop{0%{transform:scale(1);}45%{transform:scale(1.35) rotate(-6deg);}70%{transform:scale(.92);}100%{transform:scale(1);}}
+  .tk-step-check-dot.done svg,.tk-complete-btn.done svg{animation:icon-pop .4s cubic-bezier(.34,1.56,.64,1);}
+  @media (prefers-reduced-motion: reduce){
+    .icon-anim{transition:none;}
+    button:hover .icon-anim,.settings-row:hover .icon-anim{transform:none;}
+    .tk-step-check-dot.done svg,.tk-complete-btn.done svg{animation:none;}
+  }
 </style>
 
 <!-- ══ APP LOADER (splash) — shown instantly on open, fades out when ready.
@@ -2153,7 +2168,7 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
       <div class="card" id="activityLogCard" style="margin-bottom:14px;display:none;">
         <div class="card-head"><div class="card-title">Recent Activity</div></div>
         <div class="settings-row" onclick="loadAuditLog()">
-          <div class="settings-row-icon" style="background:var(--surface);color:var(--text2);"><svg class="icon-inline"><use href="#i-clipboard"/></svg></div>
+          <div class="settings-row-icon" style="background:var(--surface);color:var(--text2);"><svg class="icon-inline icon-anim"><use href="#i-clipboard"/></svg></div>
           <div class="settings-row-text">
             <div class="settings-row-title">See Who Changed What</div>
             <div class="settings-row-desc">Shows the last 50 changes and who made them — useful if something goes missing</div>
@@ -2186,7 +2201,7 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
       <div class="card" style="margin-bottom:14px;">
         <div class="card-head"><div class="card-title">Data Management</div></div>
         <div class="settings-row" onclick="forceSyncToSupabase()">
-          <div class="settings-row-icon" style="background:var(--green-bg);color:var(--green);"><svg class="icon-inline"><use href="#i-cloud"/></svg></div>
+          <div class="settings-row-icon" style="background:var(--green-bg);color:var(--green);"><svg class="icon-inline icon-anim"><use href="#i-cloud"/></svg></div>
           <div class="settings-row-text">
             <div class="settings-row-title">Force Sync to Cloud</div>
             <div class="settings-row-desc">Push all local data to Supabase — use when switching devices</div>
@@ -2218,7 +2233,7 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
           <div class="settings-row-arrow">&#8250;</div>
         </div>
         <div class="settings-row" onclick="resetAllData()">
-          <div class="settings-row-icon" style="background:var(--red-bg);color:var(--red);"><svg class="icon-inline"><use href="#i-trash"/></svg></div>
+          <div class="settings-row-icon" style="background:var(--red-bg);color:var(--red);"><svg class="icon-inline icon-anim"><use href="#i-trash"/></svg></div>
           <div class="settings-row-text">
             <div class="settings-row-title" style="color:var(--red);">Reset ALL Data</div>
             <div class="settings-row-desc">Permanently deletes everything — requires double confirmation</div>
@@ -2256,7 +2271,7 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
         <div class="card-head"><div class="card-title">Backups</div></div>
         <div class="settings-info-row"><span class="settings-info-label">Last automatic backup</span><span class="settings-info-value" id="settingsLastBackup">—</span></div>
         <div class="settings-row" onclick="createSnapshot()">
-          <div class="settings-row-icon" style="background:var(--green-bg);color:var(--green);"><svg class="icon-inline"><use href="#i-save"/></svg></div>
+          <div class="settings-row-icon" style="background:var(--green-bg);color:var(--green);"><svg class="icon-inline icon-anim"><use href="#i-save"/></svg></div>
           <div class="settings-row-text">
             <div class="settings-row-title">Back Up Now</div>
             <div class="settings-row-desc">Saves a dated copy of all your data to the cloud — runs automatically once a day, last 14 days are kept</div>
@@ -2264,7 +2279,7 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
           <div class="settings-row-arrow">&#8250;</div>
         </div>
         <div class="settings-row" onclick="listSnapshots()">
-          <div class="settings-row-icon" style="background:var(--surface);color:var(--text2);"><svg class="icon-inline"><use href="#i-folder"/></svg></div>
+          <div class="settings-row-icon" style="background:var(--surface);color:var(--text2);"><svg class="icon-inline icon-anim"><use href="#i-folder"/></svg></div>
           <div class="settings-row-text">
             <div class="settings-row-title">View / Restore Backups</div>
             <div class="settings-row-desc">Browse past daily backups and restore everything to a previous day</div>
@@ -2306,7 +2321,7 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
       <div class="card">
         <div class="card-head"><div class="card-title">Security</div></div>
         <div class="settings-row" onclick="lockApp()">
-          <div class="settings-row-icon" style="background:var(--surface);color:var(--text2);"><svg class="icon-inline"><use href="#i-lock"/></svg></div>
+          <div class="settings-row-icon" style="background:var(--surface);color:var(--text2);"><svg class="icon-inline icon-anim"><use href="#i-lock"/></svg></div>
           <div class="settings-row-text">
             <div class="settings-row-title">Lock app</div>
             <div class="settings-row-desc">Return to the sign-in screen right away</div>
@@ -2357,7 +2372,7 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
           <div style="font-size:12px;color:var(--text2);">.xlsx · .xls · .csv · .txt · .pdf</div>
           <input type="file" id="assign-operaFileInput" accept=".xlsx,.xls,.csv,.txt,.pdf" style="display:none;" onchange="this.parentElement.querySelector('div:nth-child(2)').textContent=this.files[0]?this.files[0].name:'Choose Opera file'"/>
         </label>
-        <button class="btn btn-navy" style="margin-top:12px;" onclick="assign_readOperaFile()"><svg class="icon-inline"><use href="#i-search"/></svg> Read Rooms from File</button>
+        <button class="btn btn-navy" style="margin-top:12px;" onclick="assign_readOperaFile()"><svg class="icon-inline icon-anim"><use href="#i-search"/></svg> Read Rooms from File</button>
         <div id="assign-fileStatus" style="display:none;font-size:13px;color:var(--text2);margin-top:10px;padding:12px 14px;background:var(--surface);border-radius:10px;border-left:4px solid var(--green);"></div>
       </div>
     </div>
@@ -2376,7 +2391,7 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
           style="width:100%;padding:12px;border:1.5px solid var(--border2);border-radius:10px;font-size:13px;font-family:monospace;resize:vertical;background:var(--surface);color:var(--text1);line-height:1.6;"
           placeholder="0502&#10;0503&#10;0506&#10;0512&#10;0604&#10;..."></textarea>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;">
-          <button class="btn btn-ghost" onclick="assign_cleanRoomList()"><svg class="icon-inline"><use href="#i-check"/></svg> Clean + Validate</button>
+          <button class="btn btn-ghost" onclick="assign_cleanRoomList()"><svg class="icon-inline icon-anim"><use href="#i-check"/></svg> Clean + Validate</button>
           <button class="btn btn-ghost" style="color:var(--red);border-color:var(--red);" onclick="assign_clearRooms()">&#10005; Clear All</button>
         </div>
       </div>
@@ -2809,7 +2824,7 @@ Supervisor 3</textarea>
     <div class="rooms-modal-grid" id="roomsModalGrid"></div>
     <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px;">
       <button class="btn btn-ghost" onclick="closeRoomsModal()">Cancel</button>
-      <button class="btn btn-navy" onclick="saveRoomsFromModal()"><svg class="icon-inline"><use href="#i-save"/></svg> Save Rooms</button>
+      <button class="btn btn-navy" onclick="saveRoomsFromModal()"><svg class="icon-inline icon-anim"><use href="#i-save"/></svg> Save Rooms</button>
     </div>
   </div>
 </div>
@@ -5118,6 +5133,10 @@ function playConfettiSound(){
    can see, in plain language, what changed.
    ══════════════════════════════════════════════════════ */
 var CHANGELOG=[
+  {
+    v:'7.165.0', date:'2026-12-26',
+    features:['Visual refresh, step 4: a few icons now react to touch. Delete (trash) buttons, Settings rows, and a handful of action buttons (Save Rooms, Read Rooms from File, Clean + Validate, Sync now) give their icon a small scale-and-tilt on hover — a deliberate, opt-in touch, added by hand to each button rather than a blanket rule, so a future dense table can\'t inherit it by accident. Marking a task (or a subtask) complete now gives its checkmark a small celebratory bounce instead of just switching color. None of this touches the Schedule grid or the P&L/Labor Effectiveness tables, where Carlos wants speed over delight, and it backs off entirely for anyone with reduced motion turned on.']
+  },
   {
     v:'7.164.0', date:'2026-12-26',
     features:['Visual refresh, step 3c: another 63 spots trade their emoji for a real line icon — calendar, clipboard, phone, graduation cap, cloud, sync, search, trash, people, folder, coffee cup, save and lock glyphs across Settings, Projects, Training, Call-Offs, Roster and more, all reusing icons already in the shared sprite (no new assets needed). The sidebar\'s own menu icons and a search box\'s placeholder hint text were left as plain characters on purpose — the sidebar stays icon-free by Carlos\'s own call, and an input\'s placeholder can\'t hold an actual icon, just text. Modal titles and a smaller remaining tail of one-off emoji (chart, pencil, document, and a handful of others) are still pending as a further follow-up.']
@@ -19629,7 +19648,7 @@ function renderTraining(){
       +'<button class="tr-btn tr-btn-primary" onclick="openTrainingDetail(\''+t.id+'\')">View detail</button>'
       +'<button class="tr-btn tr-btn-ghost" onclick="showNewTrainingModal(\''+t.id+'\')" title="Edit">&#9998;</button>'
       +'<button class="tr-btn tr-btn-ghost" onclick="exportTrainingPDF(\''+t.id+'\')">&#8659; PDF</button>'
-      +'<button class="tr-btn tr-btn-icon" onclick="deleteTraining(\''+t.id+'\')" title="Delete"><svg class="icon-inline"><use href="#i-trash"/></svg></button>'
+      +'<button class="tr-btn tr-btn-icon" onclick="deleteTraining(\''+t.id+'\')" title="Delete"><svg class="icon-inline icon-anim"><use href="#i-trash"/></svg></button>'
       +'</div>'
       +'</div>';
   });
@@ -20795,7 +20814,7 @@ function renderTrainingHours(){
     html+='</div>';
     html+='<div style="display:flex;gap:6px;flex-shrink:0;">';
     html+='<button onclick="showEditTraineeModal('+idx+')" style="background:none;color:var(--text3);border:none;padding:7px 8px;font-size:14px;cursor:pointer;" title="Edit training dates">&#9998;</button>';
-    html+='<button onclick="deleteTrainee('+idx+')" style="background:none;color:var(--text3);border:none;padding:7px 8px;font-size:14px;cursor:pointer;" title="Remove trainee"><svg class="icon-inline"><use href="#i-trash"/></svg></button>';
+    html+='<button onclick="deleteTrainee('+idx+')" style="background:none;color:var(--text3);border:none;padding:7px 8px;font-size:14px;cursor:pointer;" title="Remove trainee"><svg class="icon-inline icon-anim"><use href="#i-trash"/></svg></button>';
     html+='</div></div>';
     html+='<div style="padding:12px 18px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:6px;">';
     html+='<span style="font-size:11px;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:.5px;">Training hours</span>';
@@ -21136,7 +21155,7 @@ function renderProjects(){
       html+='<button onclick="showAddEntryModal('+idx+')" style="background:var(--navy);color:var(--on-fill);border:none;border-radius:7px;padding:7px 12px;font-size:11px;font-weight:700;cursor:pointer;">+ Log Hours</button>';
       html+='<button onclick="showExportPDFModal('+idx+')" style="background:var(--surface);color:var(--text2);border:1px solid var(--border);border-radius:7px;padding:7px 12px;font-size:11px;font-weight:600;cursor:pointer;">&#128196; PDF</button>';
       html+='<button onclick="showEditProjectModal('+idx+')" style="background:none;color:var(--text3);border:none;padding:7px 8px;font-size:14px;cursor:pointer;" title="Edit project (name &amp; dates)">&#9998;</button>';
-      html+='<button onclick="deleteProject('+idx+')" style="background:none;color:var(--text3);border:none;padding:7px 8px;font-size:14px;cursor:pointer;" title="Delete project"><svg class="icon-inline"><use href="#i-trash"/></svg></button>';
+      html+='<button onclick="deleteProject('+idx+')" style="background:none;color:var(--text3);border:none;padding:7px 8px;font-size:14px;cursor:pointer;" title="Delete project"><svg class="icon-inline icon-anim"><use href="#i-trash"/></svg></button>';
       html+='</div>';
       html+='</div>';
 
@@ -22801,7 +22820,7 @@ function renderCallOffs(){
       html+='</div>';
       html+='<div style="display:flex;gap:2px;flex-shrink:0;">';
       html+='<button onclick="showNewCallOffModal('+c.id+')" style="background:none;border:none;color:var(--text3);cursor:pointer;font-size:14px;padding:0 4px;" title="Edit">&#9998;</button>';
-      html+='<button onclick="deleteCallOff('+c.id+')" style="background:none;border:none;color:var(--text3);cursor:pointer;font-size:14px;padding:0 4px;" title="Delete"><svg class="icon-inline"><use href="#i-trash"/></svg></button>';
+      html+='<button onclick="deleteCallOff('+c.id+')" style="background:none;border:none;color:var(--text3);cursor:pointer;font-size:14px;padding:0 4px;" title="Delete"><svg class="icon-inline icon-anim"><use href="#i-trash"/></svg></button>';
       html+='</div>';
       html+='</div>';
     });
@@ -23375,7 +23394,7 @@ function _buildLateArrivalsHTML(){
         +(typeof c.minutesLate==='number'?' &middot; <b style="color:'+(c.minutesLate>0?'var(--red)':'var(--text2)')+';">'+(c.minutesLate>0?c.minutesLate+' min late':'On time')+'</b>':(c.scheduledTime?'':' &middot; scheduled time not found — '+escHtml(c.scheduledTimeReason||'note it by hand')))
         +'</div>';
       html+='</div>';
-      html+='<button onclick="deleteLateArrival('+c.id+')" style="background:none;border:none;color:var(--text3);cursor:pointer;font-size:14px;padding:0 4px;flex-shrink:0;" title="Delete"><svg class="icon-inline"><use href="#i-trash"/></svg></button>';
+      html+='<button onclick="deleteLateArrival('+c.id+')" style="background:none;border:none;color:var(--text3);cursor:pointer;font-size:14px;padding:0 4px;flex-shrink:0;" title="Delete"><svg class="icon-inline icon-anim"><use href="#i-trash"/></svg></button>';
       html+='</div>';
     });
     html+='</div>';
@@ -23881,7 +23900,7 @@ function showRosterStaleWarning(newEmps, pdfDate){
     +'<ul style="margin:0 0 14px 18px;padding:0;font-size:13.5px;font-weight:700;color:var(--text1);">'+names+'</ul>'
     +'<div style="font-size:12px;color:var(--text3);line-height:1.5;margin-bottom:18px;">Your report is already saved. Sync first — if they\'re already in the system they\'ll be recognized automatically.</div>'
     +'<div style="display:flex;flex-direction:column;gap:9px;">'
-    +'<button id="rosterStaleSyncBtn" class="btn btn-navy" style="width:100%;"><svg class="icon-inline"><use href="#i-cloud"/></svg> Sync now &amp; re-check</button>'
+    +'<button id="rosterStaleSyncBtn" class="btn btn-navy" style="width:100%;"><svg class="icon-inline icon-anim"><use href="#i-cloud"/></svg> Sync now &amp; re-check</button>'
     +'<button id="rosterStaleAddBtn" style="width:100%;background:none;border:none;color:var(--text3);font-size:12.5px;cursor:pointer;padding:6px;">They&rsquo;re genuinely new &mdash; add them anyway</button>'
     +'</div></div>';
   document.body.appendChild(overlay);
