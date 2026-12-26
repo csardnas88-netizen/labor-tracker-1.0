@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Labor"/>
-<meta name="app-version" content="7.160.0"/>
+<meta name="app-version" content="7.161.0"/>
 <meta name="theme-color" content="#1B2230"/>
 <title>Labor</title>
 <link rel="manifest" href="./manifest.json"/>
@@ -1276,6 +1276,38 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
 </head>
 <body>
 
+<!-- ══ Shared line-icon sprite (Carlos, 2026-12-26) — thin-stroke,
+     monochrome, Tabler/Feather-style symbols replacing emoji as UI
+     iconography app-wide. Inlined (no external icon font/CDN) so they
+     stay on `currentColor` and auto-recolor with the theme. The sidebar
+     itself stays ICONLESS per Carlos's earlier 2026-11-09 call — these
+     are for page titles, toasts, badges and other visible chrome, not
+     the nav rail. ══ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 8h11v6.5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V8z"/><path d="M16 9.5h1.3a2.3 2.3 0 0 1 0 4.6H16"/><path d="M8 2.5v2M11.5 2.5v2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2.5"/></symbol>
+    <symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 11A8 8 0 0 0 6 6.3L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14 4.7l2-1.7"/><path d="M20 20v-4h-4"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 13.5c2.3.3 4 2 4 5.5"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><path d="M9 12h6M9 16h6M9 8.5h2"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M5 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16"/><path d="M15 21v-8h4a1 1 0 0 1 1 1v7"/><path d="M8 7h3M8 10.5h3M8 14h3M8 17.5h3"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2.5"/><path d="M16 3v4M8 3v4M4 11h16"/></symbol>
+    <symbol id="i-memo" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9.5 12h5M9.5 15.5h5M9.5 8.5h2"/></symbol>
+    <symbol id="i-no-entry" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M6.5 6.5l11 11"/></symbol>
+    <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7"/><path d="M3 18v2M21 18v2"/><path d="M3 13h18"/><path d="M7 13V9h4v4"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 6.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2.5h8a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5h-14a1.5 1.5 0 0 1-1.5-1.5z"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M12 4l9.5 5-9.5 5-9.5-5L12 4z"/><path d="M6.5 11.5v4.5c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3v-4.5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5.5 4h3.3l1.7 4.3-2.3 1.5a10.5 10.5 0 0 0 5 5l1.5-2.3L19 14v3.3a1.7 1.7 0 0 1-1.8 1.7A15 15 0 0 1 4 5.8 1.7 1.7 0 0 1 5.5 4z"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.3"/><path d="M12 2.5v2.3M12 19.2v2.3M4.3 4.3l1.6 1.6M18.1 18.1l1.6 1.6M2.5 12h2.3M19.2 12h2.3M4.3 19.7l1.6-1.6M18.1 5.9l1.6-1.6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.5l2.5 2.5 5-5"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M20.5 11.5a8 8 0 0 1-8 8 8 8 0 0 1-3.6-.85L4 20.2l1.4-4.1a8 8 0 0 1-.9-3.6 8 8 0 0 1 8-8h.5a8 8 0 0 1 7.5 7.5v.5z"/></symbol>
+  </defs>
+</svg>
+<style>
+  .icon-pt{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;vertical-align:-4px;margin-right:2px;}
+</style>
+
 <!-- ══ APP LOADER (splash) — shown instantly on open, fades out when ready.
      Fully namespaced (hkl-*) and colors scoped to #appLoader so it can't
      touch the rest of the app's styles. ══ -->
@@ -1882,7 +1914,7 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
 
     <!-- ══ BREAK COMPLIANCE PAGE ══ -->
     <div id="page-breaks" style="display:none;">
-      <div class="page-title">&#9749; Break Compliance</div>
+      <div class="page-title"><svg class="icon-pt"><use href="#i-cup"/></svg> Break Compliance</div>
       <div class="page-sub">All employees must take 30 minutes unpaid break</div>
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap;">
         <button class="btn btn-ghost btn-sm" onclick="changeBcMonth(-1)">&#8592; Prev Month</button>
@@ -1900,7 +1932,7 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
 
     <!-- ══ OVERTIME ══ -->
     <div id="page-overtime" style="display:none;">
-      <div class="page-title">&#8987; Overtime</div>
+      <div class="page-title"><svg class="icon-pt"><use href="#i-clock"/></svg> Overtime</div>
       <div class="page-sub">Who is driving it, where it is coming from, and which way it is heading</div>
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap;">
         <button class="btn btn-ghost btn-sm" onclick="changeOtMonth(-1)">&#8592; Prev Month</button>
@@ -1912,7 +1944,7 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
 
     <!-- ══ POSITION CHECK ══ -->
     <div id="page-position" style="display:none;">
-      <div class="page-title">&#128260; Position Check</div>
+      <div class="page-title"><svg class="icon-pt"><use href="#i-sync"/></svg> Position Check</div>
       <div class="page-sub">Housekeeping employees clocked under a different position — or a different department entirely — than their primary assignment, across the whole month</div>
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap;">
         <button class="btn btn-ghost btn-sm" onclick="changePosCheckMonth(-1)">&#8592; Prev Month</button>
@@ -1930,7 +1962,7 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
 
     <!-- ══ ROSTER ══ -->
     <div id="page-roster" style="display:none;">
-      <div class="page-title">&#128101; Roster Management</div>
+      <div class="page-title"><svg class="icon-pt"><use href="#i-people"/></svg> Roster Management</div>
       <div class="page-sub">Employees are saved across sessions</div>
       <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;">
         <button class="btn btn-gold btn-sm" onclick="showAddModal()">+ Add Employee</button>
@@ -1945,7 +1977,7 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
 
     <!-- ══ MONTHLY RECAP ══ -->
     <div id="page-recap" style="display:none;">
-      <div class="page-title">&#128203; Monthly Recap</div>
+      <div class="page-title"><svg class="icon-pt"><use href="#i-clipboard"/></svg> Monthly Recap</div>
       <div class="page-sub">Full month summary for P&amp;L reporting</div>
       <div id="recapStdToggleBar" style="margin-bottom:14px;"></div>
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap;">
@@ -1961,7 +1993,7 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
     <!-- ══ TUTORIAL ══ -->
     <div id="page-occupancy" style="display:none;">
       <div class="page-header">
-        <div class="page-title">&#127963; Occupancy</div>
+        <div class="page-title"><svg class="icon-pt"><use href="#i-building"/></svg> Occupancy</div>
         <div class="page-sub">Daily rooms sold · OCC verification</div>
       </div>
       <div id="occupancyContent"></div>
@@ -1971,7 +2003,7 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
     <div id="page-schedule" style="display:none;">
       <button class="back-to-hub" onclick="showPage('dashboard')">&#8592; Dashboard</button>
       <div class="page-header">
-        <div class="page-title">&#128197; Schedule</div>
+        <div class="page-title"><svg class="icon-pt"><use href="#i-calendar"/></svg> Schedule</div>
         <div class="page-sub">One week at a time, straight from the Schedule Draft</div>
       </div>
       <div id="scheduleContent"></div>
@@ -1981,7 +2013,7 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
     <div id="page-reqnotebook" style="display:none;">
       <button class="back-to-hub" onclick="showPage('dashboard')">&#8592; Dashboard</button>
       <div class="page-header">
-        <div class="page-title">&#128221; Request Off</div>
+        <div class="page-title"><svg class="icon-pt"><use href="#i-memo"/></svg> Request Off</div>
         <div class="page-sub">R-OFF requests, logged once and written straight to the Schedule</div>
       </div>
       <div id="reqNotebookContent"></div>
@@ -1990,7 +2022,7 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
     <div id="page-dailylineup" style="display:none;">
       <button class="back-to-hub" onclick="showPage('dashboard')">&#8592; Dashboard</button>
       <div class="page-header">
-        <div class="page-title">&#128203; Daily Lineup</div>
+        <div class="page-title"><svg class="icon-pt"><use href="#i-clipboard"/></svg> Daily Lineup</div>
         <div class="page-sub">Tomorrow's shift, drafted from the schedule</div>
       </div>
       <div id="dailyLineupContent"></div>
@@ -2000,7 +2032,7 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
     <div id="page-sectionrotation" style="display:none;">
       <button class="back-to-hub" onclick="showPage('dashboard')">&#8592; Dashboard</button>
       <div class="page-header">
-        <div class="page-title">&#128260; Section Rotation</div>
+        <div class="page-title"><svg class="icon-pt"><use href="#i-sync"/></svg> Section Rotation</div>
         <div class="page-sub">Who covers which floor band, and when it rotates next</div>
       </div>
       <div id="sectionRotationContent"></div>
@@ -2010,7 +2042,7 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
     <div id="page-dnds" style="display:none;">
       <button class="back-to-hub" onclick="showPage('dashboard')">&#8592; Dashboard</button>
       <div class="page-header">
-        <div class="page-title">&#128683; DNDs</div>
+        <div class="page-title"><svg class="icon-pt"><use href="#i-no-entry"/></svg> DNDs</div>
         <div class="page-sub">Which days run heaviest on Do Not Disturb</div>
       </div>
       <div id="dndsContent"></div>
@@ -2020,7 +2052,7 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
     <div id="page-latedep" style="display:none;">
       <button class="back-to-hub" onclick="showPage('dashboard')">&#8592; Dashboard</button>
       <div class="page-header">
-        <div class="page-title">&#128715; Room Assignment Analysis</div>
+        <div class="page-title"><svg class="icon-pt"><use href="#i-bed"/></svg> Room Assignment Analysis</div>
         <div class="page-sub">How many rooms check out after 11 AM, and which days run heaviest</div>
       </div>
       <input type="file" id="lateDepFile" accept=".pdf" style="display:none;" onchange="handleLateDepUpload(this)">
@@ -2032,7 +2064,7 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
     <div id="page-projects" style="display:none;">
       <button class="back-to-hub" onclick="showPage('dashboard')">&#8592; Dashboard</button>
       <div class="page-header">
-        <div class="page-title">&#128193; Projects</div>
+        <div class="page-title"><svg class="icon-pt"><use href="#i-folder"/></svg> Projects</div>
         <div class="page-sub">Track special assignments and extra work hours</div>
       </div>
       <div id="projectsContent"></div>
@@ -2041,7 +2073,7 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
     <div id="page-trainhours" style="display:none;">
       <button class="back-to-hub" onclick="showPage('dashboard')">&#8592; Dashboard</button>
       <div class="page-header">
-        <div class="page-title">&#127891; Training Hours</div>
+        <div class="page-title"><svg class="icon-pt"><use href="#i-cap"/></svg> Training Hours</div>
         <div class="page-sub">Set each new hire's training window once — daily hours fill in automatically as you upload the Labor Distribution Report</div>
       </div>
       <div id="trainHoursContent"></div>
@@ -2050,7 +2082,7 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
     <div id="page-training" style="display:none;">
       <button class="back-to-hub" onclick="showPage('dashboard')">&#8592; Dashboard</button>
       <div class="page-header">
-        <div class="page-title">&#128218; Policy Training Tracker</div>
+        <div class="page-title"><svg class="icon-pt"><use href="#i-cap"/></svg> Policy Training Tracker</div>
         <div class="page-sub">Trainings and policies assigned to the team</div>
       </div>
       <div id="trainingContent"></div>
@@ -2059,7 +2091,7 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
     <div id="page-calloffs" style="display:none;">
       <button class="back-to-hub" onclick="showPage('dashboard')">&#8592; Dashboard</button>
       <div class="page-header">
-        <div class="page-title">&#128222; Call-Offs</div>
+        <div class="page-title"><svg class="icon-pt"><use href="#i-phone"/></svg> Call-Offs</div>
         <div class="page-sub">Track employee call-offs, absences, and tardiness</div>
       </div>
       <div id="calloffsContent"></div>
@@ -2067,7 +2099,7 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
 
     <!-- ══ SETTINGS ══ -->
     <div id="page-settings" style="display:none;">
-      <div class="page-title">&#9881;&#65039; Settings</div>
+      <div class="page-title"><svg class="icon-pt"><use href="#i-settings"/></svg> Settings</div>
       <div class="page-sub">Manage your profile and data</div>
 
       <div class="card" style="margin-bottom:14px;">
@@ -5050,6 +5082,10 @@ function playConfettiSound(){
    can see, in plain language, what changed.
    ══════════════════════════════════════════════════════ */
 var CHANGELOG=[
+  {
+    v:'7.161.0', date:'2026-12-26',
+    features:['Visual refresh, step 2: page title icons move from emoji to a consistent set of thin-stroke line icons (Break Compliance, Overtime, Position Check, Roster, Monthly Recap, Occupancy, Schedule, Request Off, Daily Lineup, Section Rotation, DNDs, Room Assignment Analysis, Projects, Training Hours, Policy Training Tracker, Call-Offs, Settings). The sidebar menu itself stays text-only, as decided back in November — this is only page titles and chrome, not the nav rail.']
+  },
   {
     v:'7.160.0', date:'2026-12-26',
     features:['Visual refresh, step 1 of several: headlines (the "Good afternoon" greeting, page titles, modal titles, card titles) move off the serif display font onto a bold sans-serif — no new font to load, same typeface the rest of the app already renders in, just pushed heavier with tighter letter-spacing. Part of a bigger light/neutral redesign landing in stages over the next several updates.']
