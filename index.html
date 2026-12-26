@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Labor"/>
-<meta name="app-version" content="7.163.0"/>
+<meta name="app-version" content="7.164.0"/>
 <meta name="theme-color" content="#1B2230"/>
 <title>Labor</title>
 <link rel="manifest" href="./manifest.json"/>
@@ -1772,7 +1772,7 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
 
   <!-- Storage-full banner: this device could not save at all (most severe) -->
   <div id="storageFailBanner" style="display:none;position:sticky;top:0;z-index:501;background:#7f1d1d;color:var(--on-fill);padding:10px 16px;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.25);">
-    <span style="font-size:16px;">&#128190;</span>
+    <span style="font-size:16px;"><svg class="icon-inline"><use href="#i-save"/></svg></span>
     <span id="storageFailBannerText" style="flex:1;min-width:200px;">This device is out of storage.</span>
     <button onclick="freeUpStorage(6)" style="background:var(--sur);color:#7f1d1d;border:none;border-radius:6px;padding:6px 14px;font-size:12px;font-weight:700;cursor:pointer;">Free up space</button>
   </div>
@@ -1874,11 +1874,11 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
     <div id="page-daily" style="display:none;">
       <div class="page-title">Daily Report</div>
       <div class="tabs" id="mainTabs">
-        <div class="tab active" data-t="breaks">&#9749; Breaks</div>
+        <div class="tab active" data-t="breaks"><svg class="icon-inline"><use href="#i-cup"/></svg> Breaks</div>
         <div class="tab" data-t="hours">&#8987; Hours</div>
-        <div class="tab" data-t="jobcode">&#128260; Position</div>
+        <div class="tab" data-t="jobcode"><svg class="icon-inline"><use href="#i-sync"/></svg> Position</div>
         <div class="tab" data-t="other"><svg class="icon-inline"><use href="#i-warning"/></svg> Other Depts</div>
-        <div class="tab" data-t="all">&#128101; All Employees</div>
+        <div class="tab" data-t="all"><svg class="icon-inline"><use href="#i-people"/></svg> All Employees</div>
       </div>
       <div class="tab-body active" id="tb-breaks">
         <div class="tbl-wrap"><table id="tBreaks">
@@ -2153,7 +2153,7 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
       <div class="card" id="activityLogCard" style="margin-bottom:14px;display:none;">
         <div class="card-head"><div class="card-title">Recent Activity</div></div>
         <div class="settings-row" onclick="loadAuditLog()">
-          <div class="settings-row-icon" style="background:var(--surface);color:var(--text2);">&#128203;</div>
+          <div class="settings-row-icon" style="background:var(--surface);color:var(--text2);"><svg class="icon-inline"><use href="#i-clipboard"/></svg></div>
           <div class="settings-row-text">
             <div class="settings-row-title">See Who Changed What</div>
             <div class="settings-row-desc">Shows the last 50 changes and who made them — useful if something goes missing</div>
@@ -2186,7 +2186,7 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
       <div class="card" style="margin-bottom:14px;">
         <div class="card-head"><div class="card-title">Data Management</div></div>
         <div class="settings-row" onclick="forceSyncToSupabase()">
-          <div class="settings-row-icon" style="background:var(--green-bg);color:var(--green);">&#9729;</div>
+          <div class="settings-row-icon" style="background:var(--green-bg);color:var(--green);"><svg class="icon-inline"><use href="#i-cloud"/></svg></div>
           <div class="settings-row-text">
             <div class="settings-row-title">Force Sync to Cloud</div>
             <div class="settings-row-desc">Push all local data to Supabase — use when switching devices</div>
@@ -2218,7 +2218,7 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
           <div class="settings-row-arrow">&#8250;</div>
         </div>
         <div class="settings-row" onclick="resetAllData()">
-          <div class="settings-row-icon" style="background:var(--red-bg);color:var(--red);">&#128465;</div>
+          <div class="settings-row-icon" style="background:var(--red-bg);color:var(--red);"><svg class="icon-inline"><use href="#i-trash"/></svg></div>
           <div class="settings-row-text">
             <div class="settings-row-title" style="color:var(--red);">Reset ALL Data</div>
             <div class="settings-row-desc">Permanently deletes everything — requires double confirmation</div>
@@ -2256,7 +2256,7 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
         <div class="card-head"><div class="card-title">Backups</div></div>
         <div class="settings-info-row"><span class="settings-info-label">Last automatic backup</span><span class="settings-info-value" id="settingsLastBackup">—</span></div>
         <div class="settings-row" onclick="createSnapshot()">
-          <div class="settings-row-icon" style="background:var(--green-bg);color:var(--green);">&#128190;</div>
+          <div class="settings-row-icon" style="background:var(--green-bg);color:var(--green);"><svg class="icon-inline"><use href="#i-save"/></svg></div>
           <div class="settings-row-text">
             <div class="settings-row-title">Back Up Now</div>
             <div class="settings-row-desc">Saves a dated copy of all your data to the cloud — runs automatically once a day, last 14 days are kept</div>
@@ -2264,7 +2264,7 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
           <div class="settings-row-arrow">&#8250;</div>
         </div>
         <div class="settings-row" onclick="listSnapshots()">
-          <div class="settings-row-icon" style="background:var(--surface);color:var(--text2);">&#128193;</div>
+          <div class="settings-row-icon" style="background:var(--surface);color:var(--text2);"><svg class="icon-inline"><use href="#i-folder"/></svg></div>
           <div class="settings-row-text">
             <div class="settings-row-title">View / Restore Backups</div>
             <div class="settings-row-desc">Browse past daily backups and restore everything to a previous day</div>
@@ -2306,7 +2306,7 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
       <div class="card">
         <div class="card-head"><div class="card-title">Security</div></div>
         <div class="settings-row" onclick="lockApp()">
-          <div class="settings-row-icon" style="background:var(--surface);color:var(--text2);">&#128274;</div>
+          <div class="settings-row-icon" style="background:var(--surface);color:var(--text2);"><svg class="icon-inline"><use href="#i-lock"/></svg></div>
           <div class="settings-row-text">
             <div class="settings-row-title">Lock app</div>
             <div class="settings-row-desc">Return to the sign-in screen right away</div>
@@ -2352,12 +2352,12 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
         <p style="font-size:13px;color:var(--text2);margin:0 0 14px;line-height:1.5;">Upload the housekeeping report from Opera. <strong style="color:var(--text1);">Excel, CSV, TXT, or PDF</strong> accepted.</p>
         <label style="display:block;border:2px dashed var(--border2);border-radius:12px;padding:20px;text-align:center;cursor:pointer;transition:.18s;background:var(--surface);" 
                onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='var(--border2)'">
-          <div style="font-size:28px;margin-bottom:8px;">&#128190;</div>
+          <div style="font-size:28px;margin-bottom:8px;"><svg class="icon-inline"><use href="#i-save"/></svg></div>
           <div style="font-size:13px;font-weight:600;color:var(--text1);margin-bottom:4px;">Choose Opera file</div>
           <div style="font-size:12px;color:var(--text2);">.xlsx · .xls · .csv · .txt · .pdf</div>
           <input type="file" id="assign-operaFileInput" accept=".xlsx,.xls,.csv,.txt,.pdf" style="display:none;" onchange="this.parentElement.querySelector('div:nth-child(2)').textContent=this.files[0]?this.files[0].name:'Choose Opera file'"/>
         </label>
-        <button class="btn btn-navy" style="margin-top:12px;" onclick="assign_readOperaFile()">&#128269; Read Rooms from File</button>
+        <button class="btn btn-navy" style="margin-top:12px;" onclick="assign_readOperaFile()"><svg class="icon-inline"><use href="#i-search"/></svg> Read Rooms from File</button>
         <div id="assign-fileStatus" style="display:none;font-size:13px;color:var(--text2);margin-top:10px;padding:12px 14px;background:var(--surface);border-radius:10px;border-left:4px solid var(--green);"></div>
       </div>
     </div>
@@ -2454,7 +2454,7 @@ Supervisor 3</textarea>
       <div style="padding:16px;">
         <pre id="assign-summary" style="white-space:pre-wrap;background:var(--surface);color:var(--text1);padding:16px;border-radius:10px;font-size:12px;line-height:1.6;overflow-x:auto;border:1.5px solid var(--border);margin:0 0 12px;font-family:monospace;">Your summary will appear here after calculating assignments.</pre>
         <button class="btn btn-navy" style="display:flex;align-items:center;justify-content:center;gap:8px;" onclick="assign_copySummary()">
-          <span>&#128203;</span> Copy for WhatsApp
+          <span><svg class="icon-inline"><use href="#i-clipboard"/></svg></span> Copy for WhatsApp
         </button>
       </div>
     </div>
@@ -2511,7 +2511,7 @@ Supervisor 3</textarea>
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <div class="month-sel">
             <button onclick="pnl_changeMonth(-1)" title="Previous month">&#8249;</button>
-            <span class="ms-label" id="pnlMonthLabel">&#128197; Month</span>
+            <span class="ms-label" id="pnlMonthLabel"><svg class="icon-inline"><use href="#i-calendar"/></svg> Month</span>
             <button onclick="pnl_changeMonth(1)" title="Next month">&#8250;</button>
           </div>
           <button class="btn btn-ghost btn-sm" onclick="exportPnlExcel()" title="Export professional Excel report">&#128229; Excel</button>
@@ -2657,12 +2657,12 @@ Supervisor 3</textarea>
      matter how either one's exact size changes later. -->
 
 <div id="laborSprintBubble" onclick="laborSprintPanelToggle()" style="display:none;position:fixed;right:18px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:280;width:58px;height:58px;border-radius:50%;background:var(--navy);box-shadow:0 6px 18px rgba(0,0,0,.28);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;user-select:none;">
-  <div style="font-size:16px;line-height:1;">&#128203;</div>
+  <div style="font-size:16px;line-height:1;"><svg class="icon-inline"><use href="#i-clipboard"/></svg></div>
   <div id="laborSprintBubbleCount" style="font-size:10px;font-weight:800;color:var(--on-fill);margin-top:2px;line-height:1;"></div>
 </div>
 <div id="laborSprintPanel" style="display:none;position:fixed;right:18px;bottom:calc(154px + env(safe-area-inset-bottom));z-index:280;width:340px;max-width:calc(100vw - 36px);max-height:60vh;background:var(--white);border-radius:var(--radius);box-shadow:0 14px 36px rgba(0,0,0,.3);overflow:hidden;display:flex;flex-direction:column;">
   <div style="background:var(--navy);padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0;">
-    <div><div style="font-size:13px;font-weight:700;color:var(--on-fill);">&#128203; Labor Focus Sprint</div>
+    <div><div style="font-size:13px;font-weight:700;color:var(--on-fill);"><svg class="icon-inline"><use href="#i-clipboard"/></svg> Labor Focus Sprint</div>
     <div id="laborSprintPanelDate" style="font-size:11px;color:rgba(255,255,255,.7);margin-top:1px;"></div></div>
     <button onclick="laborSprintPanelToggle()" style="background:none;border:none;font-size:20px;cursor:pointer;color:var(--on-fill);line-height:1;flex-shrink:0;">&#215;</button>
   </div>
@@ -2683,11 +2683,11 @@ Supervisor 3</textarea>
      (inside _buildWeekendRotationHTML) still kicks in on a narrow
      screen. -->
 <div id="schedWeekendBubble" onclick="schedToggleWeekendRotation()" style="display:none;position:fixed;right:18px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:280;width:58px;height:58px;border-radius:50%;background:var(--navy);box-shadow:0 6px 18px rgba(0,0,0,.28);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;user-select:none;">
-  <div style="font-size:22px;line-height:1;">&#128197;</div>
+  <div style="font-size:22px;line-height:1;"><svg class="icon-inline"><use href="#i-calendar"/></svg></div>
 </div>
 <div id="schedWeekendPanel" style="display:none;position:fixed;right:18px;bottom:calc(154px + env(safe-area-inset-bottom));z-index:280;width:900px;max-width:calc(100vw - 36px);max-height:78vh;background:var(--white);border-radius:var(--radius);box-shadow:0 14px 36px rgba(0,0,0,.3);overflow:hidden;display:flex;flex-direction:column;">
   <div style="background:var(--navy);padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0;">
-    <div style="font-size:13px;font-weight:700;color:var(--on-fill);">&#128197; Weekend Rotation</div>
+    <div style="font-size:13px;font-weight:700;color:var(--on-fill);"><svg class="icon-inline"><use href="#i-calendar"/></svg> Weekend Rotation</div>
     <button onclick="schedToggleWeekendRotation()" style="background:none;border:none;font-size:20px;cursor:pointer;color:var(--on-fill);line-height:1;flex-shrink:0;">&#215;</button>
   </div>
   <div id="schedWeekendPanelBody" style="padding:10px 14px 14px;overflow-y:auto;"></div>
@@ -2717,7 +2717,7 @@ Supervisor 3</textarea>
 <div class="modal-overlay" id="pinGateOverlay" style="display:none;" onclick="if(event.target===this)cancelPinGate()">
   <div class="modal-box" style="max-width:320px;text-align:center;">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
-      <div class="modal-title" style="margin:0;">&#128274; Enter PIN</div>
+      <div class="modal-title" style="margin:0;"><svg class="icon-inline"><use href="#i-lock"/></svg> Enter PIN</div>
       <button onclick="cancelPinGate()" style="background:none;border:none;font-size:20px;cursor:pointer;color:var(--text3);line-height:1;">&#215;</button>
     </div>
     <div style="font-size:12px;color:var(--text3);margin-bottom:16px;">This section is protected — enter the 4-digit code to continue.</div>
@@ -2738,7 +2738,7 @@ Supervisor 3</textarea>
 
     <!-- Date section -->
     <div style="background:var(--offwhite,var(--surface));border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:14px;">
-      <div style="font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;">&#128197; Report Date — verify before uploading</div>
+      <div style="font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;"><svg class="icon-inline"><use href="#i-calendar"/></svg> Report Date — verify before uploading</div>
       <div style="display:grid;grid-template-columns:2fr 1fr 1.2fr;gap:8px;">
         <div>
           <label style="font-size:10px;font-weight:600;color:var(--text3);display:block;margin-bottom:4px;">MONTH</label>
@@ -2809,7 +2809,7 @@ Supervisor 3</textarea>
     <div class="rooms-modal-grid" id="roomsModalGrid"></div>
     <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px;">
       <button class="btn btn-ghost" onclick="closeRoomsModal()">Cancel</button>
-      <button class="btn btn-navy" onclick="saveRoomsFromModal()">&#128190; Save Rooms</button>
+      <button class="btn btn-navy" onclick="saveRoomsFromModal()"><svg class="icon-inline"><use href="#i-save"/></svg> Save Rooms</button>
     </div>
   </div>
 </div>
@@ -5118,6 +5118,10 @@ function playConfettiSound(){
    can see, in plain language, what changed.
    ══════════════════════════════════════════════════════ */
 var CHANGELOG=[
+  {
+    v:'7.164.0', date:'2026-12-26',
+    features:['Visual refresh, step 3c: another 63 spots trade their emoji for a real line icon — calendar, clipboard, phone, graduation cap, cloud, sync, search, trash, people, folder, coffee cup, save and lock glyphs across Settings, Projects, Training, Call-Offs, Roster and more, all reusing icons already in the shared sprite (no new assets needed). The sidebar\'s own menu icons and a search box\'s placeholder hint text were left as plain characters on purpose — the sidebar stays icon-free by Carlos\'s own call, and an input\'s placeholder can\'t hold an actual icon, just text. Modal titles and a smaller remaining tail of one-off emoji (chart, pencil, document, and a handful of others) are still pending as a further follow-up.']
+  },
   {
     v:'7.163.0', date:'2026-12-26',
     features:['Visual refresh, step 3b: the checkmarks, warning signs and a handful of paired empty-state icons that show up in status badges, review buttons and empty states (Position Check, Break Compliance, Overtime, Training, Call-Offs and more) now render as the same real line icons as everything else, instead of an emoji/text character. Covers 87 spots across the app in one pass. Badges inside the five "Export PDF" popups and the Daily Lineup print sheet are left exactly as they were on purpose — those open in their own blank window, which can\'t see this app\'s icon set, so a checkmark there stays a plain character by design. Modal titles and a longer tail of one-off emoji (calendar, chart, folder, phone, and others scattered through less common screens) are still pending as a further follow-up.']
@@ -10738,7 +10742,7 @@ function renderDnds(){
   /* ── Every logged day, newest first ── */
   html+='<div style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;">';
   html+='<div style="background:var(--navy);padding:12px 18px;">';
-  html+='<div style="font-size:13px;font-weight:700;color:var(--on-fill);">&#128197; Every logged day</div>';
+  html+='<div style="font-size:13px;font-weight:700;color:var(--on-fill);"><svg class="icon-inline"><use href="#i-calendar"/></svg> Every logged day</div>';
   html+='<div style="font-size:10px;color:rgba(255,255,255,.55);margin-top:2px;">'+days.length+' day'+(days.length===1?'':'s')+', newest first</div>';
   html+='</div>';
   html+='<div style="display:grid;grid-template-columns:1fr 60px 70px 1.4fr;gap:6px;padding:7px 16px;background:var(--surface);border-bottom:1px solid var(--border);font-size:9px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.4px;">';
@@ -11417,7 +11421,7 @@ function renderLateDep(){
 
   html+='<div style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;">';
   html+='<div style="background:var(--navy);padding:12px 18px;">';
-  html+='<div style="font-size:13px;font-weight:700;color:var(--on-fill);">&#128197; Every logged day</div>';
+  html+='<div style="font-size:13px;font-weight:700;color:var(--on-fill);"><svg class="icon-inline"><use href="#i-calendar"/></svg> Every logged day</div>';
   html+='<div style="font-size:10px;color:rgba(255,255,255,.55);margin-top:2px;">'+days.length+' day'+(days.length===1?'':'s')+', newest first — tap a day for the breakdown by attendant</div>';
   html+='</div>';
   html+='<div style="display:grid;grid-template-columns:1.3fr 70px 90px;gap:6px;padding:7px 16px;background:var(--surface);border-bottom:1px solid var(--border);font-size:9px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.4px;">';
@@ -13261,7 +13265,7 @@ function renderPnl(){
   var box=document.getElementById('pnlBody');
   if(!box)return;
   var lbl=document.getElementById('pnlMonthLabel');
-  if(lbl)lbl.innerHTML='&#128197; '+MONTH_NAMES[viewMonth.getMonth()]+' '+viewMonth.getFullYear();
+  if(lbl)lbl.innerHTML='<svg class="icon-inline"><use href="#i-calendar"/></svg> '+MONTH_NAMES[viewMonth.getMonth()]+' '+viewMonth.getFullYear();
   var notice=document.getElementById('pnlRateNotice');
 
   var m=loadLaborModel();
@@ -13523,13 +13527,13 @@ function renderPnl(){
       }).join('');
       tpSec.innerHTML='<div class="card" style="margin-top:16px;padding:0;">'
         +'<div style="padding:14px 16px;border-bottom:1px solid var(--border);">'
-        +'<div style="font-weight:800;font-size:14px;color:var(--text1);">&#127891; Training &amp; Projects</div>'
+        +'<div style="font-weight:800;font-size:14px;color:var(--text1);"><svg class="icon-inline"><use href="#i-cap"/></svg> Training &amp; Projects</div>'
         +'<div style="font-size:11px;color:var(--text3);margin-top:2px;">'+MONTH_NAMES[mo2]+' '+yr2+' &middot; the detail behind the Adjusted numbers above</div>'
         +'</div>'
         +'<div style="padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;">'
-        +(_tpTrain.total>0?('<div><div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--gd);margin-bottom:6px;">&#127891; Training hours by position &middot; '+_tpTrain.total.toFixed(2)+'h total</div>'
+        +(_tpTrain.total>0?('<div><div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--gd);margin-bottom:6px;"><svg class="icon-inline"><use href="#i-cap"/></svg> Training hours by position &middot; '+_tpTrain.total.toFixed(2)+'h total</div>'
           +'<div class="tbl-wrap"><table class="pnl-table"><tbody>'+trainRows+'</tbody></table></div></div>'):'')
-        +(_tpProj.total>0?('<div><div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--ink-strong);margin-bottom:6px;">&#128203; Project hours by position &middot; '+_tpProj.total.toFixed(2)+'h total</div>'
+        +(_tpProj.total>0?('<div><div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--ink-strong);margin-bottom:6px;"><svg class="icon-inline"><use href="#i-clipboard"/></svg> Project hours by position &middot; '+_tpProj.total.toFixed(2)+'h total</div>'
           +'<div class="tbl-wrap"><table class="pnl-table"><tbody>'+projRows+'</tbody></table></div></div>'):'')
         +'</div>'
         +(_tpProj.projects.length>0?('<div style="padding:0 16px 16px;">'
@@ -13572,7 +13576,7 @@ function renderPnl(){
   var runTotal=0,dayNum=0;
   var wHtml='<div class="card" style="margin-top:16px;padding:0;">'
     +'<div class="card-head" style="padding:14px 16px;cursor:pointer;user-select:none;" onclick="var b=document.getElementById(\'pnlWkBody\');b.style.display=b.style.display===\'none\'?\'block\':\'none\';">'
-    +'<div class="card-title">&#128197; Weekly breakdown</div>'
+    +'<div class="card-title"><svg class="icon-inline"><use href="#i-calendar"/></svg> Weekly breakdown</div>'
     +'<div style="font-size:11px;color:var(--text3);margin-top:2px;">Sat–Fri periods · running total vs budget pace</div>'
     +'</div>'
     +'<div id="pnlWkBody"><div class="tbl-wrap"><table class="pnl-table">'
@@ -14304,7 +14308,7 @@ function renderWtc(){
     if(clearBtn)clearBtn.style.display='none';
     if(badge)badge.style.display='none';
     body.innerHTML='<div class="card" style="padding:0;"><div style="text-align:center;padding:48px 20px;color:var(--text3);">'
-      +'<div style="font-size:40px;margin-bottom:10px;">&#128197;</div>'
+      +'<div style="font-size:40px;margin-bottom:10px;"><svg class="icon-inline"><use href="#i-calendar"/></svg></div>'
       +'<div style="font-size:15px;font-weight:700;color:var(--text1);margin-bottom:6px;">No Time Card report loaded</div>'
       +'<div style="font-size:12.5px;line-height:1.6;max-width:430px;margin:0 auto;">Upload the <b>Weekly Time Card Report</b> PDF to compare it against the daily labor you have already uploaded. The app flags any day whose hours changed in Paychex so you know exactly which day to re-upload.</div>'
       +'</div></div>';
@@ -14562,7 +14566,7 @@ function stf_renderResults(){
 
   /* View toggle */
   var html='<div class="filter-bar" style="margin-bottom:14px;">'
-    +'<button class="fbtn'+(STF_STATE.view==='headcount'?' on':'')+'" onclick="stf_setView(\'headcount\')">&#128101; Headcount</button>'
+    +'<button class="fbtn'+(STF_STATE.view==='headcount'?' on':'')+'" onclick="stf_setView(\'headcount\')"><svg class="icon-inline"><use href="#i-people"/></svg> Headcount</button>'
     +'<button class="fbtn'+(STF_STATE.view==='cost'?' on':'')+'" onclick="stf_setView(\'cost\')">&#128176; Cost estimate</button>'
     +'</div>';
 
@@ -14571,7 +14575,7 @@ function stf_renderResults(){
   if(STF_STATE.view==='headcount'){
     html+='<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;">'
       +'<div style="font-size:11.5px;color:var(--text3);">Enter how many people you have today in <b>Actual FTEs</b> — or pull from your roster.</div>'
-      +'<button class="btn btn-ghost btn-sm" onclick="stf_fillFromRoster()" style="flex-shrink:0;">&#128101; Fill from roster</button>'
+      +'<button class="btn btn-ghost btn-sm" onclick="stf_fillFromRoster()" style="flex-shrink:0;"><svg class="icon-inline"><use href="#i-people"/></svg> Fill from roster</button>'
       +'</div>';
     var body='';
     var tStaffDays=0,tWeekHrs=0,tActual=0,tNeed=0;
@@ -15378,7 +15382,7 @@ function buildLaborEffectivenessHTML(days,rooms,wk){
   var html='<div style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:14px;">';
   html+='<div style="background:var(--navy);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">';
   html+='<div>';
-  html+='<div style="font-size:13px;font-weight:700;color:var(--on-fill);">&#128203; Labor Effectiveness</div>';
+  html+='<div style="font-size:13px;font-weight:700;color:var(--on-fill);"><svg class="icon-inline"><use href="#i-clipboard"/></svg> Labor Effectiveness</div>';
   html+='<div style="font-size:10px;color:rgba(255,255,255,.55);margin-top:2px;">'
     +wk.start.toLocaleDateString('en-US',{month:'short',day:'numeric'})
     +' – '+wk.end.toLocaleDateString('en-US',{month:'short',day:'numeric'})
@@ -15641,7 +15645,7 @@ function buildWeeklyPaceHTML(days,rooms,wk){
           html+='<div style="font-size:8.5px;color:var(--text3);">—</div>';
         }
         if(hasNote)html+='<div style="margin-top:5px;font-size:8px;font-weight:700;color:var(--gd);">&#128221; Note</div>';
-        if(hasCallOff)html+='<div style="margin-top:3px;font-size:8px;font-weight:700;color:var(--red);">&#128222; '+dayCallOffs.length+' called off</div>';
+        if(hasCallOff)html+='<div style="margin-top:3px;font-size:8px;font-weight:700;color:var(--red);"><svg class="icon-inline"><use href="#i-phone"/></svg> '+dayCallOffs.length+' called off</div>';
         html+='</div>';
       }else{
         html+='<div class="wp-day-card wp-expanded" style="padding:9px 10px;'+borderRight+goldBg+'">';
@@ -15701,7 +15705,7 @@ function buildWeeklyPaceHTML(days,rooms,wk){
            the same calloffs_data the Call-Offs page itself writes. */
         if(hasCallOff){
           html+='<div style="margin-top:7px;padding-top:7px;border-top:1px dashed var(--border);">';
-          html+='<div style="font-size:8px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.3px;margin-bottom:3px;">&#128222; Called off</div>';
+          html+='<div style="font-size:8px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.3px;margin-bottom:3px;"><svg class="icon-inline"><use href="#i-phone"/></svg> Called off</div>';
           dayCallOffs.forEach(function(c){
             html+='<div style="font-size:9.5px;color:var(--text1);margin-bottom:2px;"><b>'+escHtml(c.empName||'')+'</b>'+(c.reason?' &mdash; '+escHtml(c.reason):'')+'</div>';
           });
@@ -15818,7 +15822,7 @@ function buildWeeklyPaceHTML(days,rooms,wk){
     if(_tw){
       html+='<div style="background:var(--white);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:10px;overflow:hidden;margin-bottom:9px;">';
       html+='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 11px;border-bottom:1px solid var(--border);background:var(--surface);">';
-      html+='<div style="font-size:10.5px;font-weight:700;color:var(--text2);"><span style="color:var(--gd);">&#127891;</span> Training Hours This Week</div>';
+      html+='<div style="font-size:10.5px;font-weight:700;color:var(--text2);"><span style="color:var(--gd);"><svg class="icon-inline"><use href="#i-cap"/></svg></span> Training Hours This Week</div>';
       html+='<div style="font-size:9.5px;font-weight:800;padding:2px 9px;border-radius:99px;white-space:nowrap;background:var(--gt);color:var(--gd);border:1px solid var(--gold);">Total '+_tw.total.toFixed(2)+'h</div>';
       html+='</div><div style="padding:8px 11px;">';
       html+=_paceChips(_tw.byPos);
@@ -15835,7 +15839,7 @@ function buildWeeklyPaceHTML(days,rooms,wk){
     if(_pw.total>0){
       html+='<div style="background:var(--white);border:1px solid var(--border);border-left:3px solid var(--navy);border-radius:10px;overflow:hidden;margin-bottom:9px;">';
       html+='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 11px;border-bottom:1px solid var(--border);background:var(--surface);">';
-      html+='<div style="font-size:10.5px;font-weight:700;color:var(--text2);"><span style="color:var(--ink-strong);">&#128193;</span> Project Hours This Week</div>';
+      html+='<div style="font-size:10.5px;font-weight:700;color:var(--text2);"><span style="color:var(--ink-strong);"><svg class="icon-inline"><use href="#i-folder"/></svg></span> Project Hours This Week</div>';
       html+='<div style="font-size:9.5px;font-weight:800;padding:2px 9px;border-radius:99px;white-space:nowrap;background:var(--navy);color:var(--on-fill);">Total '+_pw.total.toFixed(2)+'h</div>';
       html+='</div><div style="padding:8px 11px;">';
       var _posGroups=_pacePosGroups(_pw);
@@ -16804,7 +16808,7 @@ function renderDashDayAnalysis(days,rooms,today,wk){
        day with no mismatches still gets Break Exceptions at full width
        rather than stranded in a half-width column alone. */
     var breakCardHtml='<div class="card" style="margin-bottom:14px;">'
-      +'<div class="card-head"><div class="card-title">&#9749; Break Exceptions</div>'
+      +'<div class="card-head"><div class="card-title"><svg class="icon-inline"><use href="#i-cup"/></svg> Break Exceptions</div>'
       +'<span class="badge '+(snapEmps.length?(breakEmps.length?'b-red':'b-green'):'b-amber')+'">'
       +(snapEmps.length?(breakEmps.length?breakEmps.length+' employees':'All breaks OK <svg class="icon-inline"><use href="#i-check"/></svg>'):'Re-upload PDF')+'</span></div>';
 
@@ -16869,7 +16873,7 @@ function renderDashDayAnalysis(days,rooms,today,wk){
     var mismatchCardHtml='';
     if(totalProblems>0){
       mismatchCardHtml+='<div class="card" style="margin-bottom:14px;">'
-        +'<div class="card-head"><div class="card-title">&#128260; Position Mismatches</div>'
+        +'<div class="card-head"><div class="card-title"><svg class="icon-inline"><use href="#i-sync"/></svg> Position Mismatches</div>'
         +'<span class="badge b-red">'+totalProblems+' need correction</span></div>';
       mismatches.forEach(function(e){
         var pp=primaryPos(e.name,e.id);
@@ -17150,7 +17154,7 @@ function renderBreaksPage(){
     +'</div>';
 
   if(!filtered.length){
-    html+='<div class="empty-state"><div class="es-icon">&#128269;</div><div class="es-title">No records match filter</div></div>';
+    html+='<div class="empty-state"><div class="es-icon"><svg class="icon-inline"><use href="#i-search"/></svg></div><div class="es-title">No records match filter</div></div>';
     el.innerHTML=html;
     return;
   }
@@ -17466,7 +17470,7 @@ function renderRecap(){
   /* Side metrics — compact */
   html+='<div style="display:flex;flex-direction:column;gap:8px;">';
   html+='<div style="background:var(--sur);border:1px solid var(--border);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:10px;">'
-    +'<span style="font-size:18px;">&#9749;</span>'
+    +'<span style="font-size:18px;"><svg class="icon-inline"><use href="#i-cup"/></svg></span>'
     +'<div><div style="font-size:16px;font-weight:800;color:'+(mNB+mSB>0?'var(--yellow)':'var(--green)')+';">'+(mNB+mSB)+'</div>'
     +'<div style="font-size:9px;color:var(--text3);text-transform:uppercase;">Break Exceptions</div>'
     +'<div style="font-size:10px;color:var(--text3);">'+mNB+' no break &#183; '+mSB+' short</div></div></div>';
@@ -17475,7 +17479,7 @@ function renderRecap(){
     +'<div><div style="font-size:16px;font-weight:800;color:'+(mOT>0?'var(--red)':'var(--green)')+';">'+mOT.toFixed(2)+'h</div>'
     +'<div style="font-size:9px;color:var(--text3);text-transform:uppercase;">Total OT Hours</div></div></div>';
   html+='<div style="background:var(--sur);border:1px solid var(--border);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:10px;">'
-    +'<span style="font-size:18px;">&#128197;</span>'
+    +'<span style="font-size:18px;"><svg class="icon-inline"><use href="#i-calendar"/></svg></span>'
     +'<div><div style="font-size:16px;font-weight:800;">'+mDays+'/'+new Date(yr,mo+1,0).getDate()+'</div>'
     +'<div style="font-size:9px;color:var(--text3);text-transform:uppercase;">Days Loaded</div></div></div>';
   html+='</div>';
@@ -19625,7 +19629,7 @@ function renderTraining(){
       +'<button class="tr-btn tr-btn-primary" onclick="openTrainingDetail(\''+t.id+'\')">View detail</button>'
       +'<button class="tr-btn tr-btn-ghost" onclick="showNewTrainingModal(\''+t.id+'\')" title="Edit">&#9998;</button>'
       +'<button class="tr-btn tr-btn-ghost" onclick="exportTrainingPDF(\''+t.id+'\')">&#8659; PDF</button>'
-      +'<button class="tr-btn tr-btn-icon" onclick="deleteTraining(\''+t.id+'\')" title="Delete">&#128465;</button>'
+      +'<button class="tr-btn tr-btn-icon" onclick="deleteTraining(\''+t.id+'\')" title="Delete"><svg class="icon-inline"><use href="#i-trash"/></svg></button>'
       +'</div>'
       +'</div>';
   });
@@ -19682,7 +19686,7 @@ function deadlineChipsHTML(t){
       +'</div>';
   }
   return '<div class="dl-row">'
-    +chip('Housekeeping','&#128203;',t.dlHK,' hk')
+    +chip('Housekeeping','<svg class="icon-inline"><use href="#i-clipboard"/></svg>',t.dlHK,' hk')
     +chip('Human Resources','&#127970;',t.dlHR,'')
     +'</div>';
 }
@@ -20743,7 +20747,7 @@ function renderTrainingHours(){
     +'</div>';
   if(trainees.length===0){
     html+='<div style="text-align:center;padding:60px 20px;color:var(--text3);">'
-      +'<div style="font-size:40px;margin-bottom:12px;">&#127891;</div>'
+      +'<div style="font-size:40px;margin-bottom:12px;"><svg class="icon-inline"><use href="#i-cap"/></svg></div>'
       +'<div style="font-size:15px;font-weight:600;color:var(--text2);margin-bottom:6px;">No trainees yet</div>'
       +'<div style="font-size:13px;">Add a new hire and set their training dates — hours fill in from your daily PDF.</div>'
       +'</div>';
@@ -20791,7 +20795,7 @@ function renderTrainingHours(){
     html+='</div>';
     html+='<div style="display:flex;gap:6px;flex-shrink:0;">';
     html+='<button onclick="showEditTraineeModal('+idx+')" style="background:none;color:var(--text3);border:none;padding:7px 8px;font-size:14px;cursor:pointer;" title="Edit training dates">&#9998;</button>';
-    html+='<button onclick="deleteTrainee('+idx+')" style="background:none;color:var(--text3);border:none;padding:7px 8px;font-size:14px;cursor:pointer;" title="Remove trainee">&#128465;</button>';
+    html+='<button onclick="deleteTrainee('+idx+')" style="background:none;color:var(--text3);border:none;padding:7px 8px;font-size:14px;cursor:pointer;" title="Remove trainee"><svg class="icon-inline"><use href="#i-trash"/></svg></button>';
     html+='</div></div>';
     html+='<div style="padding:12px 18px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:6px;">';
     html+='<span style="font-size:11px;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:.5px;">Training hours</span>';
@@ -20841,7 +20845,7 @@ function showAddTraineeModal(){
   overlay.id='traineeModal';
   overlay.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;';
   overlay.innerHTML='<div style="background:var(--sur);border-radius:14px;padding:24px;width:100%;max-width:440px;box-shadow:0 20px 60px rgba(0,0,0,.2);">'
-    +'<div style="font-size:16px;font-weight:800;color:var(--ink-strong);margin-bottom:18px;">&#127891; Add Trainee</div>'
+    +'<div style="font-size:16px;font-weight:800;color:var(--ink-strong);margin-bottom:18px;"><svg class="icon-inline"><use href="#i-cap"/></svg> Add Trainee</div>'
     +'<div style="display:flex;flex-direction:column;gap:13px;">'
     +'<div><label style="font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:5px;">Employee *</label>'
     +'<select id="trEmp" style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;outline:none;background:var(--sur);"><option value="">Select an employee&hellip;</option>'+opts+'</select></div>'
@@ -21101,7 +21105,7 @@ function renderProjects(){
   var visibleCount=projects.filter(function(p){return p&&p.kind!=='training';}).length;
   if(visibleCount===0){
     html+='<div style="text-align:center;padding:60px 20px;color:var(--text3);">'
-      +'<div style="font-size:40px;margin-bottom:12px;">&#128193;</div>'
+      +'<div style="font-size:40px;margin-bottom:12px;"><svg class="icon-inline"><use href="#i-folder"/></svg></div>'
       +'<div style="font-size:15px;font-weight:600;color:var(--text2);margin-bottom:6px;">No projects yet</div>'
       +'<div style="font-size:13px;">Create a project to track special assignments and hours.</div>'
       +'</div>';
@@ -21132,7 +21136,7 @@ function renderProjects(){
       html+='<button onclick="showAddEntryModal('+idx+')" style="background:var(--navy);color:var(--on-fill);border:none;border-radius:7px;padding:7px 12px;font-size:11px;font-weight:700;cursor:pointer;">+ Log Hours</button>';
       html+='<button onclick="showExportPDFModal('+idx+')" style="background:var(--surface);color:var(--text2);border:1px solid var(--border);border-radius:7px;padding:7px 12px;font-size:11px;font-weight:600;cursor:pointer;">&#128196; PDF</button>';
       html+='<button onclick="showEditProjectModal('+idx+')" style="background:none;color:var(--text3);border:none;padding:7px 8px;font-size:14px;cursor:pointer;" title="Edit project (name &amp; dates)">&#9998;</button>';
-      html+='<button onclick="deleteProject('+idx+')" style="background:none;color:var(--text3);border:none;padding:7px 8px;font-size:14px;cursor:pointer;" title="Delete project">&#128465;</button>';
+      html+='<button onclick="deleteProject('+idx+')" style="background:none;color:var(--text3);border:none;padding:7px 8px;font-size:14px;cursor:pointer;" title="Delete project"><svg class="icon-inline"><use href="#i-trash"/></svg></button>';
       html+='</div>';
       html+='</div>';
 
@@ -21234,7 +21238,7 @@ function showNewProjectModal(){
   overlay.id='projectModal';
   overlay.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;';
   overlay.innerHTML='<div style="background:var(--sur);border-radius:14px;padding:24px;width:100%;max-width:440px;box-shadow:0 20px 60px rgba(0,0,0,.2);">'
-    +'<div style="font-size:16px;font-weight:800;color:var(--ink-strong);margin-bottom:18px;">&#128193; New Project</div>'
+    +'<div style="font-size:16px;font-weight:800;color:var(--ink-strong);margin-bottom:18px;"><svg class="icon-inline"><use href="#i-folder"/></svg> New Project</div>'
     +'<div style="display:flex;flex-direction:column;gap:13px;">'
     +'<div>'
     +'<label style="font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:5px;">Project Name *</label>'
@@ -22617,7 +22621,7 @@ function _buildCofTabsHTML(){
     return '<button onclick="setCofTab(\''+key+'\')" style="padding:10px 16px;border:none;background:none;cursor:pointer;font-size:13px;font-weight:700;color:'+(active?'var(--ink-strong)':'var(--text3)')+';border-bottom:2.5px solid '+(active?'var(--navy)':'transparent')+';">'+icon+' '+label+'</button>';
   }
   return '<div style="display:flex;gap:4px;margin-bottom:16px;border-bottom:1.5px solid var(--border);">'
-    +tabBtn('calloffs','&#128222;','Call-Offs')
+    +tabBtn('calloffs','<svg class="icon-inline"><use href="#i-phone"/></svg>','Call-Offs')
     +tabBtn('latearrivals','&#9203;','Tardiness')
     +tabBtn('overview','<svg class="icon-inline"><use href="#i-warning"/></svg>','Overview')
     +'</div>';
@@ -22647,7 +22651,7 @@ function renderCallOffs(){
 
   if(list.length===0){
     html+='<div style="text-align:center;padding:60px 20px;color:var(--text3);">'
-      +'<div style="font-size:40px;margin-bottom:12px;">&#128222;</div>'
+      +'<div style="font-size:40px;margin-bottom:12px;"><svg class="icon-inline"><use href="#i-phone"/></svg></div>'
       +'<div style="font-size:15px;font-weight:600;color:var(--text2);margin-bottom:6px;">No call-offs logged</div>'
       +'<div style="font-size:13px;">Tap "+ New Call-Off" to log one.</div>'
       +'</div>';
@@ -22686,7 +22690,7 @@ function renderCallOffs(){
     if(c.date){try{dowCounts[parseLocalDate(c.date).getDay()]++;}catch(e){}}
   });
   var maxDow=Math.max.apply(null,dowCounts.concat([1]));
-  html+='<div class="card" style="margin-bottom:14px;"><div class="card-head"><div class="card-title">&#128197; Call-Offs by Day of Week</div></div>';
+  html+='<div class="card" style="margin-bottom:14px;"><div class="card-head"><div class="card-title"><svg class="icon-inline"><use href="#i-calendar"/></svg> Call-Offs by Day of Week</div></div>';
   html+='<div class="card-body" style="display:flex;gap:6px;align-items:flex-end;height:96px;">';
   DOW_NAMES.forEach(function(dn,i){
     var barH=Math.round((dowCounts[i]/maxDow)*56)+6;
@@ -22717,13 +22721,13 @@ function renderCallOffs(){
     html+='<div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;">';
     html+='<div style="flex:1;min-width:120px;background:var(--red-bg);border-radius:10px;padding:12px 16px;text-align:center;">'
       +'<div style="font-size:26px;font-weight:800;color:var(--red);">'+mtdCount+'</div>'
-      +'<div style="font-size:11px;font-weight:700;color:var(--red);">&#128222; This Month</div></div>';
+      +'<div style="font-size:11px;font-weight:700;color:var(--red);"><svg class="icon-inline"><use href="#i-phone"/></svg> This Month</div></div>';
     html+='<div style="flex:1;min-width:120px;background:var(--surface);border-radius:10px;padding:12px 16px;text-align:center;">'
       +'<div style="font-size:26px;font-weight:800;color:var(--text2);">'+list.length+'</div>'
-      +'<div style="font-size:11px;font-weight:700;color:var(--text2);">&#128222; All Time</div></div>';
+      +'<div style="font-size:11px;font-weight:700;color:var(--text2);"><svg class="icon-inline"><use href="#i-phone"/></svg> All Time</div></div>';
     html+='<div style="flex:1;min-width:120px;background:var(--surface);border-radius:10px;padding:12px 16px;text-align:center;">'
       +'<div style="font-size:26px;font-weight:800;color:var(--text2);">'+summaryRows.length+'</div>'
-      +'<div style="font-size:11px;font-weight:700;color:var(--text2);">&#128101; Employees</div></div>';
+      +'<div style="font-size:11px;font-weight:700;color:var(--text2);"><svg class="icon-inline"><use href="#i-people"/></svg> Employees</div></div>';
     html+='</div>';
     html+=_buildCofPositionCardsHTML(summaryRows);
   }else{
@@ -22743,7 +22747,7 @@ function renderCallOffs(){
       +'<div><div style="font-size:14px;font-weight:800;color:var(--text1);">'+escHtml(emp.empName)+'</div>'
       +(bannerPos?'<div style="font-size:11px;color:var(--text3);">'+escHtml(bannerPos)+'</div>':'')+'</div>'
       +'<div style="text-align:right;"><div style="font-size:26px;font-weight:800;color:var(--red);">'+filtered.length+'</div>'
-      +'<div style="font-size:11px;font-weight:700;color:var(--red);">&#128222; Total Call-Offs</div></div>'
+      +'<div style="font-size:11px;font-weight:700;color:var(--red);"><svg class="icon-inline"><use href="#i-phone"/></svg> Total Call-Offs</div></div>'
       +'</div>'
       +(disp?('<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;padding-top:10px;border-top:1px solid var(--red-border);font-size:12px;color:var(--text2);">'
         +'<div>'+disp.breakdown+'</div>'
@@ -22797,7 +22801,7 @@ function renderCallOffs(){
       html+='</div>';
       html+='<div style="display:flex;gap:2px;flex-shrink:0;">';
       html+='<button onclick="showNewCallOffModal('+c.id+')" style="background:none;border:none;color:var(--text3);cursor:pointer;font-size:14px;padding:0 4px;" title="Edit">&#9998;</button>';
-      html+='<button onclick="deleteCallOff('+c.id+')" style="background:none;border:none;color:var(--text3);cursor:pointer;font-size:14px;padding:0 4px;" title="Delete">&#128465;</button>';
+      html+='<button onclick="deleteCallOff('+c.id+')" style="background:none;border:none;color:var(--text3);cursor:pointer;font-size:14px;padding:0 4px;" title="Delete"><svg class="icon-inline"><use href="#i-trash"/></svg></button>';
       html+='</div>';
       html+='</div>';
     });
@@ -22902,7 +22906,7 @@ function showNewCallOffModal(editId){
   overlay.id='callOffModal';
   overlay.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;';
   overlay.innerHTML='<div style="background:var(--sur);border-radius:14px;padding:24px;width:100%;max-width:440px;box-shadow:0 20px 60px rgba(0,0,0,.2);">'
-    +'<div style="font-size:16px;font-weight:800;color:var(--ink-strong);margin-bottom:18px;">&#128222; '+(editRec?'Edit Call-Off':'New Call-Off')+'</div>'
+    +'<div style="font-size:16px;font-weight:800;color:var(--ink-strong);margin-bottom:18px;"><svg class="icon-inline"><use href="#i-phone"/></svg> '+(editRec?'Edit Call-Off':'New Call-Off')+'</div>'
     +'<div style="display:flex;flex-direction:column;gap:13px;">'
     +'<div>'
     +'<label style="font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:5px;">Date *</label>'
@@ -23371,7 +23375,7 @@ function _buildLateArrivalsHTML(){
         +(typeof c.minutesLate==='number'?' &middot; <b style="color:'+(c.minutesLate>0?'var(--red)':'var(--text2)')+';">'+(c.minutesLate>0?c.minutesLate+' min late':'On time')+'</b>':(c.scheduledTime?'':' &middot; scheduled time not found — '+escHtml(c.scheduledTimeReason||'note it by hand')))
         +'</div>';
       html+='</div>';
-      html+='<button onclick="deleteLateArrival('+c.id+')" style="background:none;border:none;color:var(--text3);cursor:pointer;font-size:14px;padding:0 4px;flex-shrink:0;" title="Delete">&#128465;</button>';
+      html+='<button onclick="deleteLateArrival('+c.id+')" style="background:none;border:none;color:var(--text3);cursor:pointer;font-size:14px;padding:0 4px;flex-shrink:0;" title="Delete"><svg class="icon-inline"><use href="#i-trash"/></svg></button>';
       html+='</div>';
     });
     html+='</div>';
@@ -23877,7 +23881,7 @@ function showRosterStaleWarning(newEmps, pdfDate){
     +'<ul style="margin:0 0 14px 18px;padding:0;font-size:13.5px;font-weight:700;color:var(--text1);">'+names+'</ul>'
     +'<div style="font-size:12px;color:var(--text3);line-height:1.5;margin-bottom:18px;">Your report is already saved. Sync first — if they\'re already in the system they\'ll be recognized automatically.</div>'
     +'<div style="display:flex;flex-direction:column;gap:9px;">'
-    +'<button id="rosterStaleSyncBtn" class="btn btn-navy" style="width:100%;">&#9729; Sync now &amp; re-check</button>'
+    +'<button id="rosterStaleSyncBtn" class="btn btn-navy" style="width:100%;"><svg class="icon-inline"><use href="#i-cloud"/></svg> Sync now &amp; re-check</button>'
     +'<button id="rosterStaleAddBtn" style="width:100%;background:none;border:none;color:var(--text3);font-size:12.5px;cursor:pointer;padding:6px;">They&rsquo;re genuinely new &mdash; add them anyway</button>'
     +'</div></div>';
   document.body.appendChild(overlay);
@@ -23949,7 +23953,7 @@ function showNewEmployeeModal(newEmps, pdfDate){
       +'</div>'
       +'<div style="margin-top:11px;padding-top:11px;border-top:1px dashed var(--border);">'
       +'<label style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--ink-strong);cursor:pointer;">'
-      +'<input type="checkbox" id="newEmpTrain_'+i+'" checked onchange="var d=document.getElementById(\'newEmpTrainDates_'+i+'\');if(d)d.style.display=this.checked?\'flex\':\'none\';" style="width:16px;height:16px;cursor:pointer;"> &#127891; Add to Training Hours</label>'
+      +'<input type="checkbox" id="newEmpTrain_'+i+'" checked onchange="var d=document.getElementById(\'newEmpTrainDates_'+i+'\');if(d)d.style.display=this.checked?\'flex\':\'none\';" style="width:16px;height:16px;cursor:pointer;"> <svg class="icon-inline"><use href="#i-cap"/></svg> Add to Training Hours</label>'
       +'<div id="newEmpTrainDates_'+i+'" style="display:flex;gap:8px;margin-top:9px;">'
       +'<div style="flex:1;"><label style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:3px;">First training day</label>'
       +'<input type="date" id="newEmpTrainStart_'+i+'" value="'+_trStart+'" style="width:100%;padding:7px 9px;border:1.5px solid var(--border);border-radius:7px;font-size:12px;"></div>'
@@ -31408,7 +31412,7 @@ function renderSchedule(){
           html+=menuBtn(prefersWork?'&#9728; Prefers to work weekends — click to clear':'&#9728; Mark as preferring to work weekends','schedToggleWeekendPref(\''+nmJs+'\')',prefersWork);
           html+=menuBtn(splitPrefOn?'&#8646; Prefers dates split — click to clear':'&#8646; Prefer dates split (not consecutive)','schedToggleSplitDaysPref(\''+nmJs+'\')',splitPrefOn);
           html+='<div style="padding:4px 6px 2px;">'
-            +'<div style="font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.3px;margin-bottom:4px;">&#128197; Prefers off (tap to toggle, pick as many as you like)</div>'
+            +'<div style="font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.3px;margin-bottom:4px;"><svg class="icon-inline"><use href="#i-calendar"/></svg> Prefers off (tap to toggle, pick as many as you like)</div>'
             +'<div style="display:flex;gap:3px;flex-wrap:wrap;">';
           for(var dpi=0;dpi<SCHED_DOW_ABBR.length;dpi++){
             var dpOn=dayOffPrefList.indexOf(dpi)!==-1;
@@ -32689,7 +32693,7 @@ function renderDailyLineup(){
 
   var P=dlBuildPlan(ds);
   if(!P){
-    html+='<div class="empty-state"><div class="es-icon">&#128197;</div><div class="es-title">No schedule for this day</div>'
+    html+='<div class="empty-state"><div class="es-icon"><svg class="icon-inline"><use href="#i-calendar"/></svg></div><div class="es-title">No schedule for this day</div>'
       +'<div class="es-desc">'+escHtml(d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}))
       +' isn\'t in the Schedule Draft that was uploaded. Try another date, or re-upload the schedule if it now covers this week.</div></div>';
     el.innerHTML=html; return;
