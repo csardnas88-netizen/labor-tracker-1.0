@@ -56,6 +56,7 @@ const cases = [
   require('./cases/sync-refresh-storm'),
   require('./cases/sync-audit-log-concurrency-capped'),
   require('./cases/theme-regression'),
+  require('./cases/toast-icon-extraction'),
   require('./cases/sync-401-retry'),
   require('./cases/labor-model-unifocus-reference'),
   require('./cases/labor-effectiveness-parse'),

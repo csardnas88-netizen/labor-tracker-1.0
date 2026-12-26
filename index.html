@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Labor"/>
-<meta name="app-version" content="7.161.0"/>
+<meta name="app-version" content="7.162.0"/>
 <meta name="theme-color" content="#1B2230"/>
 <title>Labor</title>
 <link rel="manifest" href="./manifest.json"/>
@@ -847,7 +847,8 @@ tr.newhire-row{background:linear-gradient(90deg,rgba(212,175,55,.08),transparent
 tr.newhire-row td:first-child{border-left:3px solid var(--gl);}
 .add-emp-form{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--border);}
 .add-emp-form input{flex:1;padding:7px 10px;border:1.5px solid var(--border2);border-radius:6px;font-size:12px;}
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--navy);color:var(--on-fill);padding:12px 22px;border-radius:99px;font-size:13px;font-weight:600;z-index:999;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .3s;}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--navy);color:var(--on-fill);padding:12px 22px;border-radius:99px;font-size:13px;font-weight:600;z-index:999;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .3s;display:inline-flex;align-items:center;gap:8px;}
+.toast-icon-slot svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;display:block;}
 .toast.show{opacity:1;}
 .tabs{display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--offwhite);border-bottom:1px solid var(--border);}
 .tab{padding:11px 16px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;color:var(--text3);border-bottom:3px solid transparent;margin-bottom:-1px;transition:.15s;}
@@ -1302,6 +1303,11 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6"/></symbol>
     <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.5l2.5 2.5 5-5"/></symbol>
     <symbol id="i-message" viewBox="0 0 24 24"><path d="M20.5 11.5a8 8 0 0 1-8 8 8 8 0 0 1-3.6-.85L4 20.2l1.4-4.1a8 8 0 0 1-.9-3.6 8 8 0 0 1 8-8h.5a8 8 0 0 1 7.5 7.5v.5z"/></symbol>
+    <symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 3.5L21.5 20H2.5z"/><path d="M12 10v4"/><path d="M12 17.2v.1"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15"/><path d="M9.5 7V4.8a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V7"/><path d="M6.5 7l1 13a1.5 1.5 0 0 0 1.5 1.4h6a1.5 1.5 0 0 0 1.5-1.4l1-13"/><path d="M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M6.5 18a4 4 0 0 1-.5-8 5.5 5.5 0 0 1 10.6-1.8A4.2 4.2 0 0 1 17.5 18z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="1.8"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4.5h11l3 3v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-14a1 1 0 0 1 1-1z"/><path d="M8 4.5V9h7V4.5"/><path d="M8 20v-6h8v6"/></symbol>
   </defs>
 </svg>
 <style>
@@ -2832,7 +2838,7 @@ Supervisor 3</textarea>
 </div>
 
 <!-- ══ TOAST ══ -->
-<div class="toast" id="toast"><span id="toastMsg"></span></div>
+<div class="toast" id="toast"><span id="toastIcon" class="toast-icon-slot"></span><span id="toastMsg"></span></div>
 
 <script>
 
@@ -4952,18 +4958,41 @@ function doExport(){
   XLSX.writeFile(wb,"PaychexLabor_"+new Date().toISOString().slice(0,10)+".xlsx");
   showToast("Excel exported successfully");
 }
+/* Carlos's line-icon redesign (2026-12-26): a toast's leading emoji
+   (almost always a numeric HTML entity like "&#10003; Saved") becomes a
+   real SVG from the shared sprite instead. The lookup is keyed ONLY off
+   our own fixed, hardcoded codepoint map below — it can never be
+   influenced by interpolated content (roster names, report labels,
+   emails), so #toastIcon's innerHTML stays just as safe to set as
+   #toastMsg's textContent always was. The rest of the message, including
+   anything interpolated, still goes out through textContent exactly as
+   before — only the recognized leading glyph is stripped off first. */
+var _TOAST_ICON_MAP={
+  '2713':'check','2705':'check-circle','26a0':'warning','23f3':'clock',
+  '1f5d1':'trash','2601':'cloud','1f512':'lock','1f504':'sync',
+  '1f4e1':'sync','1f4c5':'calendar','1f4be':'save','1f393':'cap'
+};
+/* Built FROM _TOAST_ICON_MAP's own keys rather than a generic Unicode
+   property class — \p{Extended_Pictographic} doesn't cover every glyph
+   actually used here (plain "✓" U+2713 isn't flagged pictographic, only
+   the "✅" U+2705 button variant is), so matching is driven by the exact
+   same codepoints the lookup recognizes, nothing broader. */
+var _TOAST_ICON_RE=new RegExp('^(['+Object.keys(_TOAST_ICON_MAP).map(function(h){return String.fromCodePoint(parseInt(h,16));}).join('')+'])️?\\s*','u');
 function showToast(m){
-  /* Most callers write their leading icon as a numeric HTML entity
-     ("&#10003; Saved"). textContent renders that literally, so those
-     toasts have been showing "&#10003;" as visible text. Decoded here
-     rather than switching to innerHTML: the messages interpolate roster
-     names, report labels and emails, and none of that should ever be
-     parsed as markup. Only &#NNNN; is decoded, and the result still
-     goes out through textContent. */
-  document.getElementById("toastMsg").textContent=
-    String(m==null?'':m).replace(/&#(\d+);/g,function(_,n){
-      try{ return String.fromCodePoint(parseInt(n,10)); }catch(e){ return _; }
-    });
+  var msg=String(m==null?'':m).replace(/&#(\d+);/g,function(_,n){
+    try{ return String.fromCodePoint(parseInt(n,10)); }catch(e){ return _; }
+  });
+  var iconHtml='';
+  var lead=_TOAST_ICON_RE.exec(msg);
+  if(lead){
+    var iconId=_TOAST_ICON_MAP[lead[1].codePointAt(0).toString(16)];
+    if(iconId){
+      msg=msg.slice(lead[0].length);
+      iconHtml='<svg aria-hidden="true"><use href="#i-'+iconId+'"/></svg>';
+    }
+  }
+  document.getElementById("toastIcon").innerHTML=iconHtml;
+  document.getElementById("toastMsg").textContent=msg;
   var t=document.getElementById("toast");t.classList.add("show");
   setTimeout(function(){t.classList.remove("show")},2800);
 }
@@ -5082,6 +5111,10 @@ function playConfettiSound(){
    can see, in plain language, what changed.
    ══════════════════════════════════════════════════════ */
 var CHANGELOG=[
+  {
+    v:'7.162.0', date:'2026-12-26',
+    features:['Visual refresh, step 3a: the little icon at the start of a toast notification ("✓ Saved", "⚠ Something went wrong", "☁ Pushing N keys to Supabase...") now renders as a real line icon instead of an emoji character — covers all ~67 toast call sites at once since it\'s handled centrally where toasts render, not site-by-site. Badges and modal titles still carry emoji for now — that\'s a follow-up (step 3b), since those are scattered one-off spots rather than a single shared function.']
+  },
   {
     v:'7.161.0', date:'2026-12-26',
     features:['Visual refresh, step 2: page title icons move from emoji to a consistent set of thin-stroke line icons (Break Compliance, Overtime, Position Check, Roster, Monthly Recap, Occupancy, Schedule, Request Off, Daily Lineup, Section Rotation, DNDs, Room Assignment Analysis, Projects, Training Hours, Policy Training Tracker, Call-Offs, Settings). The sidebar menu itself stays text-only, as decided back in November — this is only page titles and chrome, not the nav rail.']
