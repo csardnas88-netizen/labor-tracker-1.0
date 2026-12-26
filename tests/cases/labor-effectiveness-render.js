@@ -49,7 +49,7 @@ module.exports = {
     t.assert(/71\.52/.test(tdRow), "Turndown's computed Worked (71.52h, sum of the three real days) shows");
     t.assert(/90\.00/.test(tdRow), "and its computed Standard (90.00h — 30+24+36, matching Unifocus's own truncated bands)");
     t.assert(/1\.50/.test(tdRow), 'and its weekly OT (1.50h, summed across the three days)');
-    t.assert(!/&#9888;/.test(tdRow), 'no mismatch warning when there is nothing to compare against yet');
+    t.assert(!/i-warning/.test(tdRow), 'no mismatch warning when there is nothing to compare against yet');
 
     // ── Upload a report where Turndown's figures MATCH what we compute —
     // Scheduled/Projected appear, no mismatch flag. ──
@@ -64,7 +64,7 @@ module.exports = {
     let tdBlock = html.slice(html.indexOf('>Turndown'), html.indexOf('>Turndown') + 1500);
     t.assert(/126\.00/.test(tdBlock), "Turndown's Scheduled hours (126.00h, from the PDF) show — this app has no other way to know it");
     t.assert(/216\.00/.test(tdBlock), 'and Projected (216.00h)');
-    t.assert(!/&#9888;/.test(tdBlock), 'no mismatch warning when our own numbers agree with the report');
+    t.assert(!/i-warning/.test(tdBlock), 'no mismatch warning when our own numbers agree with the report');
 
     // ── Re-upload with Turndown's Standard now off by 9h — the mismatch
     // must be flagged, not silently shown next to our own 90.00h. ──
@@ -75,7 +75,7 @@ module.exports = {
     });
     html = win.buildLaborEffectivenessHTML(win.loadMonthData('2026-08').days, 200, week);
     tdBlock = html.slice(html.indexOf('>Turndown'), html.indexOf('>Turndown') + 1500);
-    t.assert(/&#9888;/.test(tdBlock), "a 9h Standard disagreement (our 90.00h vs the report's 99.00h) is flagged");
+    t.assert(/i-warning/.test(tdBlock), "a 9h Standard disagreement (our 90.00h vs the report's 99.00h) is flagged");
     t.assert(/90\.00/.test(tdBlock), "our own computed Standard (90.00h) is still what's shown as Standard — the report's figure informs the flag, it doesn't silently overwrite ours");
     t.assert(!/UF \d/.test(tdBlock), "the Standard mismatch alone doesn't show a Worked-hours discrepancy line — Worked itself (71.52) still agrees with the report");
 
