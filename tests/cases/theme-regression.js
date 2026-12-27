@@ -6,10 +6,16 @@
    1. No emoji/astral-plane glyphs survive in the page-title chrome that's
       already been converted to the new line-icon sprite — extended as
       each later phase converts more surfaces (toasts, badges, nav).
-   2. (Added once Phase 8 actually flips the color tokens) the app is no
-      longer on the old hardcoded dark background.
+   2. The app is no longer on the old hardcoded dark background, once
+      Phase 8 actually flips the color tokens.
 
-   Slice 1 (this commit, Phase 2): page titles only. */
+   Slice 1 (Phase 2): page titles only. Slice 2 (Phase 7, this commit): the
+   --bg color-lock below. That assertion is EXPECTED TO FAIL until Phase 8
+   ships — the failure is the proof it tests something real rather than
+   trivially passing from the day it was written. It reads the custom
+   property straight off :root rather than a resolved background-color,
+   since jsdom's var() cascade resolution for an inherited property isn't
+   reliable — getPropertyValue on the declaring rule is. */
 const { loadApp, fakeSession } = require('../_harness');
 
 // Matches emoji/pictograph ranges actually used in this file's markup
@@ -19,7 +25,7 @@ const { loadApp, fakeSession } = require('../_harness');
 const EMOJI_RE = /[\u{2300}-\u{23FF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{1F000}-\u{1FFFF}\u{FE0F}]/u;
 
 module.exports = {
-  name: "Theme redesign: page titles carry no emoji once converted to the line-icon sprite (Phase 2 slice)",
+  name: "Theme redesign: page titles carry no emoji once converted to the line-icon sprite (Phase 2), and --bg is off the old dark value once Phase 8 ships",
   async run(t) {
     const { win } = await loadApp({ seed: fakeSession() });
 
@@ -39,5 +45,8 @@ module.exports = {
       const svg = el.querySelector('svg.icon-pt use');
       t.assert(svg, 'page "' + p + '" title lost its icon entirely instead of getting the new sprite icon');
     });
+
+    const bgValue = win.getComputedStyle(win.document.documentElement).getPropertyValue('--bg').trim();
+    t.assert(bgValue !== '#0F1420', 'the app is still on the old hardcoded dark --bg (#0F1420) — expected to fail until Phase 8 flips the color tokens, should go green right after');
   }
 };
