@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Labor"/>
-<meta name="app-version" content="7.167.0"/>
+<meta name="app-version" content="7.168.0"/>
 <meta name="theme-color" content="#1B2230"/>
 <title>Labor</title>
 <link rel="manifest" href="./manifest.json"/>
@@ -38,71 +38,88 @@
 
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{
-  /* Dark theme — near-black ground, lime accent. Matches the sidebar.
-     Several tokens below are ALIASES of each other (--navy/--nvy,
-     --text1/--txt, --border/--bdr, --green/--grn …). They must be flipped
-     in lockstep: changing one and not its twin leaves half the app on the
-     old value with nothing to show which half. */
-  color-scheme:dark;
-  /* Brand accent — lime. --gt is a TINTED SURFACE (23 backgrounds vs 1
-     text use), so it darkens; --gold-text sits ON that tint, so it stays
-     light. --gd is the deep shade used for text on a light gold fill. */
-  --gold:#C9EF6B;--gl:#D8F887;--gd:#9FC455;--gt:#232D12;
-  --gold-soft:rgba(201,239,107,.14);--gold-text:#DCF79A;
-  /* Text ON a lime fill. Moves OPPOSITE to --ink-strong: the accent is a
-     LIGHT fill in a dark theme, so its label must be dark. Flipping it
-     with the surfaces is what dropped these buttons to 1.02 contrast. */
-  --on-accent:#17210A;
-  /* Carlos, 2026-11-09: no navy blue in the dark theme. These are now
-     neutral slate — the same family as the menu — so raised cards read as
-     lifted without a blue cast. The PDF popups define their OWN --navy
-     locally, so printed reports keep the navy header on white. */
+  /* Light theme — warm-neutral ground, olive-green accent. Carlos's
+     2026-12-26 redesign (approved via an interactive mockup), replacing
+     the dark theme below token-for-token. Several tokens are ALIASES of
+     each other (--navy/--nvy, --text1/--txt, --border/--bdr, --green/--grn
+     …) and were flipped in lockstep — changing one and not its twin
+     leaves half the app on the old value with nothing to show which half.
+
+     The flip preserves each token's STRUCTURAL ROLE rather than literally
+     inverting every value: a token that was a SURFACE (background) moves
+     toward the new light ground; a token that was built to sit as TEXT on
+     top of a surface moves the opposite way from whatever surface it
+     pairs with. --navy/--ink-strong and --gt/--gold-text below are the
+     two places this matters most — see their own comments. */
+  color-scheme:light;
+  /* Brand accent — olive-green (was lime, re-tuned for a light ground: a
+     pale lime read as washed-out on white, so the fill itself got darker
+     and more saturated instead of just recoloring the same lightness).
+     --gt is a TINTED SURFACE (23 backgrounds vs 1 text use), so it still
+     moves toward the new light ground, same as the other surfaces;
+     --gold-text sits ON that tint and so moves the opposite way, same
+     logic as --ink-strong/--navy below. --gd is the deep shade used for
+     accent-colored text directly on the page (not on a gold fill). */
+  --gold:#5C8A2E;--gl:#6FA33A;--gd:#466B20;--gt:#EDF3E2;
+  --gold-soft:rgba(70,107,32,.16);--gold-text:#3E5C1C;
+  /* Text ON the accent fill. Moves OPPOSITE to --ink-strong again: the
+     new accent is a MEDIUM-dark fill (not a pale one like the old lime),
+     so it needs light text now, not dark. */
+  --on-accent:#FFFFFF;
+  /* Carlos, 2026-11-09: no navy blue — neutral slate, the same family as
+     the menu, so raised cards read as lifted without a blue cast. UNCHANGED
+     by the light flip on purpose: --navy is a deliberately dark accent
+     surface (hero cards, PIN overlay) regardless of overall theme, same as
+     before this redesign. The PDF popups define their OWN --navy locally,
+     so printed reports keep the navy header on white independent of this. */
   --navy:#1B2230;--navy2:#242D3E;--navy3:#151B26;
-  /* --navy wears two hats: a dark SURFACE (sidebar, hero cards) and dark
-     TEXT on a light ground. They move in OPPOSITE directions in dark —
-     the surface stays dark, the text goes light. That is the whole
-     reason this token exists separately. */
-  --ink-strong:#DCE3F0;
+  /* --navy wears two hats: a dark SURFACE (stays dark, see above) and dark
+     TEXT on a light ground. They move in OPPOSITE directions here — the
+     surface stays put, the text goes dark now that the ground itself is
+     light. That is the whole reason this token exists separately. */
+  --ink-strong:#1A1D22;
   --nvy:#1B2230;--nvy2:#151B26;--nvy3:#242D3E;
-  /* Surfaces — dark theme. --white is a surface (73 backgrounds, 0 text
-     uses), so despite the name it darkens with the rest. */
-  --bg:#0F1420;--white:#161D2B;--sur:#161D2B;
-  /* Text that sits on a dark or coloured fill (navy buttons, badges,
-     the sidebar). Stays near-white in every theme — unlike --sur, which
-     is a SURFACE and flips dark. Keeping them apart is the whole point. */
-  --on-fill:#FFFFFF;--surface:#1A2231;--s2:#1A2231;--s3:#222C3D;
-  --border:#2A3344;--border2:#38435A;--bdr:#2A3344;
-  /* Text — three greys, inverted */
-  --text1:#EFF2F7;--text2:#AEB7C6;--text3:#7C8594;
-  --txt:#EFF2F7;--ts:#AEB7C6;--tm:#7C8594;
-  /* State — brighter foregrounds, deep tinted backgrounds */
-  --red:#F2796B;--red-bg:#2A1A1C;--red-border:#5A2F2C;--rd:#2A1A1C;
-  --green:#7BD88F;--green-bg:#17271D;--green-border:#2F5538;--grn:#7BD88F;--grd:#17271D;
-  --yellow:#F0B45E;--yellow-bg:#2A2114;--yellow-border:#5A4526;--amb:#F0B45E;--ad:#2A2114;
-  --maroon:#E08A62;
+  /* Surfaces — light theme. --white is a surface (73 backgrounds, 0 text
+     uses), so despite the name it was never literally "the page" — it's
+     the card/panel tier, pure white against the slightly tinted --bg. */
+  --bg:#F5F4F0;--white:#FFFFFF;--sur:#FFFFFF;
+  /* Text that sits on a dark or coloured fill (navy buttons, badges, the
+     old sidebar look). Stays white in every theme — unlike --sur, which is
+     a SURFACE and now flips light. Keeping them apart is the whole point. */
+  --on-fill:#FFFFFF;--surface:#FFFFFF;--s2:#FFFFFF;--s3:#EEEDE7;
+  --border:#E3E1DA;--border2:#D3D0C6;--bdr:#E3E1DA;
+  /* Text — three greys, inverted back to dark-on-light */
+  --text1:#1A1D22;--text2:#585E68;--text3:#868C96;
+  --txt:#1A1D22;--ts:#585E68;--tm:#868C96;
+  /* State — darker, more saturated foregrounds (so they read as text on
+     white), pale tinted backgrounds (opposite direction from the dark
+     theme's deep tints, same surface logic as --bg/--s3 above) */
+  --red:#C0352B;--red-bg:#FBEAE8;--red-border:#E8B4AE;--rd:#FBEAE8;
+  --green:#1F7A3D;--green-bg:#E8F5EB;--green-border:#A8D9B5;--grn:#1F7A3D;--grd:#E8F5EB;
+  --yellow:#9A6400;--yellow-bg:#FBF2DE;--yellow-border:#E8CA8E;--amb:#9A6400;--ad:#FBF2DE;
+  --maroon:#B85A3A;
   /* Layout */
   --sidebar-w:230px;
   --radius:12px;--radius-sm:8px;--radius-xs:6px;
   --r1:8px;--r2:12px;--r3:16px;--r4:18px;
-  /* A navy-tinted shadow is invisible on a near-black ground; depth in a
-     dark theme comes from real black plus the surface being lighter than
-     the page behind it. */
-  --shadow:0 1px 3px rgba(0,0,0,.4),0 4px 16px rgba(0,0,0,.5);
-  --shadow-sm:0 1px 3px rgba(0,0,0,.4);
-  --sh1:0 1px 3px rgba(0,0,0,.4);--sh2:0 4px 16px rgba(0,0,0,.5);--sh3:0 8px 32px rgba(0,0,0,.6);
+  /* A heavy near-black shadow that worked against a near-black ground reads
+     as a harsh smudge on white; depth on a light ground comes from a much
+     softer, lower-opacity shadow instead, not from surfaces being darker
+     than the page (same role, opposite execution — see --bg/--white above). */
+  --shadow:0 1px 2px rgba(20,20,20,.06),0 4px 16px rgba(20,20,20,.08);
+  --shadow-sm:0 1px 2px rgba(20,20,20,.06);
+  --sh1:0 1px 2px rgba(20,20,20,.06);--sh2:0 4px 16px rgba(20,20,20,.08);--sh3:0 8px 32px rgba(20,20,20,.12);
   /* Spacing (8-pt scale) */
   --sp-xs:4px;--sp-sm:8px;--sp-md:12px;--sp-lg:16px;--sp-xl:24px;--sp-2xl:32px;
-  /* Serif display font */
-  /* Carlos, 2026-12-26: moved off the serif display face toward a bold
-     system sans — no new font to load, reuses the same stack `body`
-     already renders in. Token name kept as --serif to minimize the diff;
-     it's a display/headline role now, not literally a serif. */
+  /* Bold sans display font (2026-12-26 typography pass). Token name kept
+     as --serif to minimize the diff; it's a display/headline role now,
+     not literally a serif. */
   --serif:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-  /* Purple — Long Break state. Foreground brightens, the pale tint it sits
-     on becomes a deep one, same as the red/green/yellow pairs above. */
-  --purple:#C4A8F5;--purple-bg:#241C33;
+  /* Purple — Long Break state. Foreground darkens to read as text on
+     white, the tint it sits on becomes pale, same as the pairs above. */
+  --purple:#6B3FA0;--purple-bg:#F1EAFB;
   /* Indigo — Part-time tag */
-  --indigo:#A8B6F5;--indigo-bg:#1A1F33;
+  --indigo:#4A57B8;--indigo-bg:#EAEDFB;
 }
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text1);font-size:14px;min-height:100vh;display:flex;overflow-x:hidden;}
 
@@ -5139,6 +5156,11 @@ function playConfettiSound(){
    can see, in plain language, what changed.
    ══════════════════════════════════════════════════════ */
 var CHANGELOG=[
+  {
+    v:'7.168.0', date:'2026-12-27',
+    features:['Visual refresh, step 8 (THE FLIP): the whole app moves from dark to light — warm-neutral page background, white cards, dark text, and the olive-green accent the sidebar already previewed. Deliberately dark surfaces (the navy hero cards, the PIN/sign-in screen, the Dashboard birthday banner, printed PDF/Daily Lineup reports) stay exactly as dark as before — they were never tied to the overall theme. Shadows got real softening to match (a near-black shadow that worked on near-black now reads as a harsh smudge on white). The red/green/yellow/purple/indigo status colors were re-tuned, not just inverted, so badge text stays readable on their new pale backgrounds.'],
+    fixes:['3 spots in Weekly Pace (the "Re-upload" button and two note-highlight boxes) used a light-on-dark tint that would have gone invisible on the new white cards; now reuse the app\'s own accent/warning tints instead.']
+  },
   {
     v:'7.167.0', date:'2026-12-27',
     features:['Visual refresh, step 6: the sidebar gets its light-mode debut, ahead of the rest of the app — white rail, dark text, and the olive-green accent already settled on for the eventual full switch. Still no icons in the menu, per Carlos\'s standing call; this is only the background and color. A few sidebar bits that assumed a dark rail (the hover tint, the logo photo\'s ring, the notification-count badges, the tiny sync-status line in the footer) were re-tuned alongside it so nothing goes invisible on the new white background.']
@@ -15423,7 +15445,7 @@ function buildLaborEffectivenessHTML(days,rooms,wk){
   html+='</div>';
   html+='<div style="display:flex;align-items:center;gap:8px;">';
   if(hasUpload)html+='<span style="font-size:9px;font-weight:800;color:var(--on-accent);background:var(--gold);padding:3px 9px;border-radius:99px;text-transform:uppercase;letter-spacing:.4px;"><svg class="icon-inline"><use href="#i-check"/></svg> Uploaded</span>';
-  html+='<button onclick="document.getElementById(\'laborEffInput\').click();" style="padding:5px 11px;background:'+(hasUpload?'rgba(255,255,255,.15)':'var(--sur)')+';color:'+(hasUpload?'#fff':'var(--ink-strong)')+';border:none;border-radius:7px;font-size:10.5px;font-weight:700;cursor:pointer;white-space:nowrap;">&#11014; '+(hasUpload?'Re-upload':'Upload PDF')+'</button>';
+  html+='<button onclick="document.getElementById(\'laborEffInput\').click();" style="padding:5px 11px;background:'+(hasUpload?'var(--gt)':'var(--sur)')+';color:'+(hasUpload?'var(--gd)':'var(--ink-strong)')+';border:none;border-radius:7px;font-size:10.5px;font-weight:700;cursor:pointer;white-space:nowrap;">&#11014; '+(hasUpload?'Re-upload':'Upload PDF')+'</button>';
   html+='<input type="file" id="laborEffInput" accept=".pdf" style="display:none;" onchange="handleLaborEffectivenessUpload(this)">';
   html+='</div></div>';
 
@@ -15493,7 +15515,7 @@ function buildLaborEffectivenessHTML(days,rooms,wk){
     html+='<div style="text-align:right;font-weight:700;color:'+pillColor+';">'+(variance!==null?(variance>=0?'+':'')+variance.toFixed(2):'&#8212;')+'</div>';
     html+='<div style="text-align:right;font-weight:700;color:'+pillColor+';">'+(pct!==null?(pct>=0?'+':'')+pct+'%':'&#8212;')+'</div>';
     html+='<div style="text-align:right;color:'+(ot>0?'var(--yellow)':'var(--text3)')+';">'+(ot>0?ot.toFixed(2):'&#8212;')+'</div>';
-    html+='<div><textarea class="wleNoteTextarea" placeholder="+ Note" oninput="_wleAutoGrow(this)" onblur="saveWLENoteInline(\''+weekKey+'\',\''+p.key+'\',this.value)" style="width:100%;min-height:32px;max-height:200px;padding:3px 5px;font-size:9px;font-family:inherit;line-height:1.3;color:var(--text1);border:1px solid '+(hasNote?'#E0C989':'var(--border)')+';border-radius:5px;resize:none;overflow-y:auto;box-sizing:border-box;background:'+(hasNote?'rgba(255,255,255,.7)':'var(--sur)')+';">'+escHtml(note)+'</textarea></div>';
+    html+='<div><textarea class="wleNoteTextarea" placeholder="+ Note" oninput="_wleAutoGrow(this)" onblur="saveWLENoteInline(\''+weekKey+'\',\''+p.key+'\',this.value)" style="width:100%;min-height:32px;max-height:200px;padding:3px 5px;font-size:9px;font-family:inherit;line-height:1.3;color:var(--text1);border:1px solid '+(hasNote?'#E0C989':'var(--border)')+';border-radius:5px;resize:none;overflow-y:auto;box-sizing:border-box;background:'+(hasNote?'var(--yellow-bg)':'var(--sur)')+';">'+escHtml(note)+'</textarea></div>';
     if(hasUpload){
       html+='<div style="text-align:right;color:var(--gd);">'+(repRow?repRow.scheduled.toFixed(2):'&#8212;')+'</div>';
       html+='<div style="text-align:right;color:var(--gd);">'+(repRow?repRow.projected.toFixed(2):'&#8212;')+'</div>';
@@ -15710,7 +15732,7 @@ function buildWeeklyPaceHTML(days,rooms,wk){
           if(raDep!==null&&raDnd!==null){
             var raStayovers=Math.max(0,(getRoomsForDay(ds)||0)-raDep);
             var raPct=raStayovers>0?((raDnd/raStayovers)*100).toFixed(1):'0.0';
-            html+='<div style="margin-top:6px;padding:4px 6px;background:'+(hasNote?'rgba(255,255,255,.6)':'var(--surface)')+';border:1px solid '+(hasNote?'#E0C989':'var(--border)')+';border-radius:5px;">'
+            html+='<div style="margin-top:6px;padding:4px 6px;background:'+(hasNote?'var(--yellow-bg)':'var(--surface)')+';border:1px solid '+(hasNote?'#E0C989':'var(--border)')+';border-radius:5px;">'
               +'<div style="font-size:8.5px;font-weight:700;color:var(--gd);text-align:center;">'+raDnd+' DND &middot; '+raPct+'% of '+raStayovers+' stayovers</div>'
               +'</div>';
           }
