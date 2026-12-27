@@ -252,7 +252,7 @@ module.exports = {
       { id: 'rc3', task_id: 'other-task', author_id: 'uid-1', body: 'Unrelated', created_at: '2026-12-24T11:00:00Z' },
     ];
     const commentedHtml = win.tkRowHtml({ id: 'commented-task', title: 'Has comments', assignee_id: null, due_date: null, priority: 'normal', created_by: 'uid-1', created_at: '2026-12-20T10:00:00Z', completed_by: null, completed_at: null }, null);
-    t.assert(/tk-pill-comments[^>]*>&#128172; 2</.test(commentedHtml), 'a task with 2 comments (only ITS OWN, not another task\'s) shows a 2-comment signal right on the list row');
+    t.assert(/tk-pill-comments[^>]*>\s*<svg class="icon-inline"><use href="#i-message"\/><\/svg>\s*2</.test(commentedHtml), 'a task with 2 comments (only ITS OWN, not another task\'s) shows a 2-comment signal right on the list row');
     const noCommentsHtml = win.tkRowHtml({ id: 'no-comments-task', title: 'No comments', assignee_id: null, due_date: null, priority: 'normal', created_by: 'uid-1', created_at: '2026-12-20T10:00:00Z', completed_by: null, completed_at: null }, null);
     t.assert(noCommentsHtml.indexOf('tk-pill-comments') === -1, 'a task with no comments shows no comment signal at all — not a "0" badge cluttering every row');
   }

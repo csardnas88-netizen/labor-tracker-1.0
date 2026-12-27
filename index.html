@@ -6,16 +6,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Labor"/>
-<meta name="app-version" content="7.168.0"/>
+<meta name="app-version" content="7.169.0"/>
 <meta name="theme-color" content="#1B2230"/>
 <title>Labor</title>
 <link rel="manifest" href="./manifest.json"/>
 <link rel="apple-touch-icon" href="./icon-180.png"/>
 <link rel="icon" type="image/png" href="./icon-192.png"/>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Tasks section only (#tasks-app) — rest of the app stays on its own navy/gold/cream look -->
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <!-- The Schedule's own "Export Excel" (schedExportExcel) generates a
@@ -1178,17 +1174,17 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
 /* ══ TASKS (#tasks-app) ══════════════════════════════════
    Scoped on purpose — the rest of the app stays navy/gold/cream.
    Palette/type match ModernDesktop.dc.html / ModernPhone.dc.html. */
-#tasks-app{font-family:Figtree,system-ui,sans-serif;color:#1B2028;background:#FFFFFF;border-radius:16px;padding:20px 22px;margin-top:4px;}
+#tasks-app{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#1B2028;background:#FFFFFF;border-radius:16px;padding:20px 22px;margin-top:4px;}
 #tasks-app *{box-sizing:border-box;}
-#tasks-app button,#tasks-app input,#tasks-app select{font-family:Figtree,system-ui,sans-serif;}
+#tasks-app button,#tasks-app input,#tasks-app select{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
 #tasks-app .tk-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;}
 #tasks-app .tk-tabs{display:flex;gap:22px;}
 #tasks-app .tk-tab{height:40px;padding:0;border:0;border-bottom:3px solid transparent;background:transparent;font-size:15px;font-weight:600;color:#5F6673;cursor:pointer;}
-#tasks-app .tk-tab.active{color:#1B2028;border-bottom-color:#0B6E5A;}
+#tasks-app .tk-tab.active{color:#1B2028;border-bottom-color:#466B20;}
 #tasks-app .tk-add-row{display:flex;align-items:center;gap:12px;height:52px;border-bottom:1px solid #C9D1D1;margin-bottom:4px;}
 #tasks-app .tk-add-row input{flex:1;min-width:0;height:44px;border:0;background:transparent;font-size:16px;color:#1B2028;outline:none;}
 #tasks-app .tk-add-row input::placeholder{color:#5F6673;}
-#tasks-app .tk-add-btn{height:36px;padding:0 16px;border:0;border-radius:18px;background:#0B6E5A;color:#fff;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;}
+#tasks-app .tk-add-btn{height:36px;padding:0 16px;border:0;border-radius:18px;background:#5C8A2E;color:#fff;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;}
 #tasks-app .tk-add-btn:disabled{opacity:.4;cursor:default;}
 #tasks-app .tk-layout{display:flex;gap:28px;align-items:flex-start;}
 #tasks-app .tk-list-col{flex:2 1 420px;min-width:0;}
@@ -1197,13 +1193,13 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
 #tasks-app .tk-row-block{border-bottom:1px solid #E8ECEC;}
 #tasks-app .tk-row{display:flex;align-items:flex-start;gap:4px;padding:10px 4px;cursor:pointer;border-radius:8px;}
 #tasks-app .tk-row:hover{background:#F6F8F8;}
-#tasks-app .tk-row.sel{background:#EFF5F3;}
+#tasks-app .tk-row.sel{background:#EDF3E2;}
 #tasks-app .tk-check{flex-shrink:0;width:40px;height:44px;margin-left:-9px;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;}
 #tasks-app .tk-row-body{flex:1;min-width:0;padding-top:2px;}
 #tasks-app .tk-row-title{font-size:16px;font-weight:500;line-height:1.35;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;}
 #tasks-app .tk-row-meta{font-size:14px;color:#5F6673;margin-top:3px;}
 #tasks-app .tk-pill-high{padding:2px 8px;border-radius:10px;background:#FDEBE3;color:#A1350F;font-size:13px;font-weight:600;}
-#tasks-app .tk-pill-steps{padding:2px 8px;border-radius:10px;background:#EFF5F3;color:#0B6E5A;font-size:13px;font-weight:600;}
+#tasks-app .tk-pill-steps{padding:2px 8px;border-radius:10px;background:#EDF3E2;color:#466B20;font-size:13px;font-weight:600;}
 #tasks-app .tk-pill-comments{padding:2px 8px;border-radius:10px;background:#EAF1FB;color:#1B4F8C;font-size:13px;font-weight:600;white-space:nowrap;}
 #tasks-app .tk-row-steps{padding:0 4px 10px 40px;display:flex;flex-direction:column;gap:5px;}
 #tasks-app .tk-row-step{display:flex;align-items:center;gap:8px;}
@@ -1215,18 +1211,18 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
 #tasks-app .tk-empty{padding:40px 4px;font-size:16px;color:#5F6673;text-align:center;}
 #tasks-app .tk-error{padding:14px 4px;font-size:14px;color:#A1350F;}
 #tasks-app .tk-offline{padding:10px 4px;font-size:13px;color:#5F6673;display:flex;align-items:center;gap:6px;}
-#tasks-app .tk-detail-title{font-size:24px;font-weight:700;letter-spacing:-.015em;margin:0 0 16px;line-height:1.3;width:100%;border:0;background:transparent;color:#1B2028;padding:4px 6px;margin-left:-6px;border-radius:8px;font-family:Figtree,system-ui,sans-serif;}
+#tasks-app .tk-detail-title{font-size:24px;font-weight:700;letter-spacing:-.015em;margin:0 0 16px;line-height:1.3;width:100%;border:0;background:transparent;color:#1B2028;padding:4px 6px;margin-left:-6px;border-radius:8px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
 #tasks-app .tk-detail-title:hover{background:#F6F8F8;}
 #tasks-app .tk-detail-title:focus{outline:none;background:#F5F7F7;box-shadow:0 0 0 2px rgba(11,110,90,.25);}
 #tasks-app .tk-back{display:none;height:44px;padding:0 8px 0 4px;margin-bottom:4px;border:0;background:transparent;color:#1B2028;font-size:16px;font-weight:600;align-items:center;gap:8px;cursor:pointer;}
 #tasks-app .tk-complete-btn{height:44px;padding:0 18px 0 14px;border:1px solid #8A939E;border-radius:22px;background:#fff;color:#1B2028;font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:8px;cursor:pointer;margin-bottom:18px;}
-#tasks-app .tk-complete-btn.done{background:#0B6E5A;border-color:#0B6E5A;color:#fff;}
+#tasks-app .tk-complete-btn.done{background:#5C8A2E;border-color:#5C8A2E;color:#fff;}
 #tasks-app .tk-complete-btn:disabled{opacity:.6;cursor:default;}
 #tasks-app .tk-fields{display:grid;grid-template-columns:90px minmax(0,1fr);gap:6px 12px;align-items:center;font-size:15px;margin-bottom:18px;}
 #tasks-app .tk-fields label{color:#5F6673;}
 #tasks-app .tk-fields select{height:40px;padding:0 4px;border:0;border-radius:8px;background:#F5F7F7;color:#1B2028;font-size:15px;font-weight:500;width:100%;}
 #tasks-app .tk-due-wrap{position:relative;}
-#tasks-app .tk-due-btn{height:40px;width:100%;padding:0 10px;border:0;border-radius:8px;background:#F5F7F7;color:#1B2028;font-size:15px;font-weight:500;text-align:left;cursor:pointer;font-family:Figtree,system-ui,sans-serif;}
+#tasks-app .tk-due-btn{height:40px;width:100%;padding:0 10px;border:0;border-radius:8px;background:#F5F7F7;color:#1B2028;font-size:15px;font-weight:500;text-align:left;cursor:pointer;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
 #tasks-app .tk-due-cal{position:absolute;top:44px;left:0;z-index:30;width:246px;background:#fff;border:1px solid #E1E6E6;border-radius:14px;box-shadow:0 10px 28px rgba(27,32,40,.2);padding:12px;}
 #tasks-app .tk-due-cal-head{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:700;color:#1B2028;margin-bottom:8px;}
 #tasks-app .tk-due-cal-nav{border:0;background:transparent;font-size:17px;line-height:1;color:#5F6673;cursor:pointer;padding:3px 9px;border-radius:6px;}
@@ -1234,17 +1230,17 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
 #tasks-app .tk-due-cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);font-size:10.5px;font-weight:700;color:#8A939E;text-align:center;margin-bottom:4px;}
 #tasks-app .tk-due-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;}
 #tasks-app .tk-due-cal-day,#tasks-app .tk-due-cal-blank{height:28px;}
-#tasks-app .tk-due-cal-day{border:0;background:transparent;border-radius:50%;font-size:13px;color:#1B2028;cursor:pointer;font-family:Figtree,system-ui,sans-serif;}
+#tasks-app .tk-due-cal-day{border:0;background:transparent;border-radius:50%;font-size:13px;color:#1B2028;cursor:pointer;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
 #tasks-app .tk-due-cal-day:hover{background:#F5F7F7;}
-#tasks-app .tk-due-cal-day.today{font-weight:700;color:#0B6E5A;}
-#tasks-app .tk-due-cal-day.sel{background:#0B6E5A;color:#fff;}
+#tasks-app .tk-due-cal-day.today{font-weight:700;color:#466B20;}
+#tasks-app .tk-due-cal-day.sel{background:#5C8A2E;color:#fff;}
 #tasks-app .tk-due-cal-foot{display:flex;justify-content:space-between;margin-top:10px;padding-top:8px;border-top:1px solid #E8ECEC;}
-#tasks-app .tk-due-cal-link{border:0;background:transparent;color:#0B6E5A;font-size:13px;font-weight:600;cursor:pointer;padding:4px 2px;font-family:Figtree,system-ui,sans-serif;}
+#tasks-app .tk-due-cal-link{border:0;background:transparent;color:#466B20;font-size:13px;font-weight:600;cursor:pointer;padding:4px 2px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
 #tasks-app .tk-timebox{background:#F5F7F7;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.4;margin-bottom:18px;}
 #tasks-app .tk-timebox-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;}
 #tasks-app .tk-timebox-val{font-size:22px;font-weight:700;letter-spacing:-.01em;}
 #tasks-app .tk-nodetail{color:#5F6673;font-size:15px;padding:30px 4px;}
-#tasks-app .tk-detail-desc{width:100%;min-height:60px;border:0;background:#F5F7F7;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.45;color:#1B2028;font-family:Figtree,system-ui,sans-serif;resize:vertical;margin-bottom:18px;}
+#tasks-app .tk-detail-desc{width:100%;min-height:60px;border:0;background:#F5F7F7;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.45;color:#1B2028;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;resize:vertical;margin-bottom:18px;}
 #tasks-app .tk-detail-desc::placeholder{color:#8A939E;}
 #tasks-app .tk-section{margin-top:22px;}
 #tasks-app .tk-section-head{display:flex;align-items:baseline;gap:8px;font-size:13px;font-weight:700;color:#5F6673;text-transform:uppercase;letter-spacing:.4px;margin-bottom:10px;}
@@ -1253,7 +1249,7 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
 #tasks-app .tk-step-row{display:flex;align-items:center;gap:10px;padding:6px 2px;}
 #tasks-app .tk-step-check{border:0;background:transparent;padding:0;cursor:pointer;flex-shrink:0;}
 #tasks-app .tk-step-check-dot{width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:#fff;border:1.6px solid #6B7480;color:transparent;}
-#tasks-app .tk-step-check-dot.done{background:#0B6E5A;border-color:#0B6E5A;color:#fff;}
+#tasks-app .tk-step-check-dot.done{background:#5C8A2E;border-color:#5C8A2E;color:#fff;}
 #tasks-app .tk-step-title{font-size:14px;color:#1B2028;}
 #tasks-app .tk-step-title.done{color:#8A939E;text-decoration:line-through;}
 #tasks-app .tk-step-add-row{display:flex;gap:10px;align-items:center;height:38px;margin-top:4px;}
@@ -1267,7 +1263,7 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
 #tasks-app .tk-comment-text{font-size:14px;color:#1B2028;line-height:1.45;white-space:pre-wrap;}
 #tasks-app .tk-empty-sm{font-size:13px;color:#8A939E;padding:2px 0 14px;}
 #tasks-app .tk-comment-add-row{display:flex;flex-direction:column;gap:8px;align-items:flex-end;}
-#tasks-app .tk-comment-add-row textarea{width:100%;min-height:52px;border:0;background:#F5F7F7;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.4;color:#1B2028;font-family:Figtree,system-ui,sans-serif;resize:vertical;}
+#tasks-app .tk-comment-add-row textarea{width:100%;min-height:52px;border:0;background:#F5F7F7;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.4;color:#1B2028;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;resize:vertical;}
 #tasks-app .tk-comment-add-row textarea::placeholder{color:#8A939E;}
 #tasks-app .tk-avatar{border-radius:50%;display:inline-flex;align-items:center;justify-content:center;padding:3px;box-sizing:border-box;flex-shrink:0;cursor:default;box-shadow:0 2px 4px rgba(27,32,40,.16),0 1px 2px rgba(27,32,40,.1);transition:transform .15s ease,box-shadow .15s ease;}
 #tasks-app .tk-avatar:hover{transform:translateY(-1px) scale(1.05);box-shadow:0 4px 8px rgba(27,32,40,.2),0 1px 2px rgba(27,32,40,.12);}
@@ -1281,12 +1277,12 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
 #tasks-app .tk-avatar-picker-label{font-size:10.5px;font-weight:700;color:#5F6673;text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px;}
 #tasks-app .tk-avatar-picker-emoji-grid{display:grid;grid-template-columns:repeat(8,24px);gap:6px;margin-bottom:14px;}
 #tasks-app .tk-emoji-opt{width:24px;height:24px;padding:0;border-radius:7px;border:1.5px solid transparent;background:#F5F7F7;font-size:14px;display:flex;align-items:center;justify-content:center;cursor:pointer;}
-#tasks-app .tk-emoji-opt.sel{border-color:#0B6E5A;background:#EFF5F3;}
+#tasks-app .tk-emoji-opt.sel{border-color:#466B20;background:#EDF3E2;}
 #tasks-app .tk-avatar-picker-color-grid{display:flex;gap:9px;}
 #tasks-app .tk-color-opt{width:24px;height:24px;padding:0;border-radius:50%;border:2px solid transparent;cursor:pointer;}
 #tasks-app .tk-color-opt.sel{border-color:#1B2028;}
 #tasks-app .tk-save-err{font-size:12px;color:#A1350F;margin-top:-10px;margin-bottom:12px;}
-#tasks-app .tk-delete-btn{display:block;margin:28px 0 0;border:0;background:transparent;color:#A1350F;font-size:13px;font-weight:600;cursor:pointer;padding:6px 2px;font-family:Figtree,system-ui,sans-serif;}
+#tasks-app .tk-delete-btn{display:block;margin:28px 0 0;border:0;background:transparent;color:#A1350F;font-size:13px;font-weight:600;cursor:pointer;padding:6px 2px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
 #tasks-app .tk-delete-btn:hover{text-decoration:underline;}
 @media (max-width:760px){
   #tasks-app .tk-layout{display:block;}
@@ -5156,6 +5152,10 @@ function playConfettiSound(){
    can see, in plain language, what changed.
    ══════════════════════════════════════════════════════ */
 var CHANGELOG=[
+  {
+    v:'7.169.0', date:'2026-12-27',
+    features:['Visual refresh, step 9 (last one): Tasks catches up with the rest of the redesign. Its own accent — a teal that predated the light/dark work entirely — is now the same olive-green as everywhere else, instead of being the one corner of the app with a second, unrelated accent color. The last leftover emoji (the comment-count signal on a task row) moved onto the shared line-icon sprite. And Tasks no longer loads its own Figtree font from Google Fonts — it now renders in the same system font as the rest of the app (a small, intentional typeface change), which also drops the one remaining external font dependency in the whole app.']
+  },
   {
     v:'7.168.0', date:'2026-12-27',
     features:['Visual refresh, step 8 (THE FLIP): the whole app moves from dark to light — warm-neutral page background, white cards, dark text, and the olive-green accent the sidebar already previewed. Deliberately dark surfaces (the navy hero cards, the PIN/sign-in screen, the Dashboard birthday banner, printed PDF/Daily Lineup reports) stay exactly as dark as before — they were never tied to the overall theme. Shadows got real softening to match (a near-black shadow that worked on near-black now reads as a harsh smudge on white). The red/green/yellow/purple/indigo status colors were re-tuned, not just inverted, so badge text stays readable on their new pale backgrounds.'],
@@ -22085,7 +22085,7 @@ function tkRowHtml(t,sel){
   html+='<div class="tk-row'+(isSel?' sel':'')+'">'
     +'<button class="tk-check" onclick="event.stopPropagation();tkToggleComplete(\''+t.id+'\')" aria-label="'+(t.completed_at?'Reopen':'Mark complete')+': '+escHtml(t.title)+'">'
     +'<span style="width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;'
-    +(t.completed_at?'background:#0B6E5A;color:#fff;':'background:#fff;border:1.6px solid #6B7480;color:transparent;')+'"><svg class="icon-inline"><use href="#i-check"/></svg></span>'
+    +(t.completed_at?'background:#5C8A2E;color:#fff;':'background:#fff;border:1.6px solid #6B7480;color:transparent;')+'"><svg class="icon-inline"><use href="#i-check"/></svg></span>'
     +'</button>'
     +'<div class="tk-row-body" onclick="tkSelect(\''+t.id+'\')">'
     +'<div class="tk-row-title"><span>'+escHtml(t.title)+'</span>'
@@ -22095,7 +22095,7 @@ function tkRowHtml(t,sel){
        touched this" from the list alone, when she'd actually left
        comments explaining why it wasn't done — nothing on the row
        hinted there was anything to read without opening it. */
-    +(commentCount?'<span class="tk-pill-comments" title="'+commentCount+' comment'+(commentCount===1?'':'s')+'">&#128172; '+commentCount+'</span>':'')
+    +(commentCount?'<span class="tk-pill-comments" title="'+commentCount+' comment'+(commentCount===1?'':'s')+'"><svg class="icon-inline"><use href="#i-message"/></svg> '+commentCount+'</span>':'')
     +'</div>'
     +'<div class="tk-row-meta">'+metaHtml+'</div>'
     +'</div>'
