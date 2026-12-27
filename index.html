@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Labor"/>
-<meta name="app-version" content="7.171.0"/>
+<meta name="app-version" content="7.171.1"/>
 <meta name="theme-color" content="#1B2230"/>
 <title>Labor</title>
 <link rel="manifest" href="./manifest.json"/>
@@ -1257,6 +1257,7 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
 #tasks-app .tk-delete-btn{display:inline-block;margin:6px 0 0 40px;border:0;background:transparent;color:#A1350F;font-size:12.5px;font-weight:600;cursor:pointer;padding:4px 2px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
 #tasks-app .tk-delete-btn:hover{text-decoration:underline;}
 #tasks-app .tk-empty{padding:40px 4px;font-size:16px;color:#5F6673;text-align:center;}
+#tasks-app .tk-empty-reset{border:0;background:transparent;color:#466B20;font-size:16px;font-weight:700;cursor:pointer;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;text-decoration:underline;}
 #tasks-app .tk-error{padding:14px 4px;font-size:14px;color:#A1350F;}
 #tasks-app .tk-offline{padding:10px 4px;font-size:13px;color:#5F6673;display:flex;align-items:center;gap:6px;}
 #tasks-app .tk-avatar{border-radius:50%;display:inline-flex;align-items:center;justify-content:center;padding:3px;box-sizing:border-box;flex-shrink:0;cursor:default;box-shadow:0 2px 4px rgba(27,32,40,.16),0 1px 2px rgba(27,32,40,.1);transition:transform .15s ease,box-shadow .15s ease;}
@@ -5130,6 +5131,10 @@ function playConfettiSound(){
    can see, in plain language, what changed.
    ══════════════════════════════════════════════════════ */
 var CHANGELOG=[
+  {
+    v:'7.171.1', date:'2026-12-27',
+    fixes:['Carlos\'s real report: with "Needs attention" as the default chip, a day where nothing happens to be overdue or due today showed a completely empty Tasks list — indistinguishable from having no tasks at all, when he actually had several real open ones. The empty state now says how many open tasks are hidden and offers a one-click "Show all open tasks" instead of a bare "Nothing here yet."']
+  },
   {
     v:'7.171.0', date:'2026-12-27',
     features:['Tasks, reworked: the old All/My tasks/Completed list-plus-detail-panel view is now a single row — nothing to open. Complete, reassign, re-prioritize, change the due date, check off subtasks, comment, or delete, all inline. Subtasks and comments are always visible on the row, not hidden behind a click. A new Active/Completed/All status switch plus a This week/This month/Last month/All time filter lets you actually browse history ("what got finished in November?"), with completed tasks grouped by month. The default view opens already filtered to a "Needs attention" chip (overdue + due today) and sorted soonest-due-first, instead of a flat unsorted list. Completing a subtask now always credits whoever is actually signed in — not a name typed in by hand — and shows their avatar right on the step, so it\'s easy to see when someone picks up a subtask on a task assigned to someone else.']
@@ -22100,6 +22105,7 @@ function tkMount(){ tkLoadAll(); }
 function tkSetStatus(s){ TK_STATE.status=s; tkRender(); }
 function tkSetChip(c){ TK_STATE.chip=c; tkRender(); }
 function tkSetPeriod(p){ TK_STATE.period=p; tkRender(); }
+function tkResetFilters(){ TK_STATE.chip='all'; TK_STATE.period='all'; tkRender(); }
 /* Search filters the already-rendered rows directly (show/hide by
    data-title) rather than going through tkRender() — a full rebuild on
    every keystroke would steal focus out of the search box itself. */
@@ -22318,7 +22324,21 @@ function tkBuildHtml(){
   html+='<div class="tk-add-row"><input id="tkDraftInput" placeholder="Add a task and press Enter" onkeydown="tkDraftKey(event)">'
     +'<button class="tk-add-btn" onclick="tkAddTask()">Add</button></div>';
 
-  if(!list.length){ html+='<div class="tk-empty">Nothing here yet.</div>'; }
+  if(!list.length){
+    /* Carlos's real report, 2026-12-27: "Needs attention" + This month can
+       legitimately match zero tasks on a day nothing happens to be
+       overdue or due today, even with real open tasks sitting right
+       there — "Nothing here yet" read exactly like his tasks had been
+       lost. Tell him how many are hidden and give a one-click way out,
+       instead of a bare empty state indistinguishable from "you have
+       none at all". */
+    if(base.length){
+      html+='<div class="tk-empty">Nothing matches this filter right now — you still have '+base.length+' open task'+(base.length===1?'':'s')+'. '
+        +'<button type="button" class="tk-empty-reset" onclick="tkResetFilters()">Show all open tasks</button></div>';
+    }else{
+      html+='<div class="tk-empty">Nothing here yet.</div>';
+    }
+  }
   else{
     var lastMonthKey=null;
     list.forEach(function(t){
