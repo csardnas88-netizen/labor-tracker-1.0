@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Labor"/>
-<meta name="app-version" content="7.169.0"/>
+<meta name="app-version" content="7.171.0"/>
 <meta name="theme-color" content="#1B2230"/>
 <title>Labor</title>
 <link rel="manifest" href="./manifest.json"/>
@@ -1177,97 +1177,15 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
 #tasks-app{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#1B2028;background:#FFFFFF;border-radius:16px;padding:20px 22px;margin-top:4px;}
 #tasks-app *{box-sizing:border-box;}
 #tasks-app button,#tasks-app input,#tasks-app select{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
-#tasks-app .tk-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;}
-#tasks-app .tk-tabs{display:flex;gap:22px;}
-#tasks-app .tk-tab{height:40px;padding:0;border:0;border-bottom:3px solid transparent;background:transparent;font-size:15px;font-weight:600;color:#5F6673;cursor:pointer;}
-#tasks-app .tk-tab.active{color:#1B2028;border-bottom-color:#466B20;}
-#tasks-app .tk-add-row{display:flex;align-items:center;gap:12px;height:52px;border-bottom:1px solid #C9D1D1;margin-bottom:4px;}
-#tasks-app .tk-add-row input{flex:1;min-width:0;height:44px;border:0;background:transparent;font-size:16px;color:#1B2028;outline:none;}
-#tasks-app .tk-add-row input::placeholder{color:#5F6673;}
-#tasks-app .tk-add-btn{height:36px;padding:0 16px;border:0;border-radius:18px;background:#5C8A2E;color:#fff;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;}
-#tasks-app .tk-add-btn:disabled{opacity:.4;cursor:default;}
-#tasks-app .tk-layout{display:flex;gap:28px;align-items:flex-start;}
-#tasks-app .tk-list-col{flex:2 1 420px;min-width:0;}
-#tasks-app .tk-detail-col{flex:1 1 340px;min-width:280px;max-width:420px;border-left:1px solid #E1E6E6;padding-left:24px;}
-#tasks-app .tk-summary{font-size:15px;color:#5F6673;margin:4px 0 14px;}
-#tasks-app .tk-row-block{border-bottom:1px solid #E8ECEC;}
-#tasks-app .tk-row{display:flex;align-items:flex-start;gap:4px;padding:10px 4px;cursor:pointer;border-radius:8px;}
-#tasks-app .tk-row:hover{background:#F6F8F8;}
-#tasks-app .tk-row.sel{background:#EDF3E2;}
-#tasks-app .tk-check{flex-shrink:0;width:40px;height:44px;margin-left:-9px;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;}
-#tasks-app .tk-row-body{flex:1;min-width:0;padding-top:2px;}
-#tasks-app .tk-row-title{font-size:16px;font-weight:500;line-height:1.35;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;}
-#tasks-app .tk-row-meta{font-size:14px;color:#5F6673;margin-top:3px;}
-#tasks-app .tk-pill-high{padding:2px 8px;border-radius:10px;background:#FDEBE3;color:#A1350F;font-size:13px;font-weight:600;}
-#tasks-app .tk-pill-steps{padding:2px 8px;border-radius:10px;background:#EDF3E2;color:#466B20;font-size:13px;font-weight:600;}
-#tasks-app .tk-pill-comments{padding:2px 8px;border-radius:10px;background:#EAF1FB;color:#1B4F8C;font-size:13px;font-weight:600;white-space:nowrap;}
-#tasks-app .tk-row-steps{padding:0 4px 10px 40px;display:flex;flex-direction:column;gap:5px;}
-#tasks-app .tk-row-step{display:flex;align-items:center;gap:8px;}
-#tasks-app .tk-row-step-check{border:0;background:transparent;padding:0;cursor:pointer;flex-shrink:0;}
-#tasks-app .tk-row-step-title{font-size:13.5px;color:#5F6673;flex:1;min-width:0;}
-#tasks-app .tk-row-step-title.done{color:#8A939E;text-decoration:line-through;}
-#tasks-app .tk-row-step-avatar{flex-shrink:0;}
-#tasks-app .tk-due-today{color:#A1350F;font-weight:600;}
-#tasks-app .tk-empty{padding:40px 4px;font-size:16px;color:#5F6673;text-align:center;}
-#tasks-app .tk-error{padding:14px 4px;font-size:14px;color:#A1350F;}
-#tasks-app .tk-offline{padding:10px 4px;font-size:13px;color:#5F6673;display:flex;align-items:center;gap:6px;}
-#tasks-app .tk-detail-title{font-size:24px;font-weight:700;letter-spacing:-.015em;margin:0 0 16px;line-height:1.3;width:100%;border:0;background:transparent;color:#1B2028;padding:4px 6px;margin-left:-6px;border-radius:8px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
-#tasks-app .tk-detail-title:hover{background:#F6F8F8;}
-#tasks-app .tk-detail-title:focus{outline:none;background:#F5F7F7;box-shadow:0 0 0 2px rgba(11,110,90,.25);}
-#tasks-app .tk-back{display:none;height:44px;padding:0 8px 0 4px;margin-bottom:4px;border:0;background:transparent;color:#1B2028;font-size:16px;font-weight:600;align-items:center;gap:8px;cursor:pointer;}
-#tasks-app .tk-complete-btn{height:44px;padding:0 18px 0 14px;border:1px solid #8A939E;border-radius:22px;background:#fff;color:#1B2028;font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:8px;cursor:pointer;margin-bottom:18px;}
-#tasks-app .tk-complete-btn.done{background:#5C8A2E;border-color:#5C8A2E;color:#fff;}
-#tasks-app .tk-complete-btn:disabled{opacity:.6;cursor:default;}
-#tasks-app .tk-fields{display:grid;grid-template-columns:90px minmax(0,1fr);gap:6px 12px;align-items:center;font-size:15px;margin-bottom:18px;}
-#tasks-app .tk-fields label{color:#5F6673;}
-#tasks-app .tk-fields select{height:40px;padding:0 4px;border:0;border-radius:8px;background:#F5F7F7;color:#1B2028;font-size:15px;font-weight:500;width:100%;}
-#tasks-app .tk-due-wrap{position:relative;}
-#tasks-app .tk-due-btn{height:40px;width:100%;padding:0 10px;border:0;border-radius:8px;background:#F5F7F7;color:#1B2028;font-size:15px;font-weight:500;text-align:left;cursor:pointer;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
-#tasks-app .tk-due-cal{position:absolute;top:44px;left:0;z-index:30;width:246px;background:#fff;border:1px solid #E1E6E6;border-radius:14px;box-shadow:0 10px 28px rgba(27,32,40,.2);padding:12px;}
-#tasks-app .tk-due-cal-head{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:700;color:#1B2028;margin-bottom:8px;}
-#tasks-app .tk-due-cal-nav{border:0;background:transparent;font-size:17px;line-height:1;color:#5F6673;cursor:pointer;padding:3px 9px;border-radius:6px;}
-#tasks-app .tk-due-cal-nav:hover{background:#F5F7F7;}
-#tasks-app .tk-due-cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);font-size:10.5px;font-weight:700;color:#8A939E;text-align:center;margin-bottom:4px;}
-#tasks-app .tk-due-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;}
-#tasks-app .tk-due-cal-day,#tasks-app .tk-due-cal-blank{height:28px;}
-#tasks-app .tk-due-cal-day{border:0;background:transparent;border-radius:50%;font-size:13px;color:#1B2028;cursor:pointer;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
-#tasks-app .tk-due-cal-day:hover{background:#F5F7F7;}
-#tasks-app .tk-due-cal-day.today{font-weight:700;color:#466B20;}
-#tasks-app .tk-due-cal-day.sel{background:#5C8A2E;color:#fff;}
-#tasks-app .tk-due-cal-foot{display:flex;justify-content:space-between;margin-top:10px;padding-top:8px;border-top:1px solid #E8ECEC;}
-#tasks-app .tk-due-cal-link{border:0;background:transparent;color:#466B20;font-size:13px;font-weight:600;cursor:pointer;padding:4px 2px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
-#tasks-app .tk-timebox{background:#F5F7F7;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.4;margin-bottom:18px;}
-#tasks-app .tk-timebox-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;}
-#tasks-app .tk-timebox-val{font-size:22px;font-weight:700;letter-spacing:-.01em;}
-#tasks-app .tk-nodetail{color:#5F6673;font-size:15px;padding:30px 4px;}
-#tasks-app .tk-detail-desc{width:100%;min-height:60px;border:0;background:#F5F7F7;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.45;color:#1B2028;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;resize:vertical;margin-bottom:18px;}
-#tasks-app .tk-detail-desc::placeholder{color:#8A939E;}
-#tasks-app .tk-section{margin-top:22px;}
-#tasks-app .tk-section-head{display:flex;align-items:baseline;gap:8px;font-size:13px;font-weight:700;color:#5F6673;text-transform:uppercase;letter-spacing:.4px;margin-bottom:10px;}
-#tasks-app .tk-section-count{font-size:12px;font-weight:600;color:#8A939E;text-transform:none;letter-spacing:0;}
-#tasks-app .tk-steps-list{display:flex;flex-direction:column;}
-#tasks-app .tk-step-row{display:flex;align-items:center;gap:10px;padding:6px 2px;}
-#tasks-app .tk-step-check{border:0;background:transparent;padding:0;cursor:pointer;flex-shrink:0;}
-#tasks-app .tk-step-check-dot{width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:#fff;border:1.6px solid #6B7480;color:transparent;}
-#tasks-app .tk-step-check-dot.done{background:#5C8A2E;border-color:#5C8A2E;color:#fff;}
-#tasks-app .tk-step-title{font-size:14px;color:#1B2028;}
-#tasks-app .tk-step-title.done{color:#8A939E;text-decoration:line-through;}
-#tasks-app .tk-step-add-row{display:flex;gap:10px;align-items:center;height:38px;margin-top:4px;}
-#tasks-app .tk-step-add-row input{flex:1;min-width:0;height:34px;border:0;border-bottom:1px solid #E1E6E6;background:transparent;font-size:14px;color:#1B2028;outline:none;}
-#tasks-app .tk-step-add-row input::placeholder{color:#8A939E;}
-#tasks-app .tk-comments-list{display:flex;flex-direction:column;gap:14px;margin-bottom:14px;}
-#tasks-app .tk-comment-row{display:flex;gap:10px;align-items:flex-start;}
-#tasks-app .tk-comment-body{flex:1;min-width:0;}
-#tasks-app .tk-comment-meta{font-size:12px;color:#8A939E;margin-bottom:2px;}
-#tasks-app .tk-comment-meta strong{color:#1B2028;font-weight:600;}
-#tasks-app .tk-comment-text{font-size:14px;color:#1B2028;line-height:1.45;white-space:pre-wrap;}
-#tasks-app .tk-empty-sm{font-size:13px;color:#8A939E;padding:2px 0 14px;}
-#tasks-app .tk-comment-add-row{display:flex;flex-direction:column;gap:8px;align-items:flex-end;}
-#tasks-app .tk-comment-add-row textarea{width:100%;min-height:52px;border:0;background:#F5F7F7;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.4;color:#1B2028;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;resize:vertical;}
-#tasks-app .tk-comment-add-row textarea::placeholder{color:#8A939E;}
-#tasks-app .tk-avatar{border-radius:50%;display:inline-flex;align-items:center;justify-content:center;padding:3px;box-sizing:border-box;flex-shrink:0;cursor:default;box-shadow:0 2px 4px rgba(27,32,40,.16),0 1px 2px rgba(27,32,40,.1);transition:transform .15s ease,box-shadow .15s ease;}
-#tasks-app .tk-avatar:hover{transform:translateY(-1px) scale(1.05);box-shadow:0 4px 8px rgba(27,32,40,.2),0 1px 2px rgba(27,32,40,.12);}
-#tasks-app .tk-avatar-inner{width:100%;height:100%;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;box-shadow:inset 0 -2px 4px rgba(0,0,0,.18),inset 0 1px 1px rgba(255,255,255,.2);}
+#tasks-app .tk-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px;}
+#tasks-app .tk-search{flex:1;min-width:160px;display:flex;align-items:center;gap:8px;background:#F5F7F7;border:1px solid #E1E6E6;border-radius:10px;padding:7px 12px;}
+#tasks-app .tk-search svg{width:15px;height:15px;color:#8A939E;flex-shrink:0;}
+#tasks-app .tk-search input{border:0;background:transparent;outline:none;font-size:14px;color:#1B2028;flex:1;min-width:0;}
+#tasks-app .tk-search input::placeholder{color:#8A939E;}
+#tasks-app .tk-status{display:flex;background:#F5F7F7;border:1px solid #E1E6E6;border-radius:10px;padding:3px;gap:2px;}
+#tasks-app .tk-status-btn{border:0;background:transparent;font-size:13px;font-weight:600;padding:6px 12px;border-radius:7px;color:#5F6673;cursor:pointer;}
+#tasks-app .tk-status-btn.active{background:#fff;color:#1B2028;box-shadow:0 1px 2px rgba(27,32,40,.12);}
+#tasks-app .tk-period{font-size:13px;font-weight:600;color:#5F6673;background:#fff;border:1px solid #E1E6E6;border-radius:10px;padding:7px 10px;cursor:pointer;}
 #tasks-app .tk-my-avatar-wrap{position:relative;flex-shrink:0;}
 #tasks-app .tk-my-avatar-btn{position:relative;flex-shrink:0;border:0;background:transparent;padding:0;cursor:pointer;border-radius:50%;line-height:0;}
 #tasks-app .tk-my-avatar-edit-badge{position:absolute;right:-3px;bottom:-3px;width:16px;height:16px;border-radius:50%;background:#1B2028;color:#fff;font-size:9px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;}
@@ -1281,16 +1199,71 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
 #tasks-app .tk-avatar-picker-color-grid{display:flex;gap:9px;}
 #tasks-app .tk-color-opt{width:24px;height:24px;padding:0;border-radius:50%;border:2px solid transparent;cursor:pointer;}
 #tasks-app .tk-color-opt.sel{border-color:#1B2028;}
-#tasks-app .tk-save-err{font-size:12px;color:#A1350F;margin-top:-10px;margin-bottom:12px;}
-#tasks-app .tk-delete-btn{display:block;margin:28px 0 0;border:0;background:transparent;color:#A1350F;font-size:13px;font-weight:600;cursor:pointer;padding:6px 2px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
+#tasks-app .tk-chips{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 12px;}
+#tasks-app .tk-chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:6px 11px 6px 9px;border-radius:99px;border:1px solid #E1E6E6;background:#fff;color:#5F6673;cursor:pointer;}
+#tasks-app .tk-chip .dot{width:7px;height:7px;border-radius:50%;background:#8A939E;flex-shrink:0;}
+#tasks-app .tk-chip.active{background:#EDF3E2;border-color:#5C8A2E;color:#466B20;}
+#tasks-app .tk-chip .cnt{font-size:10.5px;font-weight:700;background:#F5F7F7;padding:1px 6px;border-radius:99px;color:#8A939E;}
+#tasks-app .tk-chip.active .cnt{background:rgba(255,255,255,.6);color:#466B20;}
+#tasks-app .tk-month-header{padding:8px 4px;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#8A939E;border-bottom:1px solid #E8ECEC;margin-top:6px;}
+#tasks-app .tk-add-row{display:flex;align-items:center;gap:12px;height:52px;border-bottom:1px solid #C9D1D1;margin-bottom:4px;}
+#tasks-app .tk-add-row input{flex:1;min-width:0;height:44px;border:0;background:transparent;font-size:16px;color:#1B2028;outline:none;}
+#tasks-app .tk-add-row input::placeholder{color:#5F6673;}
+#tasks-app .tk-add-btn{height:36px;padding:0 16px;border:0;border-radius:18px;background:#5C8A2E;color:#fff;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;}
+#tasks-app .tk-add-btn:disabled{opacity:.4;cursor:default;}
+#tasks-app .tk-summary{font-size:15px;color:#5F6673;margin:4px 0 14px;}
+#tasks-app .tk-row-block{border-bottom:1px solid #E8ECEC;padding-bottom:8px;}
+#tasks-app .tk-row{display:flex;align-items:flex-start;gap:4px;padding:10px 4px 2px;border-radius:8px;}
+#tasks-app .tk-check{flex-shrink:0;width:40px;height:44px;margin-left:-9px;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+#tasks-app .tk-row-body{flex:1;min-width:0;padding-top:2px;}
+#tasks-app .tk-row-title{font-size:16px;font-weight:500;line-height:1.35;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;}
+#tasks-app .tk-row-title-text{cursor:text;border-radius:4px;padding:1px 3px;margin:-1px -3px;}
+#tasks-app .tk-row-title-text:hover{background:#F6F8F8;}
+#tasks-app .tk-row-title-text.done{color:#8A939E;text-decoration:line-through;}
+#tasks-app .tk-title-edit{font-size:16px;font-weight:500;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#1B2028;background:#fff;border:1px solid #5C8A2E;border-radius:4px;padding:1px 4px;outline:none;min-width:160px;}
+#tasks-app .tk-row-meta{font-size:13.5px;color:#5F6673;margin-top:5px;display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;}
+#tasks-app .tk-row-desc{display:block;width:calc(100% - 40px);min-height:32px;margin:4px 0 2px 0;border:1px solid #E1E6E6;background:#F5F7F7;border-radius:8px;padding:6px 8px;font-size:13px;line-height:1.4;color:#1B2028;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;resize:vertical;}
+#tasks-app .tk-row-desc::placeholder{color:#8A939E;}
+#tasks-app .tk-pill-high{padding:2px 8px;border-radius:10px;background:#FDEBE3;color:#A1350F;font-size:13px;font-weight:600;}
+#tasks-app .tk-pill-steps{padding:2px 8px;border-radius:10px;background:#EDF3E2;color:#466B20;font-size:13px;font-weight:600;}
+#tasks-app .tk-pill-comments{padding:2px 8px;border-radius:10px;background:#EAF1FB;color:#1B4F8C;font-size:13px;font-weight:600;white-space:nowrap;}
+#tasks-app .tk-row-pri-select{height:28px;padding:0 6px;border:1px solid #E1E6E6;border-radius:7px;background:#fff;font-size:12.5px;color:#1B2028;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
+#tasks-app .tk-row-due-input{height:28px;padding:0 6px;border:1px solid #E1E6E6;border-radius:7px;background:#fff;font-size:12.5px;color:#1B2028;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
+#tasks-app .tk-due-today{color:#A1350F;font-weight:600;}
+#tasks-app .tk-row-assignee-wrap{align-self:center;position:relative;flex-shrink:0;}
+#tasks-app .tk-assignee-select{position:absolute;inset:0;opacity:0;cursor:pointer;border:0;}
+#tasks-app .tk-row-steps{padding:6px 4px 6px 40px;display:flex;flex-direction:column;gap:5px;}
+#tasks-app .tk-row-step{display:flex;align-items:center;gap:8px;}
+#tasks-app .tk-row-step-check{border:0;background:transparent;padding:0;cursor:pointer;flex-shrink:0;}
+#tasks-app .tk-row-step-title{font-size:13.5px;color:#5F6673;flex:1;min-width:0;}
+#tasks-app .tk-row-step-title.done{color:#8A939E;text-decoration:line-through;}
+#tasks-app .tk-row-step-avatar{flex-shrink:0;}
+#tasks-app .tk-step-check-dot{width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:#fff;border:1.6px solid #6B7480;color:transparent;}
+#tasks-app .tk-step-check-dot.done{background:#5C8A2E;border-color:#5C8A2E;color:#fff;}
+#tasks-app .tk-step-add-row{display:flex;gap:10px;align-items:center;height:34px;padding-left:40px;}
+#tasks-app .tk-step-add-row input{flex:1;min-width:0;height:30px;border:0;border-bottom:1px solid #E1E6E6;background:transparent;font-size:13.5px;color:#1B2028;outline:none;}
+#tasks-app .tk-step-add-row input::placeholder{color:#8A939E;}
+#tasks-app .tk-comments-wrap{padding:8px 4px 2px 40px;}
+#tasks-app .tk-comments-list{display:flex;flex-direction:column;gap:12px;margin-bottom:10px;}
+#tasks-app .tk-comment-row{display:flex;gap:9px;align-items:flex-start;}
+#tasks-app .tk-comment-body{flex:1;min-width:0;}
+#tasks-app .tk-comment-meta{font-size:12px;color:#8A939E;margin-bottom:2px;}
+#tasks-app .tk-comment-meta strong{color:#1B2028;font-weight:600;}
+#tasks-app .tk-comment-text{font-size:13.5px;color:#1B2028;line-height:1.45;white-space:pre-wrap;}
+#tasks-app .tk-empty-sm{font-size:12.5px;color:#8A939E;padding:2px 0 8px;}
+#tasks-app .tk-comment-add-row{display:flex;gap:8px;align-items:flex-end;}
+#tasks-app .tk-comment-add-row textarea{flex:1;min-width:0;min-height:36px;border:1px solid #E1E6E6;background:#F5F7F7;border-radius:10px;padding:8px 10px;font-size:13.5px;line-height:1.4;color:#1B2028;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;resize:vertical;}
+#tasks-app .tk-comment-add-row textarea::placeholder{color:#8A939E;}
+#tasks-app .tk-delete-btn{display:inline-block;margin:6px 0 0 40px;border:0;background:transparent;color:#A1350F;font-size:12.5px;font-weight:600;cursor:pointer;padding:4px 2px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
 #tasks-app .tk-delete-btn:hover{text-decoration:underline;}
+#tasks-app .tk-empty{padding:40px 4px;font-size:16px;color:#5F6673;text-align:center;}
+#tasks-app .tk-error{padding:14px 4px;font-size:14px;color:#A1350F;}
+#tasks-app .tk-offline{padding:10px 4px;font-size:13px;color:#5F6673;display:flex;align-items:center;gap:6px;}
+#tasks-app .tk-avatar{border-radius:50%;display:inline-flex;align-items:center;justify-content:center;padding:3px;box-sizing:border-box;flex-shrink:0;cursor:default;box-shadow:0 2px 4px rgba(27,32,40,.16),0 1px 2px rgba(27,32,40,.1);transition:transform .15s ease,box-shadow .15s ease;}
+#tasks-app .tk-avatar:hover{transform:translateY(-1px) scale(1.05);box-shadow:0 4px 8px rgba(27,32,40,.2),0 1px 2px rgba(27,32,40,.12);}
+#tasks-app .tk-avatar-inner{width:100%;height:100%;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;box-shadow:inset 0 -2px 4px rgba(0,0,0,.18),inset 0 1px 1px rgba(255,255,255,.2);}
 @media (max-width:760px){
-  #tasks-app .tk-layout{display:block;}
-  #tasks-app .tk-detail-col{border-left:0;padding-left:0;max-width:none;display:none;}
-  #tasks-app .tk-list-col{display:none;}
-  #tasks-app.tk-mode-list .tk-list-col{display:block;}
-  #tasks-app.tk-mode-detail .tk-detail-col{display:block;}
-  #tasks-app .tk-back{display:inline-flex;}
+  #tasks-app .tk-row-meta{flex-direction:column;align-items:flex-start;}
 }
 </style>
 </head>
@@ -1347,11 +1320,11 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
   .icon-anim{transition:transform .18s cubic-bezier(.34,1.56,.64,1);}
   button:hover .icon-anim,.settings-row:hover .icon-anim{transform:scale(1.15) rotate(-8deg);}
   @keyframes icon-pop{0%{transform:scale(1);}45%{transform:scale(1.35) rotate(-6deg);}70%{transform:scale(.92);}100%{transform:scale(1);}}
-  .tk-step-check-dot.done svg,.tk-complete-btn.done svg{animation:icon-pop .4s cubic-bezier(.34,1.56,.64,1);}
+  .tk-step-check-dot.done svg{animation:icon-pop .4s cubic-bezier(.34,1.56,.64,1);}
   @media (prefers-reduced-motion: reduce){
     .icon-anim{transition:none;}
     button:hover .icon-anim,.settings-row:hover .icon-anim{transform:none;}
-    .tk-step-check-dot.done svg,.tk-complete-btn.done svg{animation:none;}
+    .tk-step-check-dot.done svg{animation:none;}
   }
 </style>
 
@@ -1548,17 +1521,22 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
   </div>
 </div>
 <script>
-  /* Splash loader: guarantees a minimum on-screen time so it doesn't just
-     flash, then fades out. A hard fallback removes it even if the app's
-     boot code never calls hide, so it can never trap the user on the splash. */
+  /* Splash loader: guarantees the cart finishes one full left-to-right
+     crossing pass (hkl-cross is 5.5s) before fading out, instead of fading
+     mid-sweep — a fast boot used to cut it off a few hundred ms in, so the
+     cart never visibly reached center. A hard fallback removes it even if
+     the app's boot code never calls hide, so it can never trap the user. */
   window.__hklLoaderStart=Date.now();
   window.__hklHidden=false;
+  window.__hklScheduled=false;
   function hideLaborLoader(){
-    if(window.__hklHidden)return;
+    if(window.__hklHidden||window.__hklScheduled)return;
     var loader=document.getElementById('appLoader');
     if(!loader)return;
-    var MIN=1400;
-    var wait=Math.max(0,MIN-(Date.now()-window.__hklLoaderStart));
+    var CROSS=5500;
+    var elapsed=Date.now()-window.__hklLoaderStart;
+    var wait=elapsed<CROSS?CROSS-elapsed:0;
+    window.__hklScheduled=true;
     setTimeout(function(){
       window.__hklHidden=true;
       loader.style.transition='opacity .35s ease';
@@ -5153,6 +5131,14 @@ function playConfettiSound(){
    ══════════════════════════════════════════════════════ */
 var CHANGELOG=[
   {
+    v:'7.171.0', date:'2026-12-27',
+    features:['Tasks, reworked: the old All/My tasks/Completed list-plus-detail-panel view is now a single row — nothing to open. Complete, reassign, re-prioritize, change the due date, check off subtasks, comment, or delete, all inline. Subtasks and comments are always visible on the row, not hidden behind a click. A new Active/Completed/All status switch plus a This week/This month/Last month/All time filter lets you actually browse history ("what got finished in November?"), with completed tasks grouped by month. The default view opens already filtered to a "Needs attention" chip (overdue + due today) and sorted soonest-due-first, instead of a flat unsorted list. Completing a subtask now always credits whoever is actually signed in — not a name typed in by hand — and shows their avatar right on the step, so it\'s easy to see when someone picks up a subtask on a task assigned to someone else.']
+  },
+  {
+    v:'7.170.0', date:'2026-12-27',
+    fixes:['The loading screen (the housekeeper riding the cart) could get cut off mid-crossing on a fast boot, so the cart often never visibly reached the middle of the screen before fading out. It now always waits for one full left-to-right pass to finish before fading — same animation, no more incomplete-looking cut.']
+  },
+  {
     v:'7.169.0', date:'2026-12-27',
     features:['Visual refresh, step 9 (last one): Tasks catches up with the rest of the redesign. Its own accent — a teal that predated the light/dark work entirely — is now the same olive-green as everywhere else, instead of being the one corner of the app with a second, unrelated accent color. The last leftover emoji (the comment-count signal on a task row) moved onto the shared line-icon sprite. And Tasks no longer loads its own Figtree font from Google Fonts — it now renders in the same system font as the rest of the app (a small, intentional typeface change), which also drops the one remaining external font dependency in the whole app.']
   },
@@ -7975,7 +7961,7 @@ function _clearSession(){
   localStorage.removeItem(_SA_TOK);localStorage.removeItem(_SA_REF);localStorage.removeItem(_SA_EXP);
   _isOwnerCached=null;
   SUPA_HEADERS['Authorization']='Bearer '+SUPA_KEY;
-  TK_STATE.loaded=false;TK_STATE.items=[];TK_STATE.members=[];TK_STATE.membersById={};TK_STATE.sel=null;
+  TK_STATE.loaded=false;TK_STATE.items=[];TK_STATE.members=[];TK_STATE.membersById={};
 }
 function authSignOut(){
   if(!confirm('Sign out? You\'ll need to sign in next time.'))return;
@@ -21783,9 +21769,14 @@ var TK_STATE={
   loaded:false, loading:false, error:null,
   members:[], membersById:{},
   items:[], steps:[], comments:[],
-  tab:'all', sel:null,
-  myId:'', avatarPickerOpen:false,
-  dueCalOpen:false, dueCalMonth:null
+  /* Carlos's "implementa la F" ask, 2026-12-27: the old All/Mine/Completed
+     tabs + a two-column list/detail view are replaced by a single
+     self-sufficient row (everything editable inline, nothing to open)
+     plus a Status/Period/chip filter set. tkMatchTab stays — chip
+     'mine'/status 'completed' still reuse its exact all/mine/done
+     semantics, just driven by these instead of a tab click. */
+  status:'active', chip:'attn', period:'month', search:'',
+  myId:'', avatarPickerOpen:false
 };
 var _tkChannel=null;
 /* [outer halo, inner solid] — vivid on purpose (Carlos's ask: a bolder
@@ -21884,6 +21875,67 @@ function tkPriorityRank(t){
 }
 function tkSortList(list){
   return list.slice().sort(function(a,b){ return tkPriorityRank(b)-tkPriorityRank(a); });
+}
+/* Sorts by each task's own "period date" (tkPeriodDate, defined below —
+   function declarations hoist, so the forward reference is safe): an
+   open task's due date, or a completed task's actual completion date.
+   Ascending (desc=false) is "soonest due first", used for Active.
+   Descending is "most recently finished first", used for Completed/All
+   — sorting a finished task by its now-stale OLD due date instead would
+   be meaningless for a history feed. No date at all always sorts last,
+   in either direction, since there's nothing to rank it by. */
+function tkSortByDue(list,desc){
+  return list.slice().sort(function(a,b){
+    var ad=tkPeriodDate(a),bd=tkPeriodDate(b);
+    var av=ad?new Date(ad+'T12:00:00Z').getTime():Infinity;
+    var bv=bd?new Date(bd+'T12:00:00Z').getTime():Infinity;
+    return desc?bv-av:av-bv;
+  });
+}
+/* Same Chicago-local convention as tkChicagoToday, but for an arbitrary
+   timestamp (completed_at) rather than "right now" — so Period filtering
+   buckets a completed task by the same calendar day a manager would read
+   off tkFmtDateTime, not a UTC-shifted one. */
+function tkChicagoDateOf(iso){
+  return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(iso));
+}
+function tkIsThisWeek(dateStr,todayStr){
+  var diff=(new Date(dateStr+'T12:00:00Z')-new Date(todayStr+'T12:00:00Z'))/86400000;
+  return diff>=-7&&diff<=7;
+}
+/* The date a task "belongs to" for Period purposes: an open task's own
+   due date, or a completed task's actual completion day — never both,
+   since only one of those is meaningful depending on its current state. */
+function tkPeriodDate(t){
+  return t.completed_at?tkChicagoDateOf(t.completed_at):t.due_date;
+}
+function tkMatchPeriod(t,period,todayStr){
+  if(period==='all')return true;
+  var ds=tkPeriodDate(t);
+  if(!ds)return false;
+  if(period==='week')return tkIsThisWeek(ds,todayStr);
+  if(period==='month')return ds.slice(0,7)===todayStr.slice(0,7);
+  if(period==='lastmonth'){
+    var d=new Date(todayStr+'T12:00:00Z'); d.setUTCMonth(d.getUTCMonth()-1);
+    return ds.slice(0,7)===d.toISOString().slice(0,7);
+  }
+  return true;
+}
+/* The chip row's own filters — all evaluated against OPEN tasks only
+   (status already narrows to active/completed/all before this runs).
+   'attn' (Needs attention) is overdue-or-due-today combined, the same
+   "what actually needs me right now" signal from Carlos's mockup. */
+function tkIsOverdue(t,todayStr){ return !t.completed_at && !!t.due_date && t.due_date<todayStr; }
+function tkIsDueToday(t,todayStr){ return !t.completed_at && t.due_date===todayStr; }
+function tkMatchChip(t,chip,myId,todayStr){
+  if(chip==='all')return true;
+  if(chip==='mine')return tkMatchTab(t,'mine',myId);
+  if(chip==='overdue')return tkIsOverdue(t,todayStr);
+  if(chip==='today')return tkIsDueToday(t,todayStr);
+  if(chip==='high')return t.priority==='high';
+  if(chip==='unassigned')return !t.assignee_id;
+  if(chip==='attn')return tkIsOverdue(t,todayStr)||tkIsDueToday(t,todayStr);
+  return true;
 }
 function tkMemberName(userId){
   if(!userId)return 'Anyone';
@@ -22039,73 +22091,123 @@ function tkSubscribeRealtime(){
    shows "N open, M due today" from TK_STATE directly, so there's no
    separate nav-badge/count fetch to keep in sync here. */
 function tkMount(){ tkLoadAll(); }
-function tkSetTab(tab){ TK_STATE.tab=tab; tkRender(); }
-function tkSelect(id){ TK_STATE.sel=id; tkRender(); }
-function tkBack(){ TK_STATE.sel=null; tkRender(); }
+/* Carlos's "implementa la F" ask, 2026-12-27: replaces the old 3-tab +
+   two-column list/detail view with a single self-sufficient row (nothing
+   to open — complete, reassign, re-prioritize, re-date, check off
+   subtasks, comment, or delete all happen right on the row) plus a
+   Status/Period/chip filter set, defaulting to "what needs me right now"
+   instead of a flat unsorted dump. */
+function tkSetStatus(s){ TK_STATE.status=s; tkRender(); }
+function tkSetChip(c){ TK_STATE.chip=c; tkRender(); }
+function tkSetPeriod(p){ TK_STATE.period=p; tkRender(); }
+/* Search filters the already-rendered rows directly (show/hide by
+   data-title) rather than going through tkRender() — a full rebuild on
+   every keystroke would steal focus out of the search box itself. */
+function tkApplySearch(){
+  var input=document.getElementById('tkSearchInput');
+  var q=((input&&input.value)||'').trim().toLowerCase();
+  TK_STATE.search=q;
+  var root=document.getElementById('tasksAppRoot');
+  if(!root)return;
+  root.querySelectorAll('.tk-row-block').forEach(function(block){
+    var ttl=block.getAttribute('data-title')||'';
+    block.style.display=(!q||ttl.indexOf(q)!==-1)?'':'none';
+  });
+}
+function tkStartEditTitle(span){
+  var id=span.getAttribute('data-task-id');
+  var input=document.createElement('input');
+  input.type='text'; input.className='tk-title-edit'; input.value=span.textContent;
+  span.style.display='none';
+  span.parentNode.insertBefore(input,span);
+  input.focus(); input.select();
+  var done=false;
+  function commit(){
+    if(done)return; done=true;
+    var val=(input.value||'').trim();
+    if(!val){
+      showToast("A task needs a title — that one wasn't saved.");
+      input.remove(); span.style.display='';
+      return;
+    }
+    if(val===span.textContent){ input.remove(); span.style.display=''; return; }
+    tkSetTitle(id,val); /* triggers tkRender(), which rebuilds this row fresh */
+  }
+  input.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); commit(); } });
+  input.addEventListener('blur',commit);
+}
 /* A realtime push from another manager can trigger a re-render at any
    moment, including mid-keystroke in a draft box this device hasn't
-   saved yet (the add-task box, a task's description, or a subtask/
-   comment draft on whichever task is open in the detail panel) —
-   rebuilding #tasksAppRoot would otherwise silently wipe it. Capture
-   by id (and by id-prefix for the per-task drafts, since only one
-   task's detail panel is ever open at a time) before the rebuild and
-   restore after. */
+   saved yet. Every task's own description/subtask/comment box can be
+   mid-edit simultaneously now (there's no single "open" task anymore —
+   every row is always fully expanded), so this preserves ALL matching
+   drafts by id, not just one. */
 function tkRender(){
   var root=document.getElementById('tasksAppRoot');
   if(!root)return;
   var saved={};
-  ['tkDraftInput','tkDescInput'].forEach(function(id){
-    var el=document.getElementById(id);
-    if(el&&el.value)saved[id]=el.value;
-  });
-  ['[id^="tkStepInput_"]','[id^="tkCommentInput_"]'].forEach(function(sel){
-    var el=root.querySelector(sel);
-    if(el&&el.value)saved[el.id]=el.value;
+  var di=document.getElementById('tkDraftInput');
+  if(di&&di.value)saved.tkDraftInput=di.value;
+  ['[id^="tkDescInput_"]','[id^="tkStepInput_"]','[id^="tkCommentInput_"]'].forEach(function(sel){
+    root.querySelectorAll(sel).forEach(function(el){ if(el.value)saved[el.id]=el.value; });
   });
   root.innerHTML=tkBuildHtml();
   Object.keys(saved).forEach(function(id){
     var el=document.getElementById(id);
     if(el)el.value=saved[id];
   });
+  tkApplySearch();
 }
-function tkRowHtml(t,sel){
+function tkRowHtml(t){
   var person=t.completed_at?t.completed_by:t.assignee_id;
   var dueLbl=tkDueLabel(t.due_date);
-  var metaHtml;
-  if(t.completed_at){
-    metaHtml='Completed '+tkFmtDateTime(t.completed_at);
-  }else{
-    metaHtml=dueLbl==='No date'?'no date':(dueLbl==='Today'?'<span class="tk-due-today">due today</span>':'due '+dueLbl);
-  }
-  var isSel=sel&&sel.id===t.id;
+  var isOpen=!t.completed_at;
   var steps=tkStepsForTask(t.id);
   var prog=tkStepProgress(steps);
-  var commentCount=tkCommentsForTask(t.id).length;
-  var html='<div class="tk-row-block">';
-  html+='<div class="tk-row'+(isSel?' sel':'')+'">'
-    +'<button class="tk-check" onclick="event.stopPropagation();tkToggleComplete(\''+t.id+'\')" aria-label="'+(t.completed_at?'Reopen':'Mark complete')+': '+escHtml(t.title)+'">'
+  var comments=tkCommentsForTask(t.id);
+  var commentCount=comments.length;
+  var html='<div class="tk-row-block" data-title="'+escHtml((t.title||'').toLowerCase())+'">';
+  html+='<div class="tk-row">'
+    +'<button class="tk-check" onclick="tkToggleComplete(\''+t.id+'\')" aria-label="'+(t.completed_at?'Reopen':'Mark complete')+': '+escHtml(t.title)+'">'
     +'<span style="width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;'
     +(t.completed_at?'background:#5C8A2E;color:#fff;':'background:#fff;border:1.6px solid #6B7480;color:transparent;')+'"><svg class="icon-inline"><use href="#i-check"/></svg></span>'
     +'</button>'
-    +'<div class="tk-row-body" onclick="tkSelect(\''+t.id+'\')">'
-    +'<div class="tk-row-title"><span>'+escHtml(t.title)+'</span>'
-    +(t.priority==='high'&&!t.completed_at?'<span class="tk-pill-high">High</span>':'')
+    +'<div class="tk-row-body">'
+    +'<div class="tk-row-title">'
+    +'<span class="tk-row-title-text'+(t.completed_at?' done':'')+'" data-task-id="'+t.id+'" onclick="tkStartEditTitle(this)">'+escHtml(t.title)+'</span>'
     +(prog.total?'<span class="tk-pill-steps">'+prog.done+'/'+prog.total+'</span>':'')
     /* Carlos's real case, 2026-12-25: he read Rebeca's task as "nobody
        touched this" from the list alone, when she'd actually left
        comments explaining why it wasn't done — nothing on the row
        hinted there was anything to read without opening it. */
     +(commentCount?'<span class="tk-pill-comments" title="'+commentCount+' comment'+(commentCount===1?'':'s')+'"><svg class="icon-inline"><use href="#i-message"/></svg> '+commentCount+'</span>':'')
-    +'</div>'
-    +'<div class="tk-row-meta">'+metaHtml+'</div>'
-    +'</div>'
-    +'<span style="align-self:center;">'+tkAvatarHtml(person,32)+'</span>'
     +'</div>';
+  if(isOpen){
+    html+='<div class="tk-row-meta">'
+      +'<select class="tk-row-pri-select" onchange="tkSetPriority(\''+t.id+'\',this.value)" aria-label="Priority">'
+        +'<option value="low"'+(t.priority==='low'?' selected':'')+'>Low</option>'
+        +'<option value="medium"'+(t.priority!=='high'&&t.priority!=='low'?' selected':'')+'>Medium</option>'
+        +'<option value="high"'+(t.priority==='high'?' selected':'')+'>High</option>'
+      +'</select>'
+      +'<input type="date" class="tk-row-due-input" value="'+(t.due_date||'')+'" onchange="tkSetDue(\''+t.id+'\',this.value)" aria-label="Due date">'
+      +(dueLbl==='No date'?'':(dueLbl==='Today'?'<span class="tk-due-today">due today</span>':'<span>due '+escHtml(dueLbl)+'</span>'))
+      +'<span class="tk-row-time" data-task-id="'+t.id+'">Open '+tkTook(tkAge(t,Date.now()))+'</span>'
+      +'</div>';
+  }else{
+    html+='<div class="tk-row-meta">Completed '+tkFmtDateTime(t.completed_at)+'</div>';
+  }
+  html+='<textarea class="tk-row-desc" id="tkDescInput_'+t.id+'" placeholder="Add a description…" onchange="tkSetDescription(\''+t.id+'\',this.value)" aria-label="Description for '+escHtml(t.title)+'">'+escHtml(t.description||'')+'</textarea>';
+  html+='</div>'; /* tk-row-body */
+  html+='<span class="tk-row-assignee-wrap">'+tkAvatarHtml(person,32)
+    +(isOpen?'<select class="tk-assignee-select" onchange="tkSetAssignee(\''+t.id+'\',this.value)" aria-label="Assignee"><option value=""'+(!t.assignee_id?' selected':'')+'>Anyone</option>'
+      +TK_STATE.members.map(function(m){return '<option value="'+m.user_id+'"'+(t.assignee_id===m.user_id?' selected':'')+'>'+escHtml(m.display_name)+'</option>';}).join('')
+      +'</select>':'')
+    +'</span>'
+    +'</div>'; /* tk-row */
   /* Subtasks render right under the task — Carlos's explicit ask: he
      shouldn't have to open a task to see its checklist or who's
      making progress on it. Checking one off here calls the very same
-     tkToggleStep() the detail panel uses, with stopPropagation so it
-     doesn't also select/open the parent task. */
+     tkToggleStep() every other view uses. */
   if(steps.length){
     html+='<div class="tk-row-steps">';
     steps.forEach(function(s){
@@ -22118,59 +22220,10 @@ function tkRowHtml(t,sel){
     });
     html+='</div>';
   }
-  html+='</div>'; /* tk-row-block */
-  return html;
-}
-function tkDetailHtml(t){
-  var assigneeOptions='<option value=""'+(!t.assignee_id?' selected':'')+'>Anyone</option>'
-    +TK_STATE.members.map(function(m){return '<option value="'+m.user_id+'"'+(t.assignee_id===m.user_id?' selected':'')+'>'+escHtml(m.display_name)+'</option>';}).join('');
-  var html='<button class="tk-back" onclick="tkBack()">&#8592; Tasks</button>';
-  html+='<button class="tk-complete-btn'+(t.completed_at?' done':'')+'" onclick="tkToggleComplete(\''+t.id+'\')">'
-    +'<span><svg class="icon-inline"><use href="#i-check"/></svg></span>'+(t.completed_at?'Completed':'Mark complete')+'</button>';
-  html+='<input class="tk-detail-title" id="tkTitleInput" value="'+escHtml(t.title)+'" onchange="tkSetTitle(\''+t.id+'\',this.value)" aria-label="Task title">';
-  html+='<textarea class="tk-detail-desc" id="tkDescInput" placeholder="Add a description…" onchange="tkSetDescription(\''+t.id+'\',this.value)" aria-label="Task description">'+escHtml(t.description||'')+'</textarea>';
-  html+='<div class="tk-fields">'
-    +'<label for="tkWho">Assignee</label><select id="tkWho" onchange="tkSetAssignee(\''+t.id+'\',this.value)">'+assigneeOptions+'</select>'
-    +'<label>Due</label><div class="tk-due-wrap">'
-      +'<button type="button" class="tk-due-btn" onclick="tkToggleDueCal(\''+t.id+'\')" aria-haspopup="true" aria-expanded="'+(TK_STATE.dueCalOpen?'true':'false')+'">'+escHtml(tkDueLabel(t.due_date))+'</button>'
-      +(TK_STATE.dueCalOpen?tkDueCalHtml(t):'')
-      +'</div>'
-    +'<label for="tkPri">Priority</label><select id="tkPri" onchange="tkSetPriority(\''+t.id+'\',this.value)">'
-    +'<option value="low"'+(t.priority==='low'?' selected':'')+'>Low</option>'
-    +'<option value="medium"'+(t.priority!=='high'&&t.priority!=='low'?' selected':'')+'>Medium</option>'
-    +'<option value="high"'+(t.priority==='high'?' selected':'')+'>High</option>'
-    +'</select>'
-    +'</div>';
-  html+='<div class="tk-timebox">'
-    +'<div class="tk-timebox-top"><span>'+(t.completed_at?'Time taken':'Open for')+'</span><span class="tk-timebox-val" id="tkDetailTimeVal" data-task-id="'+t.id+'">'+tkTook(tkAge(t,Date.now()))+'</span></div>'
-    +'<div>Created by <strong>'+escHtml(tkMemberName(t.created_by))+'</strong>, '+tkFmtDateTime(t.created_at)+'</div>';
-  if(t.completed_at){
-    html+='<div>Completed by <strong>'+escHtml(tkMemberName(t.completed_by))+'</strong>, '+tkFmtDateTime(t.completed_at)+'</div>';
-  }
-  html+='</div>';
-
-  var steps=tkStepsForTask(t.id);
-  var prog=tkStepProgress(steps);
-  html+='<div class="tk-section"><div class="tk-section-head"><span>Subtasks</span>'
-    +(prog.total?'<span class="tk-section-count">'+prog.done+'/'+prog.total+'</span>':'')+'</div>';
-  if(steps.length){
-    html+='<div class="tk-steps-list">';
-    steps.forEach(function(s){
-      html+='<div class="tk-step-row">'
-        +'<button class="tk-step-check" onclick="tkToggleStep(\''+s.id+'\')" aria-label="'+(s.completed_at?'Reopen':'Mark complete')+' subtask: '+escHtml(s.title)+'">'
-        +'<span class="tk-step-check-dot'+(s.completed_at?' done':'')+'"><svg class="icon-inline"><use href="#i-check"/></svg></span></button>'
-        +'<span class="tk-step-title'+(s.completed_at?' done':'')+'">'+escHtml(s.title)+'</span>'
-        +'</div>';
-    });
-    html+='</div>';
-  }
-  html+='<div class="tk-step-add-row"><input id="tkStepInput_'+t.id+'" placeholder="Add a subtask and press Enter" onkeydown="tkStepDraftKey(event,\''+t.id+'\')" aria-label="Add a subtask">'
+  html+='<div class="tk-step-add-row"><input id="tkStepInput_'+t.id+'" placeholder="Add a subtask and press Enter" onkeydown="tkStepDraftKey(event,\''+t.id+'\')" aria-label="Add a subtask for '+escHtml(t.title)+'">'
     +'<button class="tk-add-btn" onclick="tkAddStep(\''+t.id+'\')">Add</button></div>';
-  html+='</div>'; /* tk-section: subtasks */
 
-  var comments=tkCommentsForTask(t.id);
-  html+='<div class="tk-section"><div class="tk-section-head"><span>Comments</span>'
-    +(comments.length?'<span class="tk-section-count">'+comments.length+'</span>':'')+'</div>';
+  html+='<div class="tk-comments-wrap">';
   if(comments.length){
     html+='<div class="tk-comments-list">';
     comments.forEach(function(c){
@@ -22182,34 +22235,38 @@ function tkDetailHtml(t){
   }else{
     html+='<div class="tk-empty-sm">No comments yet.</div>';
   }
-  html+='<div class="tk-comment-add-row"><textarea id="tkCommentInput_'+t.id+'" placeholder="Write a comment…" aria-label="Write a comment"></textarea>'
+  html+='<div class="tk-comment-add-row"><textarea id="tkCommentInput_'+t.id+'" placeholder="Write a comment…" aria-label="Write a comment on '+escHtml(t.title)+'"></textarea>'
     +'<button class="tk-add-btn" onclick="tkAddComment(\''+t.id+'\')">Post</button></div>';
-  html+='</div>'; /* tk-section: comments */
+  html+='</div>'; /* tk-comments-wrap */
 
   html+='<button type="button" class="tk-delete-btn" onclick="tkDeleteTask(\''+t.id+'\')">Delete task</button>';
+  html+='</div>'; /* tk-row-block */
   return html;
 }
 function tkBuildHtml(){
   if(TK_STATE.error){
-    return '<div id="tasks-app" class="tk-mode-list"><div class="tk-error"><svg class="icon-inline"><use href="#i-warning"/></svg> '+escHtml(TK_STATE.error)+'</div>'
+    return '<div id="tasks-app"><div class="tk-error"><svg class="icon-inline"><use href="#i-warning"/></svg> '+escHtml(TK_STATE.error)+'</div>'
       +'<button class="tk-add-btn" onclick="tkLoadAll()">Try again</button></div>';
   }
   if(TK_STATE.loading&&!TK_STATE.loaded){
-    return '<div id="tasks-app" class="tk-mode-list"><div class="tk-empty">Loading…</div></div>';
+    return '<div id="tasks-app"><div class="tk-empty">Loading…</div></div>';
   }
-  var sel=TK_STATE.sel?TK_STATE.items.find(function(x){return x.id===TK_STATE.sel;}):null;
-  var names={all:'All tasks',mine:'My tasks',done:'Completed'};
-  var list=tkSortList(TK_STATE.items.filter(function(t){return tkMatchTab(t,TK_STATE.tab,TK_STATE.myId);}));
-  var html='<div id="tasks-app" class="'+(sel?'tk-mode-detail':'tk-mode-list')+'">';
-  html+='<div class="tk-layout">';
+  var today=tkChicagoToday();
+  var html='<div id="tasks-app">';
 
-  html+='<div class="tk-list-col">';
-  html+='<div class="tk-toolbar"><div class="tk-tabs">';
-  ['all','mine','done'].forEach(function(k){
-    var n=TK_STATE.items.filter(function(t){return tkMatchTab(t,k,TK_STATE.myId);}).length;
-    html+='<button class="tk-tab'+(TK_STATE.tab===k?' active':'')+'" onclick="tkSetTab(\''+k+'\')">'+names[k]+' ('+n+')</button>';
+  html+='<div class="tk-toolbar">';
+  html+='<div class="tk-search"><svg class="icon-inline"><use href="#i-search"/></svg>'
+    +'<input id="tkSearchInput" value="'+escHtml(TK_STATE.search)+'" oninput="tkApplySearch()" placeholder="Search tasks…" aria-label="Search tasks"></div>';
+  html+='<div class="tk-status">';
+  [['active','Active'],['completed','Completed'],['all','All']].forEach(function(p){
+    html+='<button class="tk-status-btn'+(TK_STATE.status===p[0]?' active':'')+'" onclick="tkSetStatus(\''+p[0]+'\')">'+p[1]+'</button>';
   });
   html+='</div>';
+  html+='<select class="tk-period" onchange="tkSetPeriod(this.value)" aria-label="Time period">';
+  [['week','This week'],['month','This month'],['lastmonth','Last month'],['all','All time']].forEach(function(p){
+    html+='<option value="'+p[0]+'"'+(TK_STATE.period===p[0]?' selected':'')+'>'+p[1]+'</option>';
+  });
+  html+='</select>';
   if(TK_STATE.myId&&TK_STATE.membersById[TK_STATE.myId]){
     html+='<div class="tk-my-avatar-wrap">';
     html+='<button class="tk-my-avatar-btn" onclick="tkToggleAvatarPicker()" title="Edit your icon &amp; color" aria-label="Edit your Tasks icon and color">'
@@ -22217,34 +22274,75 @@ function tkBuildHtml(){
     if(TK_STATE.avatarPickerOpen)html+=tkAvatarPickerHtml();
     html+='</div>';
   }
-  html+='</div>';
-  if(TK_STATE.tab==='done'){
+  html+='</div>'; /* tk-toolbar */
+
+  /* Chips only apply to the Active view — Completed/All read like a
+     history feed instead (Period is what narrows those). */
+  if(TK_STATE.status==='active'){
+    var openAll=TK_STATE.items.filter(function(t){return tkMatchTab(t,'all',TK_STATE.myId);});
+    var chipDefs=[
+      ['attn','Needs attention','#A1350F'],['all','All','#8A939E'],['mine','Mine','#466B20'],
+      ['overdue','Overdue','#A1350F'],['today','Due today','#5C8A2E'],
+      ['high','High priority','#A1350F'],['unassigned','Unassigned','#8A939E']
+    ];
+    html+='<div class="tk-chips">';
+    chipDefs.forEach(function(c){
+      var n=openAll.filter(function(t){return tkMatchChip(t,c[0],TK_STATE.myId,today);}).length;
+      html+='<button class="tk-chip'+(TK_STATE.chip===c[0]?' active':'')+'" onclick="tkSetChip(\''+c[0]+'\')">'
+        +'<span class="dot" style="background:'+c[2]+'"></span>'+c[1]+'<span class="cnt">'+n+'</span></button>';
+    });
+    html+='</div>';
+  }
+
+  var base=TK_STATE.items.filter(function(t){
+    if(TK_STATE.status==='active')return tkMatchTab(t,'all',TK_STATE.myId);
+    if(TK_STATE.status==='completed')return tkMatchTab(t,'done',TK_STATE.myId);
+    return true;
+  });
+  var list=base.filter(function(t){
+    if(TK_STATE.status==='active'&&!tkMatchChip(t,TK_STATE.chip,TK_STATE.myId,today))return false;
+    return tkMatchPeriod(t,TK_STATE.period,today);
+  });
+  /* Active opens urgency-first (soonest due date leads); Completed/All
+     reads like a history feed, most recently finished first. */
+  list=tkSortByDue(list,TK_STATE.status!=='active');
+
+  if(TK_STATE.status==='completed'){
     var avgMs=list.length?list.reduce(function(n,t){return n+tkAge(t,Date.now());},0)/list.length:0;
     html+='<div class="tk-summary">'+(list.length?list.length+' completed, average time '+tkTook(avgMs):'None completed')+'</div>';
   }else{
     var dueToday=list.filter(function(t){return tkDueLabel(t.due_date)==='Today';}).length;
     html+='<div class="tk-summary">'+list.length+' open, '+dueToday+' due today</div>';
   }
+
   html+='<div class="tk-add-row"><input id="tkDraftInput" placeholder="Add a task and press Enter" onkeydown="tkDraftKey(event)">'
     +'<button class="tk-add-btn" onclick="tkAddTask()">Add</button></div>';
+
   if(!list.length){ html+='<div class="tk-empty">Nothing here yet.</div>'; }
-  else{ list.forEach(function(t){ html+=tkRowHtml(t,sel); }); }
-  html+='</div>'; /* tk-list-col */
-
-  html+='<div class="tk-detail-col">';
-  html+=sel?tkDetailHtml(sel):'<div class="tk-nodetail">Select a task to see its details.</div>';
-  html+='</div>'; /* tk-detail-col */
-
-  html+='</div></div>'; /* tk-layout, tasks-app */
+  else{
+    var lastMonthKey=null;
+    list.forEach(function(t){
+      if(TK_STATE.status!=='active'){
+        var mk=(tkPeriodDate(t)||'').slice(0,7);
+        if(mk&&mk!==lastMonthKey){
+          var label=new Intl.DateTimeFormat('en-US',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(mk+'-01T12:00:00Z'));
+          html+='<div class="tk-month-header">'+label+'</div>';
+          lastMonthKey=mk;
+        }
+      }
+      html+=tkRowHtml(t);
+    });
+  }
+  html+='</div>'; /* tasks-app */
   return html;
 }
 setInterval(function(){
-  var el=document.getElementById('tkDetailTimeVal');
-  if(!el)return;
-  var id=el.getAttribute('data-task-id');
-  var t=TK_STATE.items.find(function(x){return x.id===id;});
-  if(!t||t.completed_at)return; /* completed tasks' time is frozen — nothing to tick */
-  el.textContent=tkTook(tkAge(t,Date.now()));
+  document.querySelectorAll('.tk-row-time').forEach(function(el){
+    var id=el.getAttribute('data-task-id');
+    var t=TK_STATE.items.find(function(x){return x.id===id;});
+    if(!t||t.completed_at)return; /* completed tasks' time is frozen — nothing to tick */
+    el.textContent='Open '+tkTook(tkAge(t,Date.now()));
+  });
 },60000);
 
 /* ── mutations ── */
@@ -22261,11 +22359,14 @@ function tkAddTask(){
       var row=rows&&rows[0];
       /* Carlos's real feedback, 2026-12-24: typing a title, tapping Add,
          THEN having to tap into the task again just to set who it's for
-         and when it's due felt like too many steps. Opening the new
-         task's own detail panel immediately removes that extra tap —
-         Assignee/Due are right there the moment it's created. */
-      if(row){ TK_STATE.items.unshift(row); TK_STATE.sel=row.id; }
-      TK_STATE.tab='all';
+         and when it's due felt like too many steps — Assignee/Due are
+         inline on the row itself now, so the new task is already fully
+         editable the moment it lands; just make sure it's visible. */
+      if(row)TK_STATE.items.unshift(row);
+      /* A brand-new task has no due date yet, so Period=month/week would
+         hide it immediately after creating it — switch to All time too,
+         not just the All chip, so it's visibly there to fill in. */
+      TK_STATE.status='active'; TK_STATE.chip='all'; TK_STATE.period='all';
       tkRender();
     })
     .catch(function(e){
@@ -22309,62 +22410,6 @@ function tkSetAssignee(id,v){ tkSetField(id,'assignee_id',v); }
 function tkSetDue(id,v){ tkSetField(id,'due_date',v); }
 function tkSetPriority(id,v){ tkSetField(id,'priority',v); }
 
-/* ══════════════════════════════════════════════════════
-   Due-date picker — a calendar popover instead of the native
-   <input type=date>, which on some browsers/OSes opens as a plain
-   typed mm/dd/yyyy field rather than a visual calendar (Carlos's ask).
-   Open/month-in-view live in TK_STATE since only one task's detail
-   panel is ever shown at a time, same approach as avatarPickerOpen.
-   ══════════════════════════════════════════════════════ */
-function tkDueCalHtml(t){
-  var ym=TK_STATE.dueCalMonth||(t.due_date?t.due_date.slice(0,7):tkChicagoToday().slice(0,7));
-  var year=parseInt(ym.slice(0,4),10), monthIdx=parseInt(ym.slice(5,7),10)-1;
-  var today=tkChicagoToday();
-  var monthLabel=new Intl.DateTimeFormat('en-US',{month:'long',year:'numeric'}).format(new Date(year,monthIdx,1));
-  var html='<div class="tk-due-cal" id="tkDueCal">';
-  html+='<div class="tk-due-cal-head">'
-    +'<button type="button" class="tk-due-cal-nav" onclick="tkDueCalMonthStep(\''+t.id+'\',-1)" aria-label="Previous month">&#8249;</button>'
-    +'<span>'+monthLabel+'</span>'
-    +'<button type="button" class="tk-due-cal-nav" onclick="tkDueCalMonthStep(\''+t.id+'\',1)" aria-label="Next month">&#8250;</button>'
-    +'</div>';
-  html+='<div class="tk-due-cal-weekdays">'+['S','M','T','W','T','F','S'].map(function(w){return '<span>'+w+'</span>';}).join('')+'</div>';
-  html+='<div class="tk-due-cal-grid">';
-  tkCalGridDays(year,monthIdx).forEach(function(d){
-    if(d===null){ html+='<span class="tk-due-cal-blank"></span>'; return; }
-    var ds=tkYmd(year,monthIdx,d);
-    var cls='tk-due-cal-day'+(ds===today?' today':'')+(ds===t.due_date?' sel':'');
-    html+='<button type="button" class="'+cls+'" onclick="tkPickDueDate(\''+t.id+'\',\''+ds+'\')">'+d+'</button>';
-  });
-  html+='</div>';
-  html+='<div class="tk-due-cal-foot">'
-    +'<button type="button" class="tk-due-cal-link" onclick="tkPickDueDate(\''+t.id+'\',\''+today+'\')">Today</button>'
-    +(t.due_date?'<button type="button" class="tk-due-cal-link" onclick="tkClearDueDate(\''+t.id+'\')">Clear</button>':'')
-    +'</div>';
-  html+='</div>';
-  return html;
-}
-function tkToggleDueCal(taskId){
-  if(TK_STATE.dueCalOpen){ TK_STATE.dueCalOpen=false; TK_STATE.dueCalMonth=null; tkRender(); return; }
-  var t=TK_STATE.items.find(function(x){return x.id===taskId;});
-  TK_STATE.dueCalMonth=(t&&t.due_date)?t.due_date.slice(0,7):tkChicagoToday().slice(0,7);
-  TK_STATE.dueCalOpen=true;
-  tkRender();
-}
-function tkDueCalMonthStep(taskId,delta){
-  var ym=TK_STATE.dueCalMonth||tkChicagoToday().slice(0,7);
-  var year=parseInt(ym.slice(0,4),10), monthIdx=parseInt(ym.slice(5,7),10)-1;
-  var next=new Date(year,monthIdx+delta,1);
-  TK_STATE.dueCalMonth=next.getFullYear()+'-'+String(next.getMonth()+1).padStart(2,'0');
-  tkRender();
-}
-function tkPickDueDate(taskId,dateStr){
-  TK_STATE.dueCalOpen=false; TK_STATE.dueCalMonth=null;
-  tkSetDue(taskId,dateStr);
-}
-function tkClearDueDate(taskId){
-  TK_STATE.dueCalOpen=false; TK_STATE.dueCalMonth=null;
-  tkSetDue(taskId,'');
-}
 /* Clicking the option already selected clears it back to the default
    (hash-assigned color / plain initials), a reset with no separate
    button needed. tkRender() rebuilds the whole #tasksAppRoot, which
@@ -22388,13 +22433,10 @@ function tkSaveMyAvatar(emoji,color){
 /* ══════════════════════════════════════════════════════
    Icon & color picker — a popover anchored to the toolbar's own
    avatar button, right inside Tasks (Carlos's explicit ask: he didn't
-   want a trip to the app's main Settings page for this). An earlier
-   version put the same picker on a full-screen view inside Tasks with
-   a back button that turned out invisible on desktop (.tk-back is
-   deliberately hidden above the 760px breakpoint, since the list
-   stays on screen next to the detail panel there) — a popover avoids
-   that trap entirely since it's just an overlay over the existing
-   screen, closed with its own × or a click outside it.
+   want a trip to the app's main Settings page for this). A popover
+   avoids ever needing a separate full-screen view for it — it's just
+   an overlay over the existing screen, closed with its own × or a
+   click outside it.
    ══════════════════════════════════════════════════════ */
 function tkToggleAvatarPicker(){
   TK_STATE.avatarPickerOpen=!TK_STATE.avatarPickerOpen;
@@ -22474,13 +22516,11 @@ function tkDeleteTask(id){
   if(!t)return;
   if(!confirm('Delete "'+t.title+'"? This cannot be undone.'))return;
   TK_STATE.items=TK_STATE.items.filter(function(x){return x.id!==id;});
-  TK_STATE.sel=null;
   tkRender();
   authedFetch(SUPA_URL+'/rest/v1/rpc/soft_delete_task',{method:'POST',body:JSON.stringify({p_task_id:id})})
     .then(function(r){ if(!r.ok){var e=new Error('http');e.status=r.status;throw e;} })
     .catch(function(e){
       TK_STATE.items.unshift(t);
-      TK_STATE.sel=id;
       tkRender();
       showToast(accessErrorMessage(e,'delete that task'));
     });

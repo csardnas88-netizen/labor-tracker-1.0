@@ -255,5 +255,57 @@ module.exports = {
     t.assert(/tk-pill-comments[^>]*>\s*<svg class="icon-inline"><use href="#i-message"\/><\/svg>\s*2</.test(commentedHtml), 'a task with 2 comments (only ITS OWN, not another task\'s) shows a 2-comment signal right on the list row');
     const noCommentsHtml = win.tkRowHtml({ id: 'no-comments-task', title: 'No comments', assignee_id: null, due_date: null, priority: 'normal', created_by: 'uid-1', created_at: '2026-12-20T10:00:00Z', completed_by: null, completed_at: null }, null);
     t.assert(noCommentsHtml.indexOf('tk-pill-comments') === -1, 'a task with no comments shows no comment signal at all — not a "0" badge cluttering every row');
+
+    // ── Status/Period/chip filtering + default sort — Carlos's "implementa
+    // la F" ask, 2026-12-27: the view opens already filtered to what
+    // matters (Needs attention, this month) and sorted by due date,
+    // instead of a flat unsorted dump; Completed/All read like a history
+    // feed grouped and sorted by when something actually finished. ──
+    pinClock(win, '2026-12-27T18:00:00Z'); // noon in Chicago
+    const today = win.tkChicagoToday();
+    t.eq(today, '2026-12-27', 'pinned "today" for the period/chip checks below');
+
+    t.eq(win.tkChicagoDateOf('2026-12-20T20:14:00Z'), '2026-12-20', 'tkChicagoDateOf converts a full timestamp to its Chicago-local calendar date, same convention as tkChicagoToday');
+    t.eq(win.tkIsThisWeek('2026-12-30', today), true, '3 days out still counts as this week');
+    t.eq(win.tkIsThisWeek('2027-01-10', today), false, '2 weeks out is not this week');
+    t.eq(win.tkIsThisWeek('2026-12-20', today), true, '7 days ago still counts as this week (the window is symmetric)');
+
+    const openDueDec24 = { due_date: '2026-12-24', completed_at: null };
+    const openNoDue = { due_date: null, completed_at: null };
+    const doneDec20 = { due_date: '2026-12-10', completed_at: '2026-12-20T15:00:00Z' };
+    t.eq(win.tkPeriodDate(openDueDec24), '2026-12-24', "an open task's period date is its own due date");
+    t.eq(win.tkPeriodDate(doneDec20), '2026-12-20', "a completed task's period date is when it was actually finished, not its old due date");
+    t.eq(win.tkMatchPeriod(openNoDue, 'month', today), false, 'a task with no due date at all never matches a specific period — nothing to judge it by');
+    t.eq(win.tkMatchPeriod(openNoDue, 'all', today), true, 'All time always matches, even with no date');
+    t.eq(win.tkMatchPeriod(openDueDec24, 'month', today), true, 'Dec 24 falls inside December, same as "today" (Dec 27)');
+    t.eq(win.tkMatchPeriod({ due_date: '2026-11-15', completed_at: null }, 'month', today), false, 'a November due date does not match This month in December');
+    t.eq(win.tkMatchPeriod({ due_date: '2026-11-15', completed_at: null }, 'lastmonth', today), true, 'a November due date matches Last month from December');
+    t.eq(win.tkMatchPeriod(doneDec20, 'month', today), true, "a completed task matches Period by its completion month, not its (earlier) due date");
+
+    t.eq(win.tkIsOverdue({ due_date: '2026-12-24', completed_at: null }, today), true, 'a past due date on a still-open task is overdue');
+    t.eq(win.tkIsOverdue({ due_date: '2026-12-27', completed_at: null }, today), false, "today's own due date is not yet overdue");
+    t.eq(win.tkIsOverdue({ due_date: '2026-12-24', completed_at: '2026-12-25T10:00:00Z' }, today), false, 'a completed task is never overdue, whatever its old due date was');
+    t.eq(win.tkIsDueToday({ due_date: '2026-12-27', completed_at: null }, today), true, 'due today reads as due today');
+    t.eq(win.tkIsDueToday({ due_date: '2026-12-28', completed_at: null }, today), false, 'tomorrow is not due today');
+
+    t.eq(win.tkMatchChip({ priority: 'high', completed_at: null }, 'all', myId, today), true, "the All chip matches everything");
+    t.eq(win.tkMatchChip({ assignee_id: myId, completed_at: null }, 'mine', myId, today), true, 'Mine reuses tkMatchTab\'s own "mine" semantics');
+    t.eq(win.tkMatchChip({ assignee_id: 'uid-other', completed_at: null }, 'mine', myId, today), false, "Mine excludes someone else's task");
+    t.eq(win.tkMatchChip({ due_date: '2026-12-24', completed_at: null }, 'overdue', myId, today), true, 'Overdue chip matches an overdue task');
+    t.eq(win.tkMatchChip({ due_date: '2026-12-27', completed_at: null }, 'today', myId, today), true, 'Due today chip matches a today-due task');
+    t.eq(win.tkMatchChip({ priority: 'high', completed_at: null }, 'high', myId, today), true, 'High priority chip matches a high-priority task');
+    t.eq(win.tkMatchChip({ priority: 'low', completed_at: null }, 'high', myId, today), false, 'High priority chip excludes a low-priority task');
+    t.eq(win.tkMatchChip({ assignee_id: null, completed_at: null }, 'unassigned', myId, today), true, 'Unassigned chip matches a task with no assignee');
+    t.eq(win.tkMatchChip({ due_date: '2026-12-24', completed_at: null }, 'attn', myId, today), true, 'Needs attention matches an overdue task');
+    t.eq(win.tkMatchChip({ due_date: '2026-12-27', completed_at: null }, 'attn', myId, today), true, 'Needs attention matches a due-today task');
+    t.eq(win.tkMatchChip({ due_date: '2026-12-30', completed_at: null }, 'attn', myId, today), false, 'Needs attention excludes a task due later this week — not urgent yet');
+
+    const dueSoon = { id: 'soon', due_date: '2026-12-28' };
+    const dueOverdue = { id: 'overdue', due_date: '2026-12-24' };
+    const dueNone = { id: 'none', due_date: null };
+    const sortedAsc = win.tkSortByDue([dueSoon, dueOverdue, dueNone], false);
+    t.eq(sortedAsc.map(x => x.id).join(','), 'overdue,soon,none', 'ascending due-date sort puts the most overdue first and no-due-date tasks last');
+    const sortedDesc = win.tkSortByDue([dueSoon, dueOverdue, dueNone], true);
+    t.eq(sortedDesc.map(x => x.id).join(','), 'none,soon,overdue', 'descending sort (used for Completed/All, most-recent-first) reverses that same order');
   }
 };

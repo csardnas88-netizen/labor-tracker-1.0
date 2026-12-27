@@ -25,15 +25,21 @@ module.exports = {
     t.assert(root, 'tasksAppRoot must exist once the Dashboard is showing');
 
     // Seed Tasks state directly (no network involved) exactly as if a
-    // real load had already finished, with one task open in the detail
-    // panel — the same scenario as commenting on Rebeca's task.
+    // real load had already finished, with her task visible in the
+    // (now always-expanded, no detail panel) row — the same scenario as
+    // commenting on Rebeca's task.
     win.TK_STATE.loaded = true; win.TK_STATE.loading = false; win.TK_STATE.error = null;
     win.TK_STATE.myId = 'uid-carlos';
     win.TK_STATE.members = [{ user_id: 'uid-carlos', display_name: 'Carlos', role: 'admin', active: true }];
     win.TK_STATE.membersById = { 'uid-carlos': win.TK_STATE.members[0] };
     win.TK_STATE.items = [{ id: 't1', title: "Rebeca's task", assignee_id: 'uid-carlos', due_date: null, priority: 'normal', created_by: 'uid-carlos', created_at: new win.Date().toISOString(), completed_by: null, completed_at: null, deleted_at: null }];
     win.TK_STATE.steps = []; win.TK_STATE.comments = [];
-    win.TK_STATE.sel = 't1';
+    // This task has no due date, so it wouldn't show under the real
+    // default "Needs attention" chip / "This month" period (nothing to
+    // judge urgency from) — widen both so it's visible, since what this
+    // test actually cares about is node/typing preservation across an
+    // unrelated Dashboard rebuild, not the filter defaults.
+    win.TK_STATE.chip = 'all'; win.TK_STATE.period = 'all';
     win.tkRender();
 
     const commentBox = root.querySelector('[id^="tkCommentInput_"]');
