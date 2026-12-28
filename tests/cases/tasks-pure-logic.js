@@ -319,5 +319,14 @@ module.exports = {
     t.eq(win.tkMatchAssignee({ assignee_id: 'uid-rebeca' }, 'uid-rebeca'), true, "a task assigned to Rebeca matches Rebeca's filter");
     t.eq(win.tkMatchAssignee({ assignee_id: 'uid-alejandro' }, 'uid-rebeca'), false, "someone else's task doesn't match Rebeca's filter");
     t.eq(win.tkMatchAssignee({ assignee_id: null }, 'uid-rebeca'), false, "an unassigned task doesn't match Rebeca's filter either");
+
+    // ── tkCanEditPriority — Carlos's confirmed rule, 2026-12-28: priority
+    // is set at creation and only the creator (or an admin) can change it
+    // afterward — same creator-or-admin authorization soft_delete_task
+    // already uses server-side; this is only the client-side mirror that
+    // decides whether the row shows an editable select or a plain badge. ──
+    t.eq(win.tkCanEditPriority('uid-ingrid', 'uid-ingrid', 'member'), true, 'the task\'s own creator can always edit its priority');
+    t.eq(win.tkCanEditPriority('uid-ingrid', 'uid-carlos', 'member'), false, "someone who didn't create the task (and isn't an admin) cannot");
+    t.eq(win.tkCanEditPriority('uid-ingrid', 'uid-carlos', 'admin'), true, "an admin can edit any task's priority, even one they didn't create");
   }
 };

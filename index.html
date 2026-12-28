@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Labor"/>
-<meta name="app-version" content="7.173.1"/>
+<meta name="app-version" content="7.173.2"/>
 <meta name="theme-color" content="#1B2230"/>
 <title>Labor</title>
 <link rel="manifest" href="./manifest.json"/>
@@ -1244,7 +1244,17 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
 #tasks-app .tk-pill-high{padding:2px 8px;border-radius:10px;background:#FDEBE3;color:#A1350F;font-size:13px;font-weight:600;}
 #tasks-app .tk-pill-steps{padding:2px 8px;border-radius:10px;background:#EDF3E2;color:#466B20;font-size:13px;font-weight:600;}
 #tasks-app .tk-pill-comments{padding:2px 8px;border-radius:10px;background:#EAF1FB;color:#1B4F8C;font-size:13px;font-weight:600;white-space:nowrap;}
-#tasks-app .tk-row-pri-select{height:28px;padding:0 6px;border:1px solid #E1E6E6;border-radius:7px;background:#fff;font-size:12.5px;color:#1B2028;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
+#tasks-app .tk-row-pri-select{height:28px;padding:0 6px;border:1px solid #E1E6E6;border-radius:7px;background:#fff;font-size:12.5px;font-weight:600;color:#1B2028;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
+/* High needs to read as urgent at a glance (Carlos's ask, 2026-12-28) —
+   a solid fill, not just a pale tint like Medium/Low get. Only the
+   task's creator (or an admin) sees this as an editable <select>;
+   everyone else gets the plain, non-interactive .tk-pri-badge version —
+   enforced for real server-side (task_items_guard_priority trigger),
+   this is just what the UI shows to match. */
+#tasks-app .tk-row-pri-select.tk-pri-high,#tasks-app .tk-pri-badge.tk-pri-high{background:#A1350F;color:#fff;border-color:#A1350F;}
+#tasks-app .tk-row-pri-select.tk-pri-medium,#tasks-app .tk-pri-badge.tk-pri-medium{background:#FBF2DD;color:#8A6A12;border-color:#F0E2BE;}
+#tasks-app .tk-row-pri-select.tk-pri-low,#tasks-app .tk-pri-badge.tk-pri-low{background:#F5F7F7;color:#5F6673;}
+#tasks-app .tk-pri-badge{display:inline-flex;align-items:center;height:28px;padding:0 9px;border-radius:7px;font-size:12.5px;font-weight:700;border:1px solid transparent;cursor:default;}
 #tasks-app .tk-row-due-input{height:28px;padding:0 6px;border:1px solid #E1E6E6;border-radius:7px;background:#fff;font-size:12.5px;color:#1B2028;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
 #tasks-app .tk-due-today{color:#A1350F;font-weight:600;}
 #tasks-app .tk-row-assignee-wrap{align-self:center;position:relative;flex-shrink:0;}
@@ -5152,6 +5162,10 @@ function playConfettiSound(){
    can see, in plain language, what changed.
    ══════════════════════════════════════════════════════ */
 var CHANGELOG=[
+  {
+    v:'7.173.2', date:'2026-12-28',
+    features:['Tasks: High priority is now a solid red badge instead of blending into a plain dropdown — Medium/Low stay subtler. Also confirmed and locked in a rule: priority can only be changed by whoever created the task (or an admin) — everyone else now sees a plain, non-editable badge instead of a dropdown, and it\'s enforced on the server too, not just hidden in the screen.']
+  },
   {
     v:'7.173.1', date:'2026-12-28',
     features:['Tasks: "Created by" wasn\'t evident enough as just a name — it now shows that person\'s own avatar too, same as the assignee.']
@@ -21998,6 +22012,14 @@ function tkMatchAssignee(t,assigneeId){
   if(!assigneeId)return true;
   return t.assignee_id===assigneeId;
 }
+/* Carlos's rule, confirmed 2026-12-28: priority is set when a task is
+   created and only the creator (or an admin) can change it afterward —
+   same creator-or-admin authorization soft_delete_task already uses
+   server-side (task_items_guard_priority trigger enforces this for
+   real; this mirrors it client-side just to decide the UI). */
+function tkCanEditPriority(createdBy,myId,myRole){
+  return createdBy===myId||myRole==='admin';
+}
 function tkMemberName(userId){
   if(!userId)return 'Anyone';
   var m=TK_STATE.membersById[userId];
@@ -22300,12 +22322,18 @@ function tkRowHtml(t){
     +(commentCount?'<span class="tk-pill-comments" title="'+commentCount+' comment'+(commentCount===1?'':'s')+'"><svg class="icon-inline"><use href="#i-message"/></svg> '+commentCount+'</span>':'')
     +'</div>';
   if(isOpen){
+    var priKey=t.priority==='high'?'high':(t.priority==='low'?'low':'medium');
+    var priLabel=priKey==='high'?'High':(priKey==='low'?'Low':'Medium');
+    var myRole=TK_STATE.membersById[TK_STATE.myId]&&TK_STATE.membersById[TK_STATE.myId].role;
+    var priEditable=tkCanEditPriority(t.created_by,TK_STATE.myId,myRole);
     html+='<div class="tk-row-meta">'
-      +'<select class="tk-row-pri-select" onchange="tkSetPriority(\''+t.id+'\',this.value)" aria-label="Priority">'
-        +'<option value="low"'+(t.priority==='low'?' selected':'')+'>Low</option>'
-        +'<option value="medium"'+(t.priority!=='high'&&t.priority!=='low'?' selected':'')+'>Medium</option>'
-        +'<option value="high"'+(t.priority==='high'?' selected':'')+'>High</option>'
-      +'</select>'
+      +(priEditable
+        ?('<select class="tk-row-pri-select tk-pri-'+priKey+'" onchange="tkSetPriority(\''+t.id+'\',this.value)" aria-label="Priority">'
+          +'<option value="low"'+(priKey==='low'?' selected':'')+'>Low</option>'
+          +'<option value="medium"'+(priKey==='medium'?' selected':'')+'>Medium</option>'
+          +'<option value="high"'+(priKey==='high'?' selected':'')+'>High</option>'
+          +'</select>')
+        :('<span class="tk-pri-badge tk-pri-'+priKey+'" title="Only '+escHtml(tkMemberName(t.created_by))+' or an admin can change this task\'s priority">'+priLabel+'</span>'))
       +'<input type="date" class="tk-row-due-input" value="'+(t.due_date||'')+'" onchange="tkSetDue(\''+t.id+'\',this.value)" aria-label="Due date">'
       +(dueLbl==='No date'?'':(dueLbl==='Today'?'<span class="tk-due-today">due today</span>':'<span>due '+escHtml(dueLbl)+'</span>'))
       +'<span class="tk-row-time" data-task-id="'+t.id+'">Open '+tkTook(tkAge(t,Date.now()))+'</span>'
