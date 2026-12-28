@@ -38,8 +38,11 @@ module.exports = {
     // default "Needs attention" chip / "This month" period (nothing to
     // judge urgency from) — widen both so it's visible, since what this
     // test actually cares about is node/typing preservation across an
-    // unrelated Dashboard rebuild, not the filter defaults.
+    // unrelated Dashboard rebuild, not the filter defaults. The comment
+    // composer also starts collapsed behind "+ Add a comment" now — mark
+    // it revealed, same as if Carlos had actually clicked that first.
     win.TK_STATE.chip = 'all'; win.TK_STATE.period = 'all';
+    win.TK_STATE.revealedComment = { t1: true };
     win.tkRender();
 
     const commentBox = root.querySelector('[id^="tkCommentInput_"]');

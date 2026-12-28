@@ -183,17 +183,21 @@ module.exports = {
     t.eq(taskAComments[0].id, 'c2', 'comments for a task read oldest first, like a chronological thread');
     t.eq(taskAComments[1].id, 'c1', 'comments for a task read oldest first (second position)');
 
-    // tkUpsertStep/tkUpsertComment: realtime pushes upsert by id, and a
-    // comment (append-only — task_comments carries no UPDATE/DELETE RLS
-    // policy) is never overwritten once it exists locally.
+    // tkUpsertStep/tkUpsertComment: realtime pushes upsert by id.
     win.tkUpsertStep({ id: 's1', task_id: 'taskA', title: 'First', created_at: '2026-12-20T10:00:00Z', completed_at: '2026-12-23T10:00:00Z' });
     t.eq(win.TK_STATE.steps.find(s => s.id === 's1').completed_at, '2026-12-23T10:00:00Z', 'tkUpsertStep updates an existing step in place by id');
     win.tkUpsertStep({ id: 's4', task_id: 'taskA', title: 'Brand new', created_at: '2026-12-24T10:00:00Z', completed_at: null });
     t.eq(win.tkStepsForTask('taskA').length, 3, 'tkUpsertStep adds a step that was not already in state');
     const commentCountBefore = win.TK_STATE.comments.length;
-    win.tkUpsertComment({ id: 'c1', task_id: 'taskA', author_id: 'uid-1', body: 'edited?', created_at: '2026-12-22T10:00:00Z' });
-    t.eq(win.TK_STATE.comments.length, commentCountBefore, "tkUpsertComment is a no-op for a comment id that already exists — comments can't be edited");
-    t.eq(win.TK_STATE.comments.find(c => c.id === 'c1').body, 'Later note', 'an existing comment keeps its original body — tkUpsertComment never overwrites it');
+    // Carlos's real ask, 2026-12-28: he couldn't fix a typo in his own
+    // comment. Comments are no longer append-only (task_comments_update
+    // RLS policy, author-only) — a realtime push for an existing id now
+    // updates it in place, same as a step or a task.
+    win.tkUpsertComment({ id: 'c1', task_id: 'taskA', author_id: 'uid-1', body: 'edited!', created_at: '2026-12-22T10:00:00Z', edited_at: '2026-12-28T10:00:00Z' });
+    t.eq(win.TK_STATE.comments.length, commentCountBefore, 'tkUpsertComment does not add a duplicate for an id that already exists');
+    t.eq(win.TK_STATE.comments.find(c => c.id === 'c1').body, 'edited!', 'tkUpsertComment now updates an existing comment in place by id, same as tkUpsertStep');
+    win.tkUpsertComment({ id: 'c4', task_id: 'taskA', author_id: 'uid-1', body: 'Brand new comment', created_at: '2026-12-28T11:00:00Z' });
+    t.eq(win.tkCommentsForTask('taskA').length, 3, 'tkUpsertComment still adds a comment that was not already in state');
 
     // ── Due-date calendar popover (tkCalGridDays/tkYmd) — replaced the
     // native <input type=date>, which on some browsers/OSes opens as a
@@ -307,5 +311,13 @@ module.exports = {
     t.eq(sortedAsc.map(x => x.id).join(','), 'overdue,soon,none', 'ascending due-date sort puts the most overdue first and no-due-date tasks last');
     const sortedDesc = win.tkSortByDue([dueSoon, dueOverdue, dueNone], true);
     t.eq(sortedDesc.map(x => x.id).join(','), 'none,soon,overdue', 'descending sort (used for Completed/All, most-recent-first) reverses that same order');
+
+    // ── Assignee filter ("see Rebeca's tasks") — Carlos's ask, 2026-12-28,
+    // independent of Status/chip/Period so it works across Active AND
+    // Completed at once. ──
+    t.eq(win.tkMatchAssignee({ assignee_id: 'uid-rebeca' }, ''), true, 'Everyone (empty filter) matches any task');
+    t.eq(win.tkMatchAssignee({ assignee_id: 'uid-rebeca' }, 'uid-rebeca'), true, "a task assigned to Rebeca matches Rebeca's filter");
+    t.eq(win.tkMatchAssignee({ assignee_id: 'uid-alejandro' }, 'uid-rebeca'), false, "someone else's task doesn't match Rebeca's filter");
+    t.eq(win.tkMatchAssignee({ assignee_id: null }, 'uid-rebeca'), false, "an unassigned task doesn't match Rebeca's filter either");
   }
 };
