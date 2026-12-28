@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Labor"/>
-<meta name="app-version" content="7.173.2"/>
+<meta name="app-version" content="7.174.0"/>
 <meta name="theme-color" content="#1B2230"/>
 <title>Labor</title>
 <link rel="manifest" href="./manifest.json"/>
@@ -1403,12 +1403,13 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
      clips at the real screen edge, so children are free to overshoot the
      scene box). .hkl-bob carries the bounce, nested inside so both
      transforms compose instead of fighting over the same property. */
-  /* Carlos, 2026-11-10: at least 50% slower — 2.6s → 5.5s (more than
-     double) for the same travel distance. Only the crossing speed
-     changes; bounce/wheel-spin/hose-sweep durations are untouched on
-     purpose, same as a real vehicle's wheels can spin fast while it
-     drives slowly. */
-  #appLoader .hkl-rig{position:absolute;inset:0;animation:hkl-cross 5.5s linear infinite;}
+  /* Carlos, 2026-12-28: dropped the left-to-right crossing entirely — she
+     now stays put in the center (this is exactly where the crossing's own
+     midpoint already placed her, so nothing else needed repositioning).
+     That removes the reason the splash ever needed a 5.5s minimum: with
+     nothing crossing, there's no "cut off mid-travel" to avoid, so the
+     loading phase can be short again. */
+  #appLoader .hkl-rig{position:absolute;inset:0;}
   #appLoader .hkl-bob{position:relative;width:100%;height:100%;animation:hkl-bounce .35s ease-in-out infinite;}
   #appLoader .hkl-character{position:absolute;left:62px;top:45px;width:120px;height:190px;}
   #appLoader .hkl-head{position:absolute;width:48px;height:54px;left:36px;top:0;background:var(--hkl-skin);border-radius:48% 48% 46% 46%;z-index:5;}
@@ -1473,10 +1474,10 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
   #appLoader .hkl-shadow{position:absolute;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.45),transparent 70%);filter:blur(2px);}
   #appLoader .hkl-shadow-cart{left:70px;top:248px;width:102px;height:16px;}
   #appLoader .hkl-shadow-tow{left:-28px;top:245px;width:50px;height:12px;}
-  /* Speed-trail dashes off the rear (tow) end — at 5.5s/crossing the
-     wheel-spin alone reads too slow to sell "moving," so these pulse on
-     their own fast, independent cycle to suggest ground rushing by. */
-  #appLoader .hkl-speedline{position:absolute;height:3px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(240,207,122,.55));animation:hkl-speed .5s linear infinite;}
+  /* Speed-trail dashes used to sell "moving" alongside the crossing —
+     with the rig stationary now, trailing dashes off a cart that never
+     goes anywhere would just look like a stray rendering glitch. */
+  #appLoader .hkl-speedline{display:none;position:absolute;height:3px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(240,207,122,.55));animation:hkl-speed .5s linear infinite;}
   #appLoader .hkl-sl1{left:-72px;top:234px;width:24px;animation-delay:0s}
   #appLoader .hkl-sl2{left:-80px;top:242px;width:18px;animation-delay:.15s}
   #appLoader .hkl-sl3{left:-68px;top:226px;width:14px;animation-delay:.3s}
@@ -1488,7 +1489,6 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
   #appLoader .hkl-dot:nth-child(2){animation-delay:.18s}
   #appLoader .hkl-dot:nth-child(3){animation-delay:.36s}
   #appLoader .hkl-dot:nth-child(4){animation-delay:.54s}
-  @keyframes hkl-cross{0%{transform:translateX(-65vw)}100%{transform:translateX(65vw)}}
   @keyframes hkl-bounce{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-1deg)}}
   @keyframes hkl-wheel-spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
   @keyframes hkl-tow-sweep{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(12deg)}}
@@ -1553,11 +1553,13 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
   </div>
 </div>
 <script>
-  /* Splash loader: guarantees the cart finishes one full left-to-right
-     crossing pass (hkl-cross is 5.5s) before fading out, instead of fading
-     mid-sweep — a fast boot used to cut it off a few hundred ms in, so the
-     cart never visibly reached center. A hard fallback removes it even if
-     the app's boot code never calls hide, so it can never trap the user. */
+  /* Splash loader: a short minimum on-screen time so it doesn't flash,
+     then fades out. Carlos, 2026-12-28: she no longer crosses the screen
+     (stays centered instead), so there's no "cut off mid-travel" risk
+     left to guard against — the 5.5s minimum that used to force a full
+     crossing pass is gone, back to a quick floor. A hard fallback still
+     removes it even if the app's boot code never calls hide, so it can
+     never trap the user. */
   window.__hklLoaderStart=Date.now();
   window.__hklHidden=false;
   window.__hklScheduled=false;
@@ -1565,9 +1567,9 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
     if(window.__hklHidden||window.__hklScheduled)return;
     var loader=document.getElementById('appLoader');
     if(!loader)return;
-    var CROSS=5500;
+    var MIN=700;
     var elapsed=Date.now()-window.__hklLoaderStart;
-    var wait=elapsed<CROSS?CROSS-elapsed:0;
+    var wait=elapsed<MIN?MIN-elapsed:0;
     window.__hklScheduled=true;
     setTimeout(function(){
       window.__hklHidden=true;
@@ -5162,6 +5164,10 @@ function playConfettiSound(){
    can see, in plain language, what changed.
    ══════════════════════════════════════════════════════ */
 var CHANGELOG=[
+  {
+    v:'7.174.0', date:'2026-12-28',
+    fixes:['The loading screen no longer sends the housekeeper and her cart crossing the whole screen — she stays centered instead, bouncing/vacuuming in place. That was the only reason the splash needed a 5.5-second minimum (so the crossing never got cut off mid-travel); with nothing crossing anymore, the loading phase is quick again.']
+  },
   {
     v:'7.173.2', date:'2026-12-28',
     features:['Tasks: High priority is now a solid red badge instead of blending into a plain dropdown — Medium/Low stay subtler. Also confirmed and locked in a rule: priority can only be changed by whoever created the task (or an admin) — everyone else now sees a plain, non-editable badge instead of a dropdown, and it\'s enforced on the server too, not just hidden in the screen.']
