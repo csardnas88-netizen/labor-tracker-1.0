@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Labor"/>
-<meta name="app-version" content="7.172.1"/>
+<meta name="app-version" content="7.172.2"/>
 <meta name="theme-color" content="#1B2230"/>
 <title>Labor</title>
 <link rel="manifest" href="./manifest.json"/>
@@ -1205,14 +1205,15 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
 #tasks-app .tk-chip.active{background:#EDF3E2;border-color:#5C8A2E;color:#466B20;}
 #tasks-app .tk-chip .cnt{font-size:10.5px;font-weight:700;background:#F5F7F7;padding:1px 6px;border-radius:99px;color:#8A939E;}
 #tasks-app .tk-chip.active .cnt{background:rgba(255,255,255,.6);color:#466B20;}
-#tasks-app .tk-month-header{padding:8px 4px;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#8A939E;border-bottom:1px solid #E8ECEC;margin-top:6px;}
+#tasks-app .tk-month-header{grid-column:1/-1;padding:8px 4px;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#8A939E;border-bottom:1px solid #E8ECEC;margin-top:6px;}
 #tasks-app .tk-add-row{display:flex;align-items:center;gap:12px;height:52px;border-bottom:1px solid #C9D1D1;margin-bottom:4px;}
 #tasks-app .tk-add-row input{flex:1;min-width:0;height:44px;border:0;background:transparent;font-size:16px;color:#1B2028;outline:none;}
 #tasks-app .tk-add-row input::placeholder{color:#5F6673;}
 #tasks-app .tk-add-btn{height:36px;padding:0 16px;border:0;border-radius:18px;background:#5C8A2E;color:#fff;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;}
 #tasks-app .tk-add-btn:disabled{opacity:.4;cursor:default;}
 #tasks-app .tk-summary{font-size:15px;color:#5F6673;margin:4px 0 14px;}
-#tasks-app .tk-row-block{max-width:760px;border:1.5px solid rgba(92,138,46,.3);border-left:4px solid #5C8A2E;border-radius:14px;padding:10px 14px 10px 12px;margin-bottom:14px;background:#EDF3E2;box-shadow:0 2px 6px rgba(27,32,40,.08);}
+#tasks-app .tk-rows-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:14px;align-items:start;}
+#tasks-app .tk-row-block{border:1.5px solid rgba(92,138,46,.3);border-left:4px solid #5C8A2E;border-radius:14px;padding:10px 14px 10px 12px;background:#EDF3E2;box-shadow:0 2px 6px rgba(27,32,40,.08);}
 #tasks-app .tk-row-block:hover{border-color:rgba(70,107,32,.55);box-shadow:0 3px 10px rgba(27,32,40,.13);}
 #tasks-app .tk-row-toggle{display:inline-block;margin:2px 0 2px 40px;border:0;background:transparent;color:#466B20;font-size:12.5px;font-weight:700;cursor:pointer;padding:2px 0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
 #tasks-app .tk-row-toggle:hover{text-decoration:underline;}
@@ -5139,6 +5140,10 @@ function playConfettiSound(){
    can see, in plain language, what changed.
    ══════════════════════════════════════════════════════ */
 var CHANGELOG=[
+  {
+    v:'7.172.2', date:'2026-12-28',
+    features:['Tasks: narrowing the cards last time left a wide empty gutter on the right since they still stacked one per row. They now sit in a grid instead — several same-height cards side by side — so more tasks fit on one screen with less scrolling, instead of just leaving the extra width blank.']
+  },
   {
     v:'7.172.1', date:'2026-12-28',
     features:['Tasks cards get a bit more visual punch: a soft green tint instead of plain white, a bolder border with a colored left edge so one task doesn\'t blur into the next in a long list, and a narrower max width so a card doesn\'t stretch edge-to-edge on a wide screen.']
@@ -22440,6 +22445,14 @@ function tkBuildHtml(){
     }
   }
   else{
+    /* Carlos's ask, 2026-12-28: the narrower card left a huge blank gutter
+       on a wide screen, one task per row. A grid instead of a single
+       vertical stack lets several same-height cards sit side by side, so
+       more tasks fit on one screen with less up/down scrolling — each
+       card's own height is untouched, only how many fit across changes.
+       Month headers span every column (grid-column:1/-1) so they still
+       read as a full-width section break, not a card of their own. */
+    html+='<div class="tk-rows-grid">';
     var lastMonthKey=null;
     list.forEach(function(t){
       if(TK_STATE.status!=='active'){
@@ -22452,6 +22465,7 @@ function tkBuildHtml(){
       }
       html+=tkRowHtml(t);
     });
+    html+='</div>'; /* tk-rows-grid */
   }
   html+='</div>'; /* tasks-app */
   return html;
