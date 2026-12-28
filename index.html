@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Labor"/>
-<meta name="app-version" content="7.172.0"/>
+<meta name="app-version" content="7.172.1"/>
 <meta name="theme-color" content="#1B2230"/>
 <title>Labor</title>
 <link rel="manifest" href="./manifest.json"/>
@@ -1212,8 +1212,8 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
 #tasks-app .tk-add-btn{height:36px;padding:0 16px;border:0;border-radius:18px;background:#5C8A2E;color:#fff;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;}
 #tasks-app .tk-add-btn:disabled{opacity:.4;cursor:default;}
 #tasks-app .tk-summary{font-size:15px;color:#5F6673;margin:4px 0 14px;}
-#tasks-app .tk-row-block{border:1px solid #E1E6E6;border-radius:14px;padding:10px 14px 10px;margin-bottom:12px;background:#fff;box-shadow:0 1px 2px rgba(27,32,40,.05);}
-#tasks-app .tk-row-block:hover{border-color:#C9D1D1;}
+#tasks-app .tk-row-block{max-width:760px;border:1.5px solid rgba(92,138,46,.3);border-left:4px solid #5C8A2E;border-radius:14px;padding:10px 14px 10px 12px;margin-bottom:14px;background:#EDF3E2;box-shadow:0 2px 6px rgba(27,32,40,.08);}
+#tasks-app .tk-row-block:hover{border-color:rgba(70,107,32,.55);box-shadow:0 3px 10px rgba(27,32,40,.13);}
 #tasks-app .tk-row-toggle{display:inline-block;margin:2px 0 2px 40px;border:0;background:transparent;color:#466B20;font-size:12.5px;font-weight:700;cursor:pointer;padding:2px 0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
 #tasks-app .tk-row-toggle:hover{text-decoration:underline;}
 #tasks-app .tk-row-assignee-badge{position:absolute;right:-2px;bottom:-2px;width:14px;height:14px;border-radius:50%;background:#1B2028;color:#fff;font-size:8px;display:flex;align-items:center;justify-content:center;border:1.5px solid #fff;pointer-events:none;}
@@ -5139,6 +5139,10 @@ function playConfettiSound(){
    can see, in plain language, what changed.
    ══════════════════════════════════════════════════════ */
 var CHANGELOG=[
+  {
+    v:'7.172.1', date:'2026-12-28',
+    features:['Tasks cards get a bit more visual punch: a soft green tint instead of plain white, a bolder border with a colored left edge so one task doesn\'t blur into the next in a long list, and a narrower max width so a card doesn\'t stretch edge-to-edge on a wide screen.']
+  },
   {
     v:'7.172.0', date:'2026-12-28',
     features:['Tasks: a few real fixes from actually using it the first day. (1) Active now opens showing every open task by default — "Needs attention" and the other chips are there when you want to narrow down, but they\'re no longer what you see first. (2) You can edit your own comment (tap it) — comments used to be permanent once posted. (3) Reassigning a task to yourself (or anyone) is now an obvious pencil-badged avatar, not an invisible click target. (4) A new "Everyone ▾" filter in the toolbar lets you see just one person\'s tasks. (5) Each task is now a clearly bordered card instead of a thin line between them. (6) The description and comment boxes start collapsed behind a small "+ Add…" link instead of always showing a big empty box on every single task.']
