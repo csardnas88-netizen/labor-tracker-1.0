@@ -357,7 +357,7 @@ module.exports = {
     // + task_items_guard_acknowledgement trigger); this only decides what
     // the row shows. ──
     win.TK_STATE.myId = 'uid-carlos';
-    win.TK_STATE.membersById = { 'uid-rebeca': { display_name: 'Rebeca' }, 'uid-carlos': { display_name: 'Carlos' } };
+    win.TK_STATE.membersById = { 'uid-rebeca': { display_name: 'Rebeca' }, 'uid-carlos': { display_name: 'Carlos' }, 'uid-ingrid': { display_name: 'Ingrid' } };
     t.eq(win.tkAckHtml({ assignee_id: null, acknowledged_at: null }, false), '', 'an unassigned task has no acknowledgement UI at all — there is no one to have seen it yet');
     t.assert(win.tkAckHtml({ assignee_id: 'uid-rebeca', acknowledged_at: '2026-12-29T10:00:00Z', acknowledged_by: 'uid-rebeca' }, false).includes('Seen by'), 'an acknowledged task shows a "Seen by" stamp');
     t.assert(win.tkAckHtml({ id: 't1', assignee_id: 'uid-carlos', acknowledged_at: null }, false).includes('Acknowledge'), "the task's own assignee sees an Acknowledge button when it hasn't been seen yet");
@@ -389,5 +389,21 @@ module.exports = {
     const both = { id: 't-both', completed_at: null, assignee_id: 'uid-carlos', acknowledged_at: null };
     const commentsForBoth = [{ task_id: 't-both', author_id: 'uid-rebeca', created_at: '2026-12-29T12:00:00Z' }];
     t.eq(win.tkUnseenCountForMe([both], commentsForBoth, 'uid-carlos', {}), 1, 'a task that is BOTH a new assignment AND has an unread comment only counts once — this is a rough "go check Tasks" nudge, not a literal event tally');
+
+    // ── tkLatestUnreadComment / tkUnreadBannerHtml — Carlos's real
+    // feedback, 2026-12-29, after seeing a mockup of the first version: a
+    // small dot on the comment pill "no le va a ser claro a la persona".
+    // Replaced with a banner naming who left the newest unread comment. ──
+    const taskB = { id: 'task-b', completed_at: null, assignee_id: null, acknowledged_at: null };
+    const olderUnread = { task_id: 'task-b', author_id: 'uid-rebeca', created_at: '2026-12-29T09:00:00Z' };
+    const newerUnread = { task_id: 'task-b', author_id: 'uid-ingrid', created_at: '2026-12-29T11:00:00Z' };
+    t.eq(win.tkLatestUnreadComment(taskB, [olderUnread, newerUnread], 'uid-carlos', {}), newerUnread, 'names whoever left the NEWEST unread comment when there are several, not just the first one found');
+    t.eq(win.tkLatestUnreadComment(taskB, [olderUnread], 'uid-carlos', { 'task-b': '2026-12-29T10:00:00Z' }), null, 'a comment older than the last-read mark is not unread, so there is nothing to name');
+    win.TK_STATE.myId = 'uid-carlos';
+    win.TK_STATE.comments = [newerUnread];
+    win.TK_STATE.commentReads = {};
+    t.assert(win.tkUnreadBannerHtml(taskB).includes('Ingrid'), 'the banner names the actual commenter, not a generic "something new"');
+    win.TK_STATE.comments = [];
+    t.eq(win.tkUnreadBannerHtml(taskB), '', 'no banner at all when there is nothing unread');
   }
 };

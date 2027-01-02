@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Labor"/>
-<meta name="app-version" content="7.180.0"/>
+<meta name="app-version" content="7.181.0"/>
 <meta name="theme-color" content="#1B2230"/>
 <title>Labor</title>
 <link rel="manifest" href="./manifest.json"/>
@@ -1252,12 +1252,16 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
 #tasks-app .tk-pill-high{padding:2px 8px;border-radius:10px;background:#FDEBE3;color:#A1350F;font-size:13px;font-weight:600;}
 #tasks-app .tk-pill-steps{padding:2px 8px;border-radius:10px;background:#EDF3E2;color:#466B20;font-size:13px;font-weight:600;}
 #tasks-app .tk-pill-comments{padding:2px 8px;border-radius:10px;background:#EAF1FB;color:#1B4F8C;font-size:13px;font-weight:600;white-space:nowrap;}
-/* "Pending to read" (Carlos's ask, 2026-12-29): a small dot on the
-   comment-count pill, per-viewer (tkHasUnreadComment) — cleared a few
-   seconds after the task is actually on screen (tkScheduleMarkCommentsSeen),
-   not the instant the page loads, so there's a real moment to notice it. */
-#tasks-app .tk-pill-comments.tk-pill-unread{position:relative;background:#FDEBE3;color:#A1350F;}
-#tasks-app .tk-pill-comments.tk-pill-unread::after{content:'';position:absolute;top:-2px;right:-2px;width:8px;height:8px;border-radius:50%;background:#A1350F;border:1.5px solid #fff;}
+/* "Pending to read" (Carlos's ask, 2026-12-29) — first shipped as a small
+   dot on the comment-count pill; his real feedback after seeing a mockup
+   of it was that a dot "no le va a ser claro a la persona". This is
+   Option B of 3 shown: a full banner naming who commented, not just a
+   quiet dot — cleared a few seconds after the task is actually on screen
+   (tkScheduleMarkCommentsSeen), not the instant the page loads, so
+   there's a real moment to notice it. */
+#tasks-app .tk-unread-banner{display:flex;align-items:center;gap:8px;background:#A1350F;color:#fff;font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:9px;margin:8px 0 2px 40px;}
+#tasks-app .tk-unread-banner svg{width:15px;height:15px;flex-shrink:0;}
+#tasks-app .tk-unread-banner b{font-weight:800;}
 #tasks-app .tk-row-pri-select{height:28px;padding:0 6px;border:1px solid #E1E6E6;border-radius:7px;background:#fff;font-size:12.5px;font-weight:600;color:#1B2028;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
 /* High needs to read as urgent at a glance (Carlos's ask, 2026-12-28) —
    a solid fill, not just a pale tint like Medium/Low get. Only the
@@ -5200,6 +5204,10 @@ function playConfettiSound(){
    can see, in plain language, what changed.
    ══════════════════════════════════════════════════════ */
 var CHANGELOG=[
+  {
+    v:'7.181.0', date:'2026-12-29',
+    fixes:['Tasks: the "pending to read" dot on a comment\'s count pill wasn\'t evident enough — Carlos\'s real feedback after seeing a mockup of it. Replaced with a full banner naming who left the comment ("New comment from Rebeca"), shown after the 3 options he was shown to pick from.']
+  },
   {
     v:'7.180.0', date:'2026-12-29',
     features:['Tasks: a badge on Dashboard in the sidebar now shows how many tasks need your attention — a new assignment you haven\'t acknowledged, or a comment you haven\'t read — visible from any page, not just while already on Tasks. On the task itself, an unread comment shows a small red dot on the comment count; it clears a few seconds after you\'ve actually had it on screen, not the instant the page loads.']
@@ -22124,6 +22132,28 @@ function tkHasUnreadComment(t,comments,myId,commentReads){
     return c.task_id===t.id && c.author_id!==myId && (!lastRead||c.created_at>lastRead);
   });
 }
+/* The specific unread comment to name in the banner below — whoever
+   posted the NEWEST one still unread, same unread definition as
+   tkHasUnreadComment above. */
+function tkLatestUnreadComment(t,comments,myId,commentReads){
+  var lastRead=(commentReads&&commentReads[t.id])||null;
+  var best=null;
+  comments.forEach(function(c){
+    if(c.task_id!==t.id||c.author_id===myId)return;
+    if(lastRead&&c.created_at<=lastRead)return;
+    if(!best||c.created_at>best.created_at)best=c;
+  });
+  return best;
+}
+/* Carlos's real feedback, 2026-12-29, after seeing a mockup of the first
+   version: a small dot on the comment-count pill "no le va a ser claro a
+   la persona". Replaced with a full banner strip (Option B of 3 shown) —
+   names who left the comment, not just a generic "something's new". */
+function tkUnreadBannerHtml(t){
+  var c=tkLatestUnreadComment(t,TK_STATE.comments,TK_STATE.myId,TK_STATE.commentReads);
+  if(!c)return '';
+  return '<div class="tk-unread-banner"><svg class="icon-inline"><use href="#i-message"/></svg>New comment from <b>'+escHtml(tkMemberName(c.author_id))+'</b></div>';
+}
 /* The Dashboard nav badge's own count (Carlos's ask, 2026-12-29, same
    trip as the "pending to read" comment indicator): a single number for
    "tasks that need your attention" — a new assignment you haven't
@@ -22589,7 +22619,7 @@ function tkRowHtml(t){
        touched this" from the list alone, when she'd actually left
        comments explaining why it wasn't done — nothing on the row
        hinted there was anything to read without opening it. */
-    +(commentCount?'<span class="tk-pill-comments'+(tkHasUnreadComment(t,TK_STATE.comments,TK_STATE.myId,TK_STATE.commentReads)?' tk-pill-unread':'')+'" title="'+commentCount+' comment'+(commentCount===1?'':'s')+'"><svg class="icon-inline"><use href="#i-message"/></svg> '+commentCount+'</span>':'')
+    +(commentCount?'<span class="tk-pill-comments" title="'+commentCount+' comment'+(commentCount===1?'':'s')+'"><svg class="icon-inline"><use href="#i-message"/></svg> '+commentCount+'</span>':'')
     +'</div>';
   if(isOpen){
     var priKey=t.priority==='high'?'high':(t.priority==='low'?'low':'medium');
@@ -22616,6 +22646,7 @@ function tkRowHtml(t){
   }else{
     html+='<div class="tk-row-meta">Completed '+tkFmtDateTime(t.completed_at)+' <span class="tk-created-by">· Created by '+tkAvatarHtml(t.created_by,18)+' <b>'+escHtml(tkMemberName(t.created_by))+'</b></span>'+tkAckHtml(t,true)+'</div>';
   }
+  html+=tkUnreadBannerHtml(t);
   /* Carlos's explicit ask, 2026-12-28: the description should behave like
      comments — plain read-only text for everyone, click-to-edit only for
      whoever can actually change it — instead of sitting open as an
