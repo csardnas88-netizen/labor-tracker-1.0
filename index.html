@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Labor"/>
-<meta name="app-version" content="7.179.0"/>
+<meta name="app-version" content="7.180.0"/>
 <meta name="theme-color" content="#1B2230"/>
 <title>Labor</title>
 <link rel="manifest" href="./manifest.json"/>
@@ -1252,6 +1252,12 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
 #tasks-app .tk-pill-high{padding:2px 8px;border-radius:10px;background:#FDEBE3;color:#A1350F;font-size:13px;font-weight:600;}
 #tasks-app .tk-pill-steps{padding:2px 8px;border-radius:10px;background:#EDF3E2;color:#466B20;font-size:13px;font-weight:600;}
 #tasks-app .tk-pill-comments{padding:2px 8px;border-radius:10px;background:#EAF1FB;color:#1B4F8C;font-size:13px;font-weight:600;white-space:nowrap;}
+/* "Pending to read" (Carlos's ask, 2026-12-29): a small dot on the
+   comment-count pill, per-viewer (tkHasUnreadComment) — cleared a few
+   seconds after the task is actually on screen (tkScheduleMarkCommentsSeen),
+   not the instant the page loads, so there's a real moment to notice it. */
+#tasks-app .tk-pill-comments.tk-pill-unread{position:relative;background:#FDEBE3;color:#A1350F;}
+#tasks-app .tk-pill-comments.tk-pill-unread::after{content:'';position:absolute;top:-2px;right:-2px;width:8px;height:8px;border-radius:50%;background:#A1350F;border:1.5px solid #fff;}
 #tasks-app .tk-row-pri-select{height:28px;padding:0 6px;border:1px solid #E1E6E6;border-radius:7px;background:#fff;font-size:12.5px;font-weight:600;color:#1B2028;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
 /* High needs to read as urgent at a glance (Carlos's ask, 2026-12-28) —
    a solid fill, not just a pale tint like Medium/Low get. Only the
@@ -1734,6 +1740,7 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
   <div class="nav-group-body" data-open="true">
   <div class="nav-item active" id="nav-dashboard" onclick="showPage('dashboard')">
     <span class="nav-icon">&#128202;</span> Dashboard
+    <span class="nav-badge" id="navDashboardBadge" style="display:none;">0</span>
   </div>
   <div class="nav-item" id="nav-labor" onclick="showPage('labor')">
     <span class="nav-icon">&#9201;&#65039;</span> Labor
@@ -5193,6 +5200,10 @@ function playConfettiSound(){
    can see, in plain language, what changed.
    ══════════════════════════════════════════════════════ */
 var CHANGELOG=[
+  {
+    v:'7.180.0', date:'2026-12-29',
+    features:['Tasks: a badge on Dashboard in the sidebar now shows how many tasks need your attention — a new assignment you haven\'t acknowledged, or a comment you haven\'t read — visible from any page, not just while already on Tasks. On the task itself, an unread comment shows a small red dot on the comment count; it clears a few seconds after you\'ve actually had it on screen, not the instant the page loads.']
+  },
   {
     v:'7.179.0', date:'2026-12-29',
     features:['Tasks: know when someone has actually seen a task assigned to them. The assignee gets an "Acknowledge" button right on the card; once clicked, everyone sees "Seen by [name]" instead. Reassigning a task clears this automatically — a new assignee hasn\'t seen it yet, whatever the previous one did. Enforced server-side (only the real assignee\'s own click counts — it can\'t be set on someone else\'s behalf), not just a checkbox in the screen.']
@@ -21905,7 +21916,13 @@ var TK_STATE={
      task_steps yet — the task itself doesn't exist until submit), so
      they need their own bit of state; every other field is read straight
      off its input at submit time, same as the rest of Tasks does. */
-  newTaskModalOpen:false, newTaskSubtasks:[]
+  newTaskModalOpen:false, newTaskSubtasks:[],
+  /* Carlos's ask, 2026-12-29: taskId -> ISO timestamp of when THIS viewer
+     last looked at that task's comments (task_comment_reads, one row per
+     task since the view is always-expanded — there's no concept of
+     opening one specific comment). A comment newer than this, by anyone
+     else, reads as "pending to read" for them specifically. */
+  commentReads:{}
 };
 var _tkChannel=null;
 /* [outer halo, inner solid] — vivid on purpose (Carlos's ask: a bolder
@@ -22094,6 +22111,35 @@ function tkMatchAssignee(t,assigneeId){
   if(!assigneeId)return true;
   return t.assignee_id===assigneeId;
 }
+/* Carlos's ask, 2026-12-29: "pending to read" for anyone who hasn't seen
+   a task's newest comment yet — per-viewer, via task_comment_reads
+   (commentReads: taskId -> this viewer's own last-read ISO timestamp).
+   Never counts the viewer's own comment as something THEY need to read.
+   No read record at all for a task reads as "never read" — any comment
+   from someone else on it is unread, which is the correct bootstrap
+   state for a task that already had comments before this feature shipped. */
+function tkHasUnreadComment(t,comments,myId,commentReads){
+  var lastRead=(commentReads&&commentReads[t.id])||null;
+  return comments.some(function(c){
+    return c.task_id===t.id && c.author_id!==myId && (!lastRead||c.created_at>lastRead);
+  });
+}
+/* The Dashboard nav badge's own count (Carlos's ask, 2026-12-29, same
+   trip as the "pending to read" comment indicator): a single number for
+   "tasks that need your attention" — a new assignment you haven't
+   acknowledged yet, OR a comment you haven't read yet. One task only
+   ever counts once even if both are true, since this is a rough "go
+   check Tasks" nudge, not a literal tally of separate events. Completed
+   tasks never contribute — there's nothing left to act on. */
+function tkUnseenCountForMe(items,comments,myId,commentReads){
+  var count=0;
+  items.forEach(function(t){
+    if(t.completed_at)return;
+    if(t.assignee_id===myId&&!t.acknowledged_at)count++;
+    else if(tkHasUnreadComment(t,comments,myId,commentReads))count++;
+  });
+  return count;
+}
 /* Carlos's rule, confirmed 2026-12-28: priority is set when a task is
    created and only the creator (or an admin) can change it afterward —
    same creator-or-admin authorization soft_delete_task already uses
@@ -22216,7 +22262,14 @@ function tkLoadAll(){
     .then(function(r){ if(!r.ok){var e=new Error('http');e.status=r.status;throw e;} return r.json(); });
   var pComments=authedFetch(SUPA_URL+'/rest/v1/task_comments?select=*&order=created_at.asc')
     .then(function(r){ if(!r.ok){var e=new Error('http');e.status=r.status;throw e;} return r.json(); });
-  Promise.all([pMembers,pItems,pSteps,pComments]).then(function(res){
+  /* Carlos's ask, 2026-12-29: show a task's comments as "pending to read"
+     for anyone who hasn't seen the newest one yet. Only this viewer's own
+     read markers are fetched (one row per task, not per comment) — the
+     RLS policy on task_comment_reads would silently filter out anyone
+     else's anyway. */
+  var pReads=authedFetch(SUPA_URL+'/rest/v1/task_comment_reads?select=task_id,last_read_at&user_id=eq.'+TK_STATE.myId)
+    .then(function(r){ return r.ok?r.json():[]; }).catch(function(){ return []; });
+  Promise.all([pMembers,pItems,pSteps,pComments,pReads]).then(function(res){
     var members=res[0]||[];
     /* Carlos's real report, 2026-12-29: Tasks showed "0 open"/"Nothing
        here yet" across every chip mid-session, even though the 12 real
@@ -22238,6 +22291,8 @@ function tkLoadAll(){
     TK_STATE.items=res[1]||[];
     TK_STATE.steps=res[2]||[];
     TK_STATE.comments=res[3]||[];
+    TK_STATE.commentReads={};
+    (res[4]||[]).forEach(function(r){ TK_STATE.commentReads[r.task_id]=r.last_read_at; });
     TK_STATE.loaded=true; TK_STATE.loading=false; TK_STATE.error=null;
     tkRender();
     try{tkSubscribeRealtime();}catch(e){}
@@ -22295,9 +22350,68 @@ function tkSubscribeRealtime(){
 /* ── rendering ──
    Mounted straight into the Dashboard (renderDashHub, #tasksAppRoot) —
    not a separate nav page. The widget's own tk-summary line already
-   shows "N open, M due today" from TK_STATE directly, so there's no
-   separate nav-badge/count fetch to keep in sync here. */
+   shows "N open, M due today" from TK_STATE directly — no separate
+   fetch needed for that. The Dashboard nav badge (tkUpdateDashboardBadge,
+   Carlos's ask 2026-12-29: notice a newly-assigned task or an unread
+   comment without having to already be on the Tasks section) reads off
+   this same TK_STATE too, so it stays current via the realtime
+   subscription even while looking at a different page entirely — see
+   tkUpdateDashboardBadge's own comment for why that's safe. */
 function tkMount(){ tkLoadAll(); }
+/* Updates the small count badge on the Dashboard nav item — the one
+   thing in Tasks that needs to be visible from OUTSIDE the Tasks
+   section itself, so a new assignment or an unread comment is noticed
+   without already being on the page that shows it. Safe to call whether
+   or not #tasksAppRoot currently exists (unlike tkRender, which bails if
+   it doesn't): TK_STATE keeps receiving realtime updates regardless of
+   which page is showing, precisely so this stays accurate everywhere. */
+function tkUpdateDashboardBadge(){
+  var el=document.getElementById('navDashboardBadge');
+  if(!el)return;
+  if(!TK_STATE.loaded||!TK_STATE.myId){ el.style.display='none'; return; }
+  var n=tkUnseenCountForMe(TK_STATE.items,TK_STATE.comments,TK_STATE.myId,TK_STATE.commentReads);
+  el.style.display=n>0?'block':'none';
+  el.textContent=n;
+}
+/* Debounced "mark what's currently visible as read" — Tasks has no
+   concept of opening one specific task (every row is always fully
+   expanded), so there's no single click to hang a "mark read" action
+   off. Instead: once the Active list has sat rendered and the tab
+   actually visible for a few seconds with nothing changing, whatever's
+   on screen counts as seen. Re-scheduled on every tkRender() (a fresh
+   realtime comment arriving resets the clock), so a comment that just
+   arrived gets a real moment as "pending" before it's cleared — marking
+   it read on the very first render would make the indicator pointless.
+   Checks currentPage, not just whether #tasksAppRoot exists: the
+   Dashboard's own DOM (Tasks included) stays mounted under the hood even
+   while a different page is showing (showPage only toggles display:none
+   on the page divs), so root existing is NOT the same thing as Tasks
+   actually being on screen — without this check, a realtime comment
+   landing while Carlos is on, say, the Labor page would get silently
+   marked "seen" without him ever having looked at it. */
+var _tkSeenTimer=null;
+function tkScheduleMarkCommentsSeen(){
+  clearTimeout(_tkSeenTimer);
+  if(!TK_STATE.loaded||!TK_STATE.myId)return;
+  _tkSeenTimer=setTimeout(function(){
+    if(!document.hidden&&currentPage==='dashboard')tkMarkVisibleCommentsSeen();
+  },4000);
+}
+function tkMarkVisibleCommentsSeen(){
+  var nowIso=new Date().toISOString();
+  var toMark=TK_STATE.items.filter(function(t){
+    return tkHasUnreadComment(t,TK_STATE.comments,TK_STATE.myId,TK_STATE.commentReads);
+  });
+  if(!toMark.length)return;
+  toMark.forEach(function(t){ TK_STATE.commentReads[t.id]=nowIso; });
+  tkUpdateDashboardBadge();
+  var root=document.getElementById('tasksAppRoot');
+  if(root)tkRender();
+  var rows=toMark.map(function(t){ return {task_id:t.id,user_id:TK_STATE.myId,last_read_at:nowIso}; });
+  authedFetch(SUPA_URL+'/rest/v1/task_comment_reads',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(rows)})
+    .catch(function(){ /* best-effort — a missed write just re-marks it pending next reload, not lost data */ });
+}
+document.addEventListener('visibilitychange',function(){ if(!document.hidden)tkScheduleMarkCommentsSeen(); });
 /* Carlos's "implementa la F" ask, 2026-12-27: replaces the old 3-tab +
    two-column list/detail view with a single self-sufficient row (nothing
    to open — complete, reassign, re-prioritize, re-date, check off
@@ -22423,6 +22537,10 @@ function tkEditComment(id,newBody){
    every row is always fully expanded), so this preserves ALL matching
    drafts by id, not just one. */
 function tkRender(){
+  /* Independent of whether Tasks is even mounted right now (the badge is
+     the one thing meant to be visible from OTHER pages) — called before
+     the root check below, which everything else in this function needs. */
+  tkUpdateDashboardBadge();
   var root=document.getElementById('tasksAppRoot');
   if(!root)return;
   var saved={};
@@ -22443,6 +22561,7 @@ function tkRender(){
     if(el)el.value=saved[id];
   });
   tkApplySearch();
+  tkScheduleMarkCommentsSeen();
 }
 function tkRowHtml(t){
   var person=t.completed_at?t.completed_by:t.assignee_id;
@@ -22470,7 +22589,7 @@ function tkRowHtml(t){
        touched this" from the list alone, when she'd actually left
        comments explaining why it wasn't done — nothing on the row
        hinted there was anything to read without opening it. */
-    +(commentCount?'<span class="tk-pill-comments" title="'+commentCount+' comment'+(commentCount===1?'':'s')+'"><svg class="icon-inline"><use href="#i-message"/></svg> '+commentCount+'</span>':'')
+    +(commentCount?'<span class="tk-pill-comments'+(tkHasUnreadComment(t,TK_STATE.comments,TK_STATE.myId,TK_STATE.commentReads)?' tk-pill-unread':'')+'" title="'+commentCount+' comment'+(commentCount===1?'':'s')+'"><svg class="icon-inline"><use href="#i-message"/></svg> '+commentCount+'</span>':'')
     +'</div>';
   if(isOpen){
     var priKey=t.priority==='high'?'high':(t.priority==='low'?'low':'medium');

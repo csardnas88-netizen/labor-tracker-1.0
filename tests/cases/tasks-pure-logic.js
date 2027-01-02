@@ -364,5 +364,30 @@ module.exports = {
     t.assert(!win.tkAckHtml({ id: 't1', assignee_id: 'uid-rebeca', acknowledged_at: null }, false).includes('Acknowledge'), "someone who ISN'T the assignee never gets an Acknowledge button for her task");
     t.assert(win.tkAckHtml({ assignee_id: 'uid-rebeca', acknowledged_at: null }, false).includes('Not yet seen'), "viewing someone else's not-yet-acknowledged task shows a plain status instead — this is the whole point of the feature, seeing who hasn't looked yet");
     t.eq(win.tkAckHtml({ assignee_id: 'uid-rebeca', acknowledged_at: null }, true), '', "the completed/history view doesn't nag about a task that was never acknowledged — it's settled either way");
+
+    // ── tkHasUnreadComment / tkUnseenCountForMe — Carlos's ask, 2026-12-29:
+    // "pending to read" per viewer, via task_comment_reads (commentReads:
+    // taskId -> THIS viewer's own last-read timestamp). ──
+    const taskA = { id: 'task-a', completed_at: null, assignee_id: null, acknowledged_at: null };
+    const commentsForA = [
+      { task_id: 'task-a', author_id: 'uid-rebeca', created_at: '2026-12-29T10:00:00Z' },
+    ];
+    t.eq(win.tkHasUnreadComment(taskA, commentsForA, 'uid-carlos', {}), true, "a comment from someone else, with no read record at all yet, is unread — correct bootstrap state for a task that had comments before this feature shipped");
+    t.eq(win.tkHasUnreadComment(taskA, commentsForA, 'uid-carlos', { 'task-a': '2026-12-29T11:00:00Z' }), false, 'a read record newer than the comment means it has already been seen');
+    t.eq(win.tkHasUnreadComment(taskA, commentsForA, 'uid-carlos', { 'task-a': '2026-12-29T09:00:00Z' }), true, 'a read record OLDER than the comment means a new comment arrived since — still unread');
+    t.eq(win.tkHasUnreadComment(taskA, commentsForA, 'uid-rebeca', {}), false, "you never have an unread comment on your OWN comment — nothing to read that you didn't just write");
+
+    // tkUnseenCountForMe: one badge count for "needs your attention" —
+    // a new unacknowledged assignment OR an unread comment, whichever
+    // applies; a task never counts twice even if both are true.
+    const myNewTask = { id: 't-new', completed_at: null, assignee_id: 'uid-carlos', acknowledged_at: null };
+    const othersTaskWithUnread = { id: 't-unread', completed_at: null, assignee_id: 'uid-rebeca', acknowledged_at: '2026-12-20T00:00:00Z' };
+    const finishedTask = { id: 't-done', completed_at: '2026-12-29T00:00:00Z', assignee_id: 'uid-carlos', acknowledged_at: null };
+    const quietTask = { id: 't-quiet', completed_at: null, assignee_id: 'uid-rebeca', acknowledged_at: '2026-12-20T00:00:00Z' };
+    const badgeComments = [{ task_id: 't-unread', author_id: 'uid-rebeca', created_at: '2026-12-29T12:00:00Z' }];
+    t.eq(win.tkUnseenCountForMe([myNewTask, othersTaskWithUnread, finishedTask, quietTask], badgeComments, 'uid-carlos', {}), 2, 'counts the new unacknowledged assignment and the task with an unread comment, skips the completed task and the quiet one');
+    const both = { id: 't-both', completed_at: null, assignee_id: 'uid-carlos', acknowledged_at: null };
+    const commentsForBoth = [{ task_id: 't-both', author_id: 'uid-rebeca', created_at: '2026-12-29T12:00:00Z' }];
+    t.eq(win.tkUnseenCountForMe([both], commentsForBoth, 'uid-carlos', {}), 1, 'a task that is BOTH a new assignment AND has an unread comment only counts once — this is a rough "go check Tasks" nudge, not a literal event tally');
   }
 };
