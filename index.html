@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Labor"/>
-<meta name="app-version" content="7.176.0"/>
+<meta name="app-version" content="7.177.0"/>
 <meta name="theme-color" content="#1B2230"/>
 <title>Labor</title>
 <link rel="manifest" href="./manifest.json"/>
@@ -5186,6 +5186,10 @@ function playConfettiSound(){
    can see, in plain language, what changed.
    ══════════════════════════════════════════════════════ */
 var CHANGELOG=[
+  {
+    v:'7.177.0', date:'2026-12-28',
+    features:['Tasks: a just-created task (often with no due date yet) used to land at the very bottom of the Active list, sorted behind everyone who already had a deadline. It now sits on top for the first 5 minutes, then settles into the normal soonest-due-first order on its own.']
+  },
   {
     v:'7.176.0', date:'2026-12-28',
     features:['Tasks: New Task is now a full setup modal instead of a one-line quick-add bar — title, description, subtasks, priority, deadline, and an optional first comment can all be set before the task is even created (everything still stays editable afterward too).']
@@ -22002,6 +22006,27 @@ function tkSortByDue(list,desc){
     return desc?bv-av:av-bv;
   });
 }
+/* Carlos's ask, 2026-12-28: a task he just created (often with no due
+   date yet) used to land at the very BOTTOM of the Active list —
+   tkSortByDue sorts no-date tasks last, so something typed 10 seconds
+   ago could be invisible without scrolling. A brand-new task now sits
+   at the top for a few minutes (so it's obviously "the thing I just
+   added"), then settles into the normal due-date order on its own —
+   no manual re-sort needed, no special status to clear. */
+var TK_FRESH_MS=5*60*1000; /* 5 minutes */
+function tkIsFreshlyCreated(t,nowMs){
+  return !t.completed_at && !!t.created_at && tkAge(t,nowMs)<TK_FRESH_MS;
+}
+/* Active-only ordering: freshly-created tasks first (newest of those on
+   top), then everyone else in the existing due-date order. Completed/All
+   are unaffected — those already read as a history feed by completion
+   date, which "just created" has no bearing on. */
+function tkSortActiveList(list,nowMs){
+  var fresh=[],rest=[];
+  list.forEach(function(t){ (tkIsFreshlyCreated(t,nowMs)?fresh:rest).push(t); });
+  fresh.sort(function(a,b){ return new Date(b.created_at)-new Date(a.created_at); });
+  return fresh.concat(tkSortByDue(rest,false));
+}
 /* Same Chicago-local convention as tkChicagoToday, but for an arbitrary
    timestamp (completed_at) rather than "right now" — so Period filtering
    buckets a completed task by the same calendar day a manager would read
@@ -22555,9 +22580,11 @@ function tkBuildHtml(){
     if(!tkMatchAssignee(t,TK_STATE.assignee))return false;
     return tkMatchPeriod(t,TK_STATE.period,today);
   });
-  /* Active opens urgency-first (soonest due date leads); Completed/All
-     reads like a history feed, most recently finished first. */
-  list=tkSortByDue(list,TK_STATE.status!=='active');
+  /* Active opens with anything just created on top, then urgency-first
+     (soonest due date leads) for everyone past that first-few-minutes
+     window; Completed/All reads like a history feed, most recently
+     finished first. */
+  list=TK_STATE.status==='active'?tkSortActiveList(list,Date.now()):tkSortByDue(list,true);
 
   if(TK_STATE.status==='completed'){
     var avgMs=list.length?list.reduce(function(n,t){return n+tkAge(t,Date.now());},0)/list.length:0;
@@ -22675,6 +22702,23 @@ setInterval(function(){
     if(!t||t.completed_at)return; /* completed tasks' time is frozen — nothing to tick */
     el.textContent='Open '+tkTook(tkAge(t,Date.now()));
   });
+  /* A freshly-created task's top-of-list boost (tkSortActiveList) is
+     purely time-based, so nothing naturally triggers a re-render the
+     moment it expires — a task sitting there quietly for 5 minutes
+     wouldn't otherwise move until some UNRELATED click or realtime push
+     happened to rebuild the list. Piggybacking on this existing minute
+     tick (rather than a second timer) catches the transition within the
+     same ~60s granularity the ticker above already has; a full re-render
+     is cheap at Tasks' usual list size. Only bothers when the Active
+     view actually has something that recently became non-fresh (or is
+     about to), so this is a no-op most minutes for most people. */
+  if(TK_STATE.loaded&&TK_STATE.status==='active'){
+    var nowMs=Date.now();
+    var needsReorder=TK_STATE.items.some(function(t){
+      return !t.completed_at&&t.created_at&&tkAge(t,nowMs)<TK_FRESH_MS+60000;
+    });
+    if(needsReorder)tkRender();
+  }
 },60000);
 
 /* ── mutations ── */

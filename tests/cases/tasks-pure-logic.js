@@ -312,6 +312,28 @@ module.exports = {
     const sortedDesc = win.tkSortByDue([dueSoon, dueOverdue, dueNone], true);
     t.eq(sortedDesc.map(x => x.id).join(','), 'none,soon,overdue', 'descending sort (used for Completed/All, most-recent-first) reverses that same order');
 
+    // ── tkIsFreshlyCreated / tkSortActiveList — Carlos's ask, 2026-12-28:
+    // a task he just created (often with no due date yet) used to land at
+    // the very bottom of the Active list (tkSortByDue sorts no-date tasks
+    // last); it should instead sit on top for a few minutes, then settle
+    // into the normal due-date order on its own. ──
+    const justNow = new Date('2026-12-27T12:00:00Z').getTime();
+    const createdNow = new Date('2026-12-27T12:00:00Z').toISOString();
+    const created2MinAgo = new Date('2026-12-27T11:58:00Z').toISOString();
+    const created10MinAgo = new Date('2026-12-27T11:50:00Z').toISOString();
+    t.eq(win.tkIsFreshlyCreated({ created_at: createdNow, completed_at: null }, justNow), true, 'a task created this instant is freshly created');
+    t.eq(win.tkIsFreshlyCreated({ created_at: created2MinAgo, completed_at: null }, justNow), true, 'a task created 2 minutes ago is still within the 5-minute freshness window');
+    t.eq(win.tkIsFreshlyCreated({ created_at: created10MinAgo, completed_at: null }, justNow), false, 'a task created 10 minutes ago has aged out of the freshness window');
+    t.eq(win.tkIsFreshlyCreated({ created_at: createdNow, completed_at: '2026-12-27T12:01:00Z' }, justNow), false, 'a completed task is never "freshly created" — it already settled into the history view');
+
+    const freshNoDate = { id: 'fresh-no-date', created_at: createdNow, due_date: null, completed_at: null };
+    const staleOverdue = { id: 'stale-overdue', created_at: created10MinAgo, due_date: '2026-12-24', completed_at: null };
+    const staleNoDate = { id: 'stale-no-date', created_at: created10MinAgo, due_date: null, completed_at: null };
+    const freshOlder = { id: 'fresh-older', created_at: created2MinAgo, due_date: null, completed_at: null };
+    const orderedActive = win.tkSortActiveList([staleOverdue, staleNoDate, freshOlder, freshNoDate], justNow);
+    t.eq(orderedActive.map(x => x.id).join(','), 'fresh-no-date,fresh-older,stale-overdue,stale-no-date',
+      'freshly-created tasks lead (newest first), even with no due date — everyone past the freshness window keeps the usual due-date-ascending, no-date-last order');
+
     // ── Assignee filter ("see Rebeca's tasks") — Carlos's ask, 2026-12-28,
     // independent of Status/chip/Period so it works across Active AND
     // Completed at once. ──
