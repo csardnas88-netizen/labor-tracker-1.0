@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Labor"/>
-<meta name="app-version" content="7.175.0"/>
+<meta name="app-version" content="7.176.0"/>
 <meta name="theme-color" content="#1B2230"/>
 <title>Labor</title>
 <link rel="manifest" href="./manifest.json"/>
@@ -1206,9 +1206,10 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
 #tasks-app .tk-chip .cnt{font-size:10.5px;font-weight:700;background:#F5F7F7;padding:1px 6px;border-radius:99px;color:#8A939E;}
 #tasks-app .tk-chip.active .cnt{background:rgba(255,255,255,.6);color:#466B20;}
 #tasks-app .tk-month-header{padding:8px 4px;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#8A939E;border-bottom:1px solid #E8ECEC;margin-top:6px;}
+/* Carlos's ask, 2026-12-28: the quick-add text bar is gone — this row is
+   now just the New Task button's own spot (see the modal CSS further
+   down for the setup form the button opens). */
 #tasks-app .tk-add-row{display:flex;align-items:center;gap:12px;height:52px;border-bottom:1px solid #C9D1D1;margin-bottom:4px;}
-#tasks-app .tk-add-row input{flex:1;min-width:0;height:44px;border:0;background:transparent;font-size:16px;color:#1B2028;outline:none;}
-#tasks-app .tk-add-row input::placeholder{color:#5F6673;}
 #tasks-app .tk-add-btn{height:36px;padding:0 16px;border:0;border-radius:18px;background:#5C8A2E;color:#fff;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;}
 #tasks-app .tk-add-btn:disabled{opacity:.4;cursor:default;}
 /* Carlos's explicit ask, 2026-12-28: the plain "Add" button next to the
@@ -1294,6 +1295,27 @@ select.note-sel{font-size:11px;border:1.5px solid var(--border2);border-radius:6
 #tasks-app .tk-avatar{border-radius:50%;display:inline-flex;align-items:center;justify-content:center;padding:3px;box-sizing:border-box;flex-shrink:0;cursor:default;box-shadow:0 2px 4px rgba(27,32,40,.16),0 1px 2px rgba(27,32,40,.1);transition:transform .15s ease,box-shadow .15s ease;}
 #tasks-app .tk-avatar:hover{transform:translateY(-1px) scale(1.05);box-shadow:0 4px 8px rgba(27,32,40,.2),0 1px 2px rgba(27,32,40,.12);}
 #tasks-app .tk-avatar-inner{width:100%;height:100%;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;box-shadow:inset 0 -2px 4px rgba(0,0,0,.18),inset 0 1px 1px rgba(255,255,255,.2);}
+/* New Task modal (Carlos's ask, 2026-12-28): the quick-add bar is gone,
+   replaced by a single "New Task" button that opens this full setup
+   form instead. Reuses the app's shared .modal-overlay/.modal-box shell
+   (already theme-token-driven) so it looks native, widened via an
+   inline max-width the same way other wide modals in this file already do. */
+#tasks-app .tk-modal-label{display:block;font-size:11px;font-weight:700;color:#5F6673;text-transform:uppercase;letter-spacing:.4px;margin:14px 0 5px;}
+#tasks-app .tk-modal-label:first-of-type{margin-top:0;}
+#tasks-app .tk-modal-input,#tasks-app .tk-modal-textarea,#tasks-app .tk-modal-select,#tasks-app .tk-modal-date{width:100%;border:1px solid #E1E6E6;background:#F5F7F7;border-radius:8px;padding:8px 10px;font-size:14px;color:#1B2028;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;outline:none;}
+#tasks-app .tk-modal-input:focus,#tasks-app .tk-modal-textarea:focus,#tasks-app .tk-modal-select:focus,#tasks-app .tk-modal-date:focus{border-color:#5C8A2E;background:#fff;}
+#tasks-app .tk-modal-textarea{min-height:60px;resize:vertical;line-height:1.4;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
+#tasks-app .tk-modal-input::placeholder,#tasks-app .tk-modal-textarea::placeholder{color:#8A939E;}
+#tasks-app .tk-modal-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+#tasks-app .tk-modal-subtask-add{display:flex;gap:8px;}
+#tasks-app .tk-modal-subtask-add input{flex:1;min-width:0;}
+#tasks-app .tk-modal-subtask-list{display:flex;flex-direction:column;gap:6px;margin-top:8px;}
+#tasks-app .tk-modal-subtask-row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#F5F7F7;border-radius:7px;padding:6px 10px;font-size:13.5px;color:#1B2028;}
+#tasks-app .tk-modal-subtask-rm{border:0;background:transparent;color:#8A939E;cursor:pointer;font-size:13px;padding:2px 4px;line-height:1;}
+#tasks-app .tk-modal-subtask-rm:hover{color:#A1350F;}
+#tasks-app .tk-modal-footer{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;}
+#tasks-app .tk-modal-cancel{height:40px;padding:0 16px;border:1px solid #E1E6E6;border-radius:10px;background:#fff;color:#5F6673;font-size:14px;font-weight:700;cursor:pointer;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
+#tasks-app .tk-modal-cancel:hover{background:#F5F7F7;}
 @media (max-width:760px){
   #tasks-app .tk-row-meta{flex-direction:column;align-items:flex-start;}
 }
@@ -5164,6 +5186,10 @@ function playConfettiSound(){
    can see, in plain language, what changed.
    ══════════════════════════════════════════════════════ */
 var CHANGELOG=[
+  {
+    v:'7.176.0', date:'2026-12-28',
+    features:['Tasks: New Task is now a full setup modal instead of a one-line quick-add bar — title, description, subtasks, priority, deadline, and an optional first comment can all be set before the task is even created (everything still stays editable afterward too).']
+  },
   {
     v:'7.175.0', date:'2026-12-28',
     fixes:['Tasks: a description sat open as an editable white box for anyone the moment any text was in it, with no check on who could change it. Now it behaves like comments — plain read-only text, click-to-edit only for whoever created the task (or an admin), same rule already locked in for priority. Server-side enforcement (a matching database trigger) is still pending — Supabase\'s database was unreachable while this shipped, so for now this is the screen-level half only.']
@@ -21854,7 +21880,13 @@ var TK_STATE={
      see his own list. */
   status:'active', chip:'all', period:'all', search:'', assignee:'',
   revealedDesc:{}, revealedComment:{},
-  myId:'', avatarPickerOpen:false
+  myId:'', avatarPickerOpen:false,
+  /* New Task modal (Carlos's ask, 2026-12-28): replaces the old one-line
+     quick-add bar. Subtasks typed here live in this array (not in
+     task_steps yet — the task itself doesn't exist until submit), so
+     they need their own bit of state; every other field is read straight
+     off its input at submit time, same as the rest of Tasks does. */
+  newTaskModalOpen:false, newTaskSubtasks:[]
 };
 var _tkChannel=null;
 /* [outer halo, inner solid] — vivid on purpose (Carlos's ask: a bolder
@@ -22317,9 +22349,15 @@ function tkRender(){
   var root=document.getElementById('tasksAppRoot');
   if(!root)return;
   var saved={};
-  var di=document.getElementById('tkDraftInput');
-  if(di&&di.value)saved.tkDraftInput=di.value;
-  ['[id^="tkDescInput_"]','[id^="tkStepInput_"]','[id^="tkCommentInput_"]'].forEach(function(sel){
+  /* The New Task modal's own fields need the exact same protection — an
+     unrelated realtime push landing mid-setup must not wipe a title or
+     description typed into the modal any more than it wipes a comment
+     draft on an existing row. newTaskSubtasks (the list already added)
+     lives in TK_STATE itself, so it survives a rebuild on its own; only
+     the modal's plain inputs need capturing here. */
+  ['[id^="tkDescInput_"]','[id^="tkStepInput_"]','[id^="tkCommentInput_"]',
+   '#tkNewTitle','#tkNewDesc','#tkNewDue','#tkNewComment','#tkNewPriority','#tkNewSubtaskInput'
+  ].forEach(function(sel){
     root.querySelectorAll(sel).forEach(function(el){ if(el.value)saved[el.id]=el.value; });
   });
   root.innerHTML=tkBuildHtml();
@@ -22529,8 +22567,12 @@ function tkBuildHtml(){
     html+='<div class="tk-summary">'+list.length+' open, '+dueToday+' due today</div>';
   }
 
-  html+='<div class="tk-add-row"><input id="tkDraftInput" placeholder="Add a task and press Enter" onkeydown="tkDraftKey(event)">'
-    +'<button class="tk-new-task-btn" onclick="tkAddTask()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>New Task</button></div>';
+  /* Carlos's ask, 2026-12-28: no more one-line quick-add — New Task now
+     opens a full setup modal (tkNewTaskModalHtml, appended below) so the
+     title, description, subtasks, priority, deadline and an initial
+     comment can all be set before the task is even created. */
+  html+='<div class="tk-add-row">'
+    +'<button class="tk-new-task-btn" onclick="tkOpenNewTaskModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>New Task</button></div>';
 
   if(!list.length){
     /* Carlos's real report, 2026-12-27: "Needs attention" + This month can
@@ -22570,7 +22612,60 @@ function tkBuildHtml(){
     });
     html+='</div>'; /* tk-rows-grid */
   }
+  if(TK_STATE.newTaskModalOpen)html+=tkNewTaskModalHtml();
   html+='</div>'; /* tasks-app */
+  return html;
+}
+/* New Task modal body (Carlos's ask, 2026-12-28) — full setup in one
+   place instead of the old one-line quick-add. Reuses the app's shared
+   .modal-overlay/.modal-box shell (theme-token-driven already), just
+   widened inline the same way other wide modals in this file do.
+   Subtasks typed here queue in TK_STATE.newTaskSubtasks until submit,
+   since there's no task_id to attach task_steps rows to yet; every
+   other field is read straight off its input at submit time. */
+function tkNewTaskModalHtml(){
+  var subtasks=TK_STATE.newTaskSubtasks||[];
+  var html='<div class="modal-overlay" onclick="if(event.target===this)tkCloseNewTaskModal()">';
+  html+='<div class="modal-box" style="max-width:560px;">';
+  html+='<div class="modal-title">New Task</div>';
+  html+='<div class="modal-sub">Set it up now, or just the title — everything stays editable afterward.</div>';
+
+  html+='<label class="tk-modal-label" for="tkNewTitle">Title</label>'
+    +'<input id="tkNewTitle" class="tk-modal-input" placeholder="What needs to get done?" autocomplete="off">';
+
+  html+='<label class="tk-modal-label" for="tkNewDesc">Description</label>'
+    +'<textarea id="tkNewDesc" class="tk-modal-textarea" placeholder="Add more detail…"></textarea>';
+
+  html+='<label class="tk-modal-label">Subtasks</label>'
+    +'<div class="tk-modal-subtask-add">'
+      +'<input id="tkNewSubtaskInput" class="tk-modal-input" placeholder="Add a subtask and press Enter" autocomplete="off" onkeydown="tkNewTaskSubtaskKey(event)">'
+      +'<button type="button" class="tk-add-btn" onclick="tkNewTaskAddSubtask()">Add</button>'
+    +'</div>';
+  if(subtasks.length){
+    html+='<div class="tk-modal-subtask-list">'+subtasks.map(function(s,i){
+      return '<div class="tk-modal-subtask-row"><span>'+escHtml(s)+'</span>'
+        +'<button type="button" class="tk-modal-subtask-rm" onclick="tkNewTaskRemoveSubtask('+i+')" aria-label="Remove subtask">&#10005;</button></div>';
+    }).join('')+'</div>';
+  }
+
+  html+='<div class="tk-modal-row">'
+    +'<div><label class="tk-modal-label" for="tkNewPriority">Priority</label>'
+      +'<select id="tkNewPriority" class="tk-modal-select">'
+        +'<option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option>'
+      +'</select></div>'
+    +'<div><label class="tk-modal-label" for="tkNewDue">Deadline</label>'
+      +'<input type="date" id="tkNewDue" class="tk-modal-date"></div>'
+    +'</div>';
+
+  html+='<label class="tk-modal-label" for="tkNewComment">Comment</label>'
+    +'<textarea id="tkNewComment" class="tk-modal-textarea" placeholder="Add an initial comment (optional)…"></textarea>';
+
+  html+='<div class="tk-modal-footer">'
+    +'<button type="button" class="tk-modal-cancel" onclick="tkCloseNewTaskModal()">Cancel</button>'
+    +'<button type="button" class="tk-new-task-btn" onclick="tkSubmitNewTask()">Add New Task</button>'
+    +'</div>';
+
+  html+='</div></div>';
   return html;
 }
 setInterval(function(){
@@ -22583,32 +22678,83 @@ setInterval(function(){
 },60000);
 
 /* ── mutations ── */
-function tkDraftKey(e){ if(e.key==='Enter'){ e.preventDefault(); tkAddTask(); } }
-function tkAddTask(){
-  var input=document.getElementById('tkDraftInput');
-  if(!input)return;
-  var title=(input.value||'').trim();
-  if(!title)return;
-  input.value='';
-  authedFetch(SUPA_URL+'/rest/v1/task_items',{method:'POST',headers:{'Prefer':'return=representation'},body:JSON.stringify({title:title})})
+function tkOpenNewTaskModal(){
+  TK_STATE.newTaskSubtasks=[];
+  TK_STATE.newTaskModalOpen=true;
+  tkRender();
+  var el=document.getElementById('tkNewTitle');
+  if(el)el.focus();
+}
+function tkCloseNewTaskModal(){
+  TK_STATE.newTaskModalOpen=false;
+  TK_STATE.newTaskSubtasks=[];
+  tkRender();
+}
+function tkNewTaskAddSubtask(){
+  var input=document.getElementById('tkNewSubtaskInput');
+  var v=(input&&input.value||'').trim();
+  if(!v)return;
+  if(!TK_STATE.newTaskSubtasks)TK_STATE.newTaskSubtasks=[];
+  TK_STATE.newTaskSubtasks.push(v);
+  tkRender();
+  var el=document.getElementById('tkNewSubtaskInput');
+  if(el)el.focus();
+}
+function tkNewTaskSubtaskKey(e){ if(e.key==='Enter'){ e.preventDefault(); tkNewTaskAddSubtask(); } }
+function tkNewTaskRemoveSubtask(idx){
+  if(!TK_STATE.newTaskSubtasks)return;
+  TK_STATE.newTaskSubtasks.splice(idx,1);
+  tkRender();
+}
+/* Carlos's ask, 2026-12-28: New Task is now a full setup modal — title,
+   description, priority and deadline go straight on task_items the same
+   as the old quick-add did; subtasks and an optional first comment are
+   queued client-side (there's no task_id for them until the task itself
+   is created) and posted right after, each independently, so one of
+   them failing doesn't lose the task itself or the others. */
+function tkSubmitNewTask(){
+  var titleEl=document.getElementById('tkNewTitle');
+  var title=(titleEl&&titleEl.value||'').trim();
+  if(!title){ showToast('Enter a title first'); if(titleEl)titleEl.focus(); return; }
+  var descEl=document.getElementById('tkNewDesc');
+  var description=(descEl&&descEl.value||'').trim();
+  var priEl=document.getElementById('tkNewPriority');
+  var priority=(priEl&&priEl.value)||'medium';
+  var dueEl=document.getElementById('tkNewDue');
+  var dueDate=(dueEl&&dueEl.value)||'';
+  var commentEl=document.getElementById('tkNewComment');
+  var comment=(commentEl&&commentEl.value||'').trim();
+  var subtasks=(TK_STATE.newTaskSubtasks||[]).slice();
+
+  var body={title:title, priority:priority};
+  if(description)body.description=description;
+  if(dueDate)body.due_date=dueDate;
+
+  authedFetch(SUPA_URL+'/rest/v1/task_items',{method:'POST',headers:{'Prefer':'return=representation'},body:JSON.stringify(body)})
     .then(function(r){ if(!r.ok){var e=new Error('http');e.status=r.status;throw e;} return r.json(); })
     .then(function(rows){
       var row=rows&&rows[0];
-      /* Carlos's real feedback, 2026-12-24: typing a title, tapping Add,
-         THEN having to tap into the task again just to set who it's for
-         and when it's due felt like too many steps — Assignee/Due are
-         inline on the row itself now, so the new task is already fully
-         editable the moment it lands; just make sure it's visible. */
-      if(row)TK_STATE.items.unshift(row);
-      /* A brand-new task has no due date yet, so Period=month/week would
-         hide it immediately after creating it — switch to All time too,
-         not just the All chip, so it's visibly there to fill in. */
+      if(!row)return;
+      TK_STATE.items.unshift(row);
+      /* Same reasoning as the old quick-add: a brand-new task has no due
+         date yet unless one was just set above, so Period=month/week
+         could still hide it — widen both so it's visibly there. */
       TK_STATE.status='active'; TK_STATE.chip='all'; TK_STATE.period='all';
-      tkRender();
+      tkCloseNewTaskModal();
+      subtasks.forEach(function(st){
+        authedFetch(SUPA_URL+'/rest/v1/task_steps',{method:'POST',headers:{'Prefer':'return=representation'},body:JSON.stringify({task_id:row.id,title:st})})
+          .then(function(r){ return r.ok?r.json():null; })
+          .then(function(srows){ var srow=srows&&srows[0]; if(srow){ TK_STATE.steps.push(srow); tkRender(); } })
+          .catch(function(){ showToast('Task saved, but the subtask "'+st+'" failed to add — add it on the task directly'); });
+      });
+      if(comment){
+        authedFetch(SUPA_URL+'/rest/v1/task_comments',{method:'POST',headers:{'Prefer':'return=representation'},body:JSON.stringify({task_id:row.id,author_id:TK_STATE.myId,body:comment})})
+          .then(function(r){ return r.ok?r.json():null; })
+          .then(function(crows){ var crow=crows&&crows[0]; if(crow){ TK_STATE.comments.push(crow); tkRender(); } })
+          .catch(function(){ showToast('Task saved, but the comment failed to post — add it on the task directly'); });
+      }
     })
     .catch(function(e){
-      var fi=document.getElementById('tkDraftInput');
-      if(fi)fi.value=title;
       showToast(accessErrorMessage(e,'add that task'));
     });
 }
