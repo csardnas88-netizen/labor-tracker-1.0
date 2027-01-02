@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Labor"/>
-<meta name="app-version" content="7.177.0"/>
+<meta name="app-version" content="7.178.0"/>
 <meta name="theme-color" content="#1B2230"/>
 <title>Labor</title>
 <link rel="manifest" href="./manifest.json"/>
@@ -5186,6 +5186,10 @@ function playConfettiSound(){
    can see, in plain language, what changed.
    ══════════════════════════════════════════════════════ */
 var CHANGELOG=[
+  {
+    v:'7.178.0', date:'2026-12-29',
+    fixes:['Tasks sometimes showed "0 open"/"Nothing here yet" across every filter mid-session, looking exactly like lost data — Carlos\'s real report, confirmed the 12 real tasks were untouched in the database the whole time. Root cause: task_members and task_items share the same access check, which keys off the signed-in session; a broken/expired session made both come back empty with no error at all (not "access denied" — just zero rows), and Tasks had no way to tell that apart from a genuinely empty list. It now recognizes an empty member list as a session problem instead, and shows "Your session expired — sign in again" rather than a deceptively normal-looking empty Tasks screen.']
+  },
   {
     v:'7.177.0', date:'2026-12-28',
     features:['Tasks: a just-created task (often with no due date yet) used to land at the very bottom of the Active list, sorted behind everyone who already had a deadline. It now sits on top for the first 5 minutes, then settles into the normal soonest-due-first order on its own.']
@@ -22180,7 +22184,22 @@ function tkLoadAll(){
   var pComments=authedFetch(SUPA_URL+'/rest/v1/task_comments?select=*&order=created_at.asc')
     .then(function(r){ if(!r.ok){var e=new Error('http');e.status=r.status;throw e;} return r.json(); });
   Promise.all([pMembers,pItems,pSteps,pComments]).then(function(res){
-    TK_STATE.members=res[0]||[];
+    var members=res[0]||[];
+    /* Carlos's real report, 2026-12-29: Tasks showed "0 open"/"Nothing
+       here yet" across every chip mid-session, even though the 12 real
+       tasks were sitting untouched in Supabase the whole time. Root
+       cause: task_members and task_items share the exact same RLS check
+       (is_active_task_member(), which keys off auth.uid()) — a broken or
+       silently-expired session makes auth.uid() resolve to something
+       that matches no one, so both queries return 200 OK with zero rows
+       instead of an error. The old code had no way to tell that apart
+       from "genuinely no tasks yet" and just rendered the empty state.
+       The team roster is never actually empty in real use (there are
+       always at least the managers), so treat an empty members result as
+       the same "session problem" case the catch below already handles,
+       instead of a legitimate empty Tasks list. */
+    if(!members.length){ var se=new Error('session'); se.sessionExpired=true; throw se; }
+    TK_STATE.members=members;
     TK_STATE.membersById={};
     TK_STATE.members.forEach(function(m){ TK_STATE.membersById[m.user_id]=m; });
     TK_STATE.items=res[1]||[];
