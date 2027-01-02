@@ -350,5 +350,19 @@ module.exports = {
     t.eq(win.tkCanEditPriority('uid-ingrid', 'uid-ingrid', 'member'), true, 'the task\'s own creator can always edit its priority');
     t.eq(win.tkCanEditPriority('uid-ingrid', 'uid-carlos', 'member'), false, "someone who didn't create the task (and isn't an admin) cannot");
     t.eq(win.tkCanEditPriority('uid-ingrid', 'uid-carlos', 'admin'), true, "an admin can edit any task's priority, even one they didn't create");
+
+    // ── tkAckHtml — Carlos's ask, 2026-12-29: know when the person a task
+    // is assigned to has actually seen it ("yo sé que Rebeca ya recibió o
+    // miró el task"). Enforced for real server-side (acknowledge_task RPC
+    // + task_items_guard_acknowledgement trigger); this only decides what
+    // the row shows. ──
+    win.TK_STATE.myId = 'uid-carlos';
+    win.TK_STATE.membersById = { 'uid-rebeca': { display_name: 'Rebeca' }, 'uid-carlos': { display_name: 'Carlos' } };
+    t.eq(win.tkAckHtml({ assignee_id: null, acknowledged_at: null }, false), '', 'an unassigned task has no acknowledgement UI at all — there is no one to have seen it yet');
+    t.assert(win.tkAckHtml({ assignee_id: 'uid-rebeca', acknowledged_at: '2026-12-29T10:00:00Z', acknowledged_by: 'uid-rebeca' }, false).includes('Seen by'), 'an acknowledged task shows a "Seen by" stamp');
+    t.assert(win.tkAckHtml({ id: 't1', assignee_id: 'uid-carlos', acknowledged_at: null }, false).includes('Acknowledge'), "the task's own assignee sees an Acknowledge button when it hasn't been seen yet");
+    t.assert(!win.tkAckHtml({ id: 't1', assignee_id: 'uid-rebeca', acknowledged_at: null }, false).includes('Acknowledge'), "someone who ISN'T the assignee never gets an Acknowledge button for her task");
+    t.assert(win.tkAckHtml({ assignee_id: 'uid-rebeca', acknowledged_at: null }, false).includes('Not yet seen'), "viewing someone else's not-yet-acknowledged task shows a plain status instead — this is the whole point of the feature, seeing who hasn't looked yet");
+    t.eq(win.tkAckHtml({ assignee_id: 'uid-rebeca', acknowledged_at: null }, true), '', "the completed/history view doesn't nag about a task that was never acknowledged — it's settled either way");
   }
 };
