@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Labor"/>
-<meta name="app-version" content="7.174.0"/>
+<meta name="app-version" content="7.175.0"/>
 <meta name="theme-color" content="#1B2230"/>
 <title>Labor</title>
 <link rel="manifest" href="./manifest.json"/>
@@ -5164,6 +5164,10 @@ function playConfettiSound(){
    can see, in plain language, what changed.
    ══════════════════════════════════════════════════════ */
 var CHANGELOG=[
+  {
+    v:'7.175.0', date:'2026-12-28',
+    fixes:['Tasks: a description sat open as an editable white box for anyone the moment any text was in it, with no check on who could change it. Now it behaves like comments — plain read-only text, click-to-edit only for whoever created the task (or an admin), same rule already locked in for priority. Server-side enforcement (a matching database trigger) is still pending — Supabase\'s database was unreachable while this shipped, so for now this is the screen-level half only.']
+  },
   {
     v:'7.174.0', date:'2026-12-28',
     fixes:['The loading screen no longer sends the housekeeper and her cart crossing the whole screen — she stays centered instead, bouncing/vacuuming in place. That was the only reason the splash needed a 5.5-second minimum (so the crossing never got cut off mid-travel); with nothing crossing anymore, the loading phase is quick again.']
@@ -22268,6 +22272,28 @@ function tkStartEditComment(span){
   textarea.addEventListener('keydown',function(e){ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); commit(); } });
   textarea.addEventListener('blur',commit);
 }
+/* Description's click-to-edit, same shape as tkStartEditComment above —
+   the one difference is an empty result is allowed through (clearing a
+   description is a legitimate "remove it" action; a comment has no such
+   concept, so that one bails on empty instead). */
+function tkStartEditDesc(span){
+  var id=span.getAttribute('data-task-id');
+  var textarea=document.createElement('textarea');
+  textarea.className='tk-comment-edit'; textarea.value=span.textContent;
+  span.style.display='none';
+  span.parentNode.insertBefore(textarea,span);
+  textarea.focus();
+  textarea.setSelectionRange(textarea.value.length,textarea.value.length);
+  var done=false;
+  function commit(){
+    if(done)return; done=true;
+    var val=(textarea.value||'').trim();
+    if(val===span.textContent){ textarea.remove(); span.style.display=''; return; }
+    tkSetDescription(id,val); /* triggers tkRender(), which rebuilds this row fresh */
+  }
+  textarea.addEventListener('keydown',function(e){ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); commit(); } });
+  textarea.addEventListener('blur',commit);
+}
 function tkEditComment(id,newBody){
   var c=TK_STATE.comments.find(function(x){return x.id===id;});
   if(!c)return;
@@ -22311,6 +22337,10 @@ function tkRowHtml(t){
   var prog=tkStepProgress(steps);
   var comments=tkCommentsForTask(t.id);
   var commentCount=comments.length;
+  /* Needed for both the priority lock (open tasks only) and the
+     description lock below (open OR completed) — hoisted above the
+     isOpen branch so it's in scope for both. */
+  var myRole=TK_STATE.membersById[TK_STATE.myId]&&TK_STATE.membersById[TK_STATE.myId].role;
   var html='<div class="tk-row-block" data-title="'+escHtml((t.title||'').toLowerCase())+'">';
   html+='<div class="tk-row">'
     +'<button class="tk-check" onclick="tkToggleComplete(\''+t.id+'\')" aria-label="'+(t.completed_at?'Reopen':'Mark complete')+': '+escHtml(t.title)+'">'
@@ -22330,7 +22360,6 @@ function tkRowHtml(t){
   if(isOpen){
     var priKey=t.priority==='high'?'high':(t.priority==='low'?'low':'medium');
     var priLabel=priKey==='high'?'High':(priKey==='low'?'Low':'Medium');
-    var myRole=TK_STATE.membersById[TK_STATE.myId]&&TK_STATE.membersById[TK_STATE.myId].role;
     var priEditable=tkCanEditPriority(t.created_by,TK_STATE.myId,myRole);
     html+='<div class="tk-row-meta">'
       +(priEditable
@@ -22352,11 +22381,26 @@ function tkRowHtml(t){
   }else{
     html+='<div class="tk-row-meta">Completed '+tkFmtDateTime(t.completed_at)+' <span class="tk-created-by">· Created by '+tkAvatarHtml(t.created_by,18)+' <b>'+escHtml(tkMemberName(t.created_by))+'</b></span></div>';
   }
+  /* Carlos's explicit ask, 2026-12-28: the description should behave like
+     comments — plain read-only text for everyone, click-to-edit only for
+     whoever can actually change it — instead of sitting open as an
+     editable textarea for anyone the moment any text exists. Same
+     creator-or-admin rule as priority (tkCanEditPriority is generic
+     enough to reuse as-is); server-side enforcement is a task_items
+     trigger still to be added (mirroring task_items_guard_priority),
+     blocked on Supabase's database being unreachable right now — this is
+     the client-side half in the meantime. */
   var hasDesc=!!(t.description&&t.description.trim());
-  var descOpen=hasDesc||!!TK_STATE.revealedDesc[t.id];
-  html+=descOpen
-    ?'<textarea class="tk-row-desc" id="tkDescInput_'+t.id+'" placeholder="Add a description…" onchange="tkSetDescription(\''+t.id+'\',this.value)" aria-label="Description for '+escHtml(t.title)+'">'+escHtml(t.description||'')+'</textarea>'
-    :'<button type="button" class="tk-row-toggle" onclick="tkRevealDesc(\''+t.id+'\')">+ Add a description</button>';
+  var descEditable=tkCanEditPriority(t.created_by,TK_STATE.myId,myRole);
+  if(hasDesc){
+    html+=descEditable
+      ?'<div class="tk-comment-text tk-comment-editable" data-task-id="'+t.id+'" onclick="tkStartEditDesc(this)" title="Click to edit the description">'+escHtml(t.description)+'</div>'
+      :'<div class="tk-comment-text">'+escHtml(t.description)+'</div>';
+  }else if(descEditable){
+    html+=TK_STATE.revealedDesc[t.id]
+      ?'<textarea class="tk-row-desc" id="tkDescInput_'+t.id+'" placeholder="Add a description…" onchange="tkSetDescription(\''+t.id+'\',this.value)" aria-label="Description for '+escHtml(t.title)+'"></textarea>'
+      :'<button type="button" class="tk-row-toggle" onclick="tkRevealDesc(\''+t.id+'\')">+ Add a description</button>';
+  }
   html+='</div>'; /* tk-row-body */
   html+='<span class="tk-row-assignee-wrap">'+tkAvatarHtml(person,32)
     +(isOpen?'<select class="tk-assignee-select" onchange="tkSetAssignee(\''+t.id+'\',this.value)" aria-label="Assignee"><option value=""'+(!t.assignee_id?' selected':'')+'>Anyone</option>'
